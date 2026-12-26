@@ -1,0 +1,63 @@
+// Le site privé conserve le dossier dans l’onglet. Seuls les extraits confirmés
+// passent par ce relais authentifié. Aucun stockage applicatif.
+const headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff',
+  'Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"}
+const json=(val,status=200)=>Response.json(val,{status,headers})
+const fail=(error,status=422)=>json({error},status)
+const items=Object.fromEntries(IA.plan.plan.flatMap(g=>g.items.map(r=>[r.id,r])))
+const list=items=>({type:"array",items})
+const obj=properties=>({type:'object',properties,additionalProperties:false,required:Object.keys(properties)})
+function preparerRequete(p){
+  const {task,section,parents,notes,phrases}=p
+  if(p.confirmed!==true||!Array.isArray(notes)||!notes.length||notes.length>500||
+     !notes.every(n=>n&&typeof n.texte==='string'&&n.texte.trim()&&[...IA.plan.sources,'Ajout de la praticienne'].includes(n.origine)))throw Error()
+  const donnees=notes.map(({id,origine,texte})=>({id,origine,texte}))
+  let input,instructions,schema
+  if(task==='sort'){
+    if(typeof parents!=='boolean'||notes.length>85||notes.some((n,i)=>n.id!==i+1||(n.origine===IA.plan.sources[1])!==parents))throw Error()
+    instructions=IA.sort[+parents];schema=IA.schemas[+parents];input=donnees
+  }else if(task==='write'||task==='audit'){
+    if(!Object.hasOwn(items,section)||items[section].manual||notes.some(n=>typeof n.id!=='string'||!/^[a-z0-9-]{1,60}$/.test(n.id)||
+       (items[section].anamnese&&n.origine!==IA.plan.sources[1])))throw Error()
+    const ids=notes.map(n=>n.id)
+    if(new Set(ids).size!==ids.length)throw Error()
+    input={rubrique:items[section].label,notes:donnees}
+    if(task==='write'){
+      schema=obj({phrases:list(obj({texte:{type:'string'},ids:list({type:'string',enum:ids})}))})
+      instructions=IA.write[section]
+    }else{
+      if(!Array.isArray(phrases)||!phrases.length||phrases.some(y=>typeof y.texte!=='string'||!y.ids?.length||!y.ids.every(id=>ids.includes(id))))throw Error()
+      input.phrases=phrases.map(({texte,ids})=>({texte,ids}))
+      schema=IA.verif;instructions=IA.audit
+    }
+  }else throw Error()
+  return {model:IA.plan.models[task],store:false,reasoning:{effort:task==='sort'?'medium':'low'},
+    instructions,input:JSON.stringify(input),text:{format:{type:'json_schema',name:'plume_'+task,strict:true,schema}}}
+}
+export default {async fetch(req,env){
+  const url=new URL(req.url)
+  const visiteur=req.headers.get('oai-authenticated-user-id')
+  if(req.method==='GET'){
+    if(url.pathname==='/api/config')return json({ready:Boolean(visiteur&&env.OPENAI_API_KEY)})
+    if(url.pathname==='/'||url.pathname==='/plume.js')return new Response(url.pathname==='/'?HTML:SCRIPT,{headers:{...headers,'Content-Type':url.pathname==='/'?'text/html; charset=utf-8':'text/javascript; charset=utf-8'}})
+  }
+  if(req.method!=='POST'||url.pathname!=='/api/ia')return fail('Adresse inconnue.',404)
+  if(!visiteur||req.headers.get('Origin')!==url.origin||req.headers.get('X-Plume')!=='v2'||req.headers.get('Content-Type')!=='application/json')return fail('Accès privé requis.',403)
+  if(!env.OPENAI_API_KEY)return fail('Le service OpenAI du site reste à activer.',503)
+  let payload
+  try{
+    if(Number(req.headers.get('Content-Length'))>650000)throw Error()
+    const brut=await req.text()
+    if(brut.length>400000)throw Error()
+    payload=preparerRequete(JSON.parse(brut))
+  }catch{return fail('Sources ou paramètres incorrects. Vérifiez le classement.')}
+  try{
+    const res=await fetch('https://api.openai.com/v1/responses',{method:'POST',redirect:'error',
+      headers:{'Authorization':'Bearer '+env.OPENAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    if(!res.ok)return fail(res.status===429?'Quota ou débit dépassé. Réessayez plus tard.':'Service OpenAI indisponible. Vérifiez la configuration.',502)
+    const result=await res.json()
+    if(result.status!=='completed')throw Error()
+    const texte=result.output.filter(t=>t.type==='message').flatMap(t=>t.content).filter(x=>x.type==='output_text').map(x=>x.text).join('')
+    return json(JSON.parse(texte))
+  }catch{return fail('Réponse interrompue. Vérifiez les données avant de recommencer.',502)}
+}}

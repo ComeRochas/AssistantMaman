@@ -1,0 +1,22 @@
+Local · tri par règles, mise au propre sans modèle
+CLASSEMENT
+Destination exacte, file de vérification incluse — 156/162 (96,3 %)
+Rappel sur les faits à classer — 135/141 (95,7 %)
+Précision des rubriques proposées — 135/135 (100,0 %)
+Passages sensibles mis en attente — 21/21 (100,0 %)
+  passation → revoir × 1
+  alimentation → revoir × 1
+  autonomie → revoir × 1
+  gnosies → revoir × 1
+  fond → revoir × 1
+  lateralite → revoir × 1
+Dictée continue, fait isolé ET bien classé — 24/24 (100,0 %)
+
+RÉDACTION À PARTIR DES BONNES RUBRIQUES
+Observations citées par identifiant — 141/141 (100,0 %)
+Indices lexicaux retrouvés — 376/377 (99,7 %)
+Valeurs numériques conservées par rubrique — 21/21 (100,0 %)
+Côtés conservés par rubrique — 18/18 (100,0 %)
+Rubriques avec abréviations résiduelles surveillées — 1/131 (0,8 %)
+Rubriques avec alerte — 0/131 (0,0 %)
+Ces mesures ne jugent ni la fidélité sémantique complète ni la qualité du style.

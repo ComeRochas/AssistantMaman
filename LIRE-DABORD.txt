@@ -1,0 +1,34 @@
+PLUME 2  •  Bilans psychomoteurs
+
+ESSAI SANS INSTALLATION
+
+Décompressez l’archive, puis ouvrez Essayer-Plume.html dans un navigateur
+récent. Cliquez sur « Essayer un exemple ». Cette version autonome classe
+par mots-clés et met les notes au propre. Elle n’utilise aucun modèle.
+
+UTILISATION AVEC OPENAI SUR VOTRE ORDINATEUR
+
+Installez au préalable Python 3.10+ depuis https://www.python.org/downloads/
+Gardez les fichiers ensemble. Double-cliquez sur Ouvrir.command (Mac) ou
+Ouvrir.bat (Windows). Entrez une clé API privée dans le terminal. La saisie
+est masquée. Entrée seule permet de commencer sans clé si aucune n’est
+configurée. Gardez cette fenêtre ouverte pendant le travail.
+
+Si le lanceur ne s’ouvre pas, ouvrez le terminal dans ce dossier.
+Mac ou Linux    python3 app.py --cle
+Windows         py -3 app.py --cle
+Ouvrez l’adresse 127.0.0.1 affichée par le programme, si nécessaire.
+Le fichier static/index.html ne fonctionne pas isolément.
+
+CONSIGNES
+
+Placez les notes de l’entretien parental dans Anamnèse. Mettez les
+observations de séance dans les zones du dessous. Seul le premier bloc
+peut servir à la rédaction automatique de l’anamnèse.
+Pour reprendre votre travail, sauvegardez un fichier .plume avant de fermer
+l’onglet. Le mot de passe n’est pas récupérable. Les documents Word sont
+en clair. Vérifiez les sources, les chiffres et les réponses à la relecture.
+
+Utilisez des données fictives en attendant la validation du cadre de
+traitement. Le guide PDF est fourni à part. La documentation technique
+et les relevés d’essais sont dans README.md et tests/mesures-api.

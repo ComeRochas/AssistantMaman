@@ -1,0 +1,208 @@
+[
+  {
+    "source": 0,
+    "section": "dissociation",
+    "note": "escrimeur peine à coordonner bras jambes",
+    "reference": "Dans la posture de l’escrimeur, l’enfant peine à coordonner les bras et les jambes.",
+    "attendus": [
+      "escrimeur",
+      "bras",
+      "jambe"
+    ]
+  },
+  {
+    "source": 0,
+    "section": "passation",
+    "note": "en séance écoute attentive des consignes",
+    "reference": "L’enfant écoute attentivement les consignes en séance.",
+    "attendus": [
+      "ecout",
+      "consigne"
+    ]
+  },
+  {
+    "source": 0,
+    "section": "statique",
+    "note": "équilibre sur pointes stable",
+    "reference": "L’équilibre sur la pointe des pieds est stable.",
+    "attendus": [
+      "equilibre",
+      "pointe",
+      "stable"
+    ]
+  },
+  {
+    "source": 0,
+    "section": "revoir",
+    "note": "à vérifier en B2 attention auditive",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 0,
+    "section": "dynamique",
+    "note": "course alternance bras jambes",
+    "reference": "Au cours de la course, les bras et les jambes alternent.",
+    "attendus": [
+      "course",
+      "altern",
+      "bras",
+      "jambe"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "social",
+    "note": "joue dans la cour avec ses camarades",
+    "reference": "L’enfant joue avec ses camarades dans la cour.",
+    "attendus": [
+      "jou",
+      "camarade"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "sensoriel",
+    "note": "parents disent bruit aspirateur gênant",
+    "reference": "Les parents signalent une gêne au bruit de l’aspirateur.",
+    "attendus": [
+      "parent",
+      "bruit",
+      "aspirateur"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "garde",
+    "note": "chez assistante maternelle avant maternelle",
+    "reference": "L’enfant était accueillie par une assistante maternelle avant son entrée à l’école.",
+    "attendus": [
+      "assistante",
+      "maternelle"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "alimentation",
+    "note": "petite refus morceaux au repas",
+    "reference": "Petite, l’enfant refusait les morceaux pendant les repas.",
+    "attendus": [
+      "refus",
+      "morceau"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "sommeil",
+    "note": "parents sommeil sans difficulté",
+    "reference": "Les parents ne signalent pas de difficulté de sommeil.",
+    "attendus": [
+      "parent",
+      "sommeil"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "autonomie",
+    "note": "parents autonome habillage à la maison",
+    "reference": "D’après ses parents, l’enfant s’habille de façon autonome à la maison.",
+    "attendus": [
+      "parent",
+      "habill",
+      "autonom"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "soutien",
+    "note": "poussée assise résiste sans appui des mains",
+    "reference": "En position assise, l’enfant résiste à la poussée sans prendre appui sur les mains.",
+    "attendus": [
+      "poussee",
+      "sans",
+      "main"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "posture",
+    "note": "assise au sol dos arrondi",
+    "reference": "En position assise au sol, le dos est arrondi.",
+    "attendus": [
+      "sol",
+      "dos",
+      "arrondi"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "dessin",
+    "note": "dessin du corps visage occupe toute la page",
+    "reference": "Lors du dessin du corps, le visage occupe toute la page.",
+    "attendus": [
+      "visage",
+      "toute"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "fond",
+    "note": "extensibilité satisfaisante poignets",
+    "reference": "L’extensibilité des poignets est satisfaisante.",
+    "attendus": [
+      "extensibil",
+      "poignet"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "oculo",
+    "note": "puzzle animaux organisé",
+    "reference": "L’enfant procède de façon organisée lors du puzzle des animaux.",
+    "attendus": [
+      "puzzle",
+      "organis"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "dexterite",
+    "note": "prono supination symétrique synchronisée",
+    "reference": "La prono-supination symétrique est réalisée de façon synchronisée.",
+    "attendus": [
+      "supi",
+      "symetr",
+      "synchron"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "graphisme",
+    "note": "suivi de trajet continu",
+    "reference": "Le tracé est continu lors du suivi de trajet.",
+    "attendus": [
+      "trajet",
+      "continu"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "oculo",
+    "note": "jetons tirelire main D",
+    "reference": "L’enfant utilise la main droite pour introduire les jetons dans la tirelire.",
+    "attendus": [
+      "jeton",
+      "droit"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "lateralite",
+    "note": "préférence manuelle D",
+    "reference": "La préférence manuelle s’établit à droite.",
+    "attendus": [
+      "manuelle",
+      "droit"
+    ]
+  }
+]

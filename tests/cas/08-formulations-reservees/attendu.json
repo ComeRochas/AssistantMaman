@@ -1,0 +1,305 @@
+[
+  {
+    "source": 0,
+    "section": "revoir",
+    "note": "qui a rempli la grille de septembre ?",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 0,
+    "section": "passation",
+    "note": "pendant les tests demande souvent si c’est juste",
+    "reference": "Durant les épreuves, l’enfant demande fréquemment si la réponse est juste.",
+    "attendus": [
+      "demande",
+      "juste"
+    ]
+  },
+  {
+    "source": 0,
+    "section": "revoir",
+    "note": "pince fine mature ou immature à trancher",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 0,
+    "section": "dynamique",
+    "note": "à quatre pattes mains à plat",
+    "reference": "Lors du déplacement à quatre pattes, les mains sont posées à plat.",
+    "attendus": [
+      "pattes",
+      "main",
+      "plat"
+    ]
+  },
+  {
+    "source": 0,
+    "section": "oculo",
+    "note": "lacet à enfiler besoin de 2 démonstrations",
+    "reference": "Pour enfiler le lacet, l’enfant a besoin de 2 démonstrations.",
+    "attendus": [
+      "lacet",
+      "2",
+      "demonstr"
+    ]
+  },
+  {
+    "source": 0,
+    "section": "statique",
+    "note": "se tient sur 1 pied 4 secondes puis pose l’autre",
+    "reference": "L’enfant tient sur 1 pied durant 4 secondes avant de poser l’autre pied.",
+    "attendus": [
+      "1",
+      "pied",
+      "4"
+    ]
+  },
+  {
+    "source": 0,
+    "section": "ballon",
+    "note": "réception de la petite balle 2/6 bien mieux avec le gros ballon",
+    "reference": "L’enfant réceptionne la petite balle 2/6 fois et se montre plus à l’aise avec le gros ballon.",
+    "attendus": [
+      "balle",
+      "2/6",
+      "ballon"
+    ]
+  },
+  {
+    "source": 0,
+    "section": "revoir",
+    "note": "exemple imprimé de réussites 10/10",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 1,
+    "section": "alimentation",
+    "note": "depuis petit refuse les plats en sauce",
+    "reference": "Depuis la petite enfance, les plats en sauce sont refusés.",
+    "attendus": [
+      "refus",
+      "sauce"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "naissance",
+    "note": "naissance à 38 SA",
+    "reference": "La naissance a lieu à 38 semaines d’aménorrhée.",
+    "attendus": [
+      "naiss",
+      "38"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "autonomie",
+    "note": "mets ses vêtements seul à la maison",
+    "reference": "À la maison, l’enfant met seul ses vêtements.",
+    "attendus": [
+      "vetement",
+      "seul",
+      "maison"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "famille",
+    "note": "vit chez sa mère en semaine",
+    "reference": "En semaine, l’enfant vit chez sa mère.",
+    "attendus": [
+      "mere",
+      "semaine"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "soins",
+    "note": "ortho 1 fois par semaine depuis septembre",
+    "reference": "Un suivi orthophonique est rapporté à raison de 1 séance par semaine depuis septembre.",
+    "attendus": [
+      "ortho",
+      "1",
+      "septembre"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "developpement",
+    "note": "a fait ses premiers pas à 14 mois",
+    "reference": "Les premiers pas ont eu lieu à 14 mois.",
+    "attendus": [
+      "premier",
+      "14",
+      "mois"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "sommeil",
+    "note": "la mère doit rester à côté du lit pour qu’il trouve le sommeil",
+    "reference": "La mère reste près du lit jusqu’à l’endormissement de l’enfant.",
+    "attendus": [
+      "mere",
+      "lit"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "gnosies",
+    "note": "yeux fermés retrouve le bon doigt après contact",
+    "reference": "Les yeux fermés, l’enfant identifie le doigt touché.",
+    "attendus": [
+      "yeux",
+      "ferm",
+      "doigt"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "puzzle",
+    "note": "puzzle du corps terminé après aide pour les jambes",
+    "reference": "L’enfant termine le puzzle du corps après avoir été aidé pour placer les jambes.",
+    "attendus": [
+      "puzzle",
+      "aide",
+      "jambe"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "imitation",
+    "note": "repro des gestes complexes des mains difficile",
+    "reference": "L’enfant rencontre des difficultés pour reproduire les gestes complexes des mains.",
+    "attendus": [
+      "gest",
+      "main",
+      "diffic"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "graphisme",
+    "note": "le crayon glisse un peu dans la main",
+    "reference": "Le crayon glisse légèrement dans la main de l’enfant.",
+    "attendus": [
+      "crayon",
+      "gliss",
+      "main"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "fond",
+    "note": "ne se laisse pas mobiliser les épaules",
+    "reference": "L’enfant ne se laisse pas mobiliser les épaules.",
+    "attendus": [
+      "mobilis",
+      "epaul"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "soutien",
+    "note": "aux poussées en arrière pose les mains derrière",
+    "reference": "En réponse aux poussées vers l’arrière, l’enfant pose les mains derrière le dos.",
+    "attendus": [
+      "pousse",
+      "arriere",
+      "main"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "lateralite",
+    "note": "vise systématiquement de l’œil D au tube",
+    "reference": "L’enfant vise systématiquement avec l’œil droit dans le tube.",
+    "attendus": [
+      "vise",
+      "oeil",
+      "droit"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "orientation",
+    "note": "sait où est sa gauche sur elle avec temps de réflexion",
+    "reference": "L’enfant identifie sa gauche sur elle-même après un temps de réflexion.",
+    "attendus": [
+      "gauche",
+      "reflex"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "communication",
+    "note": "pointage présent pour montrer ce qu’il veut",
+    "reference": "L’enfant utilise le pointage pour montrer ce qu’il souhaite.",
+    "attendus": [
+      "pointage",
+      "montr"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "jeu",
+    "note": "invente une histoire pendant le jeu libre",
+    "reference": "Durant le jeu libre, l’enfant invente une histoire.",
+    "attendus": [
+      "histoire",
+      "jeu"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "temps",
+    "note": "connait jours semaine sauf jeudi",
+    "reference": "L’enfant connaît les jours de la semaine à l’exception du jeudi.",
+    "attendus": [
+      "jour",
+      "semaine",
+      "jeudi"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "rythme",
+    "note": "tape en décalage quand j’accélère le tempo",
+    "reference": "Les frappes se décalent lorsque j’accélère le tempo.",
+    "attendus": [
+      "decal",
+      "tempo"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "attention",
+    "note": "épreuve attention auditive non passée ce jour",
+    "reference": "L’épreuve d’attention auditive n’a pas été passée ce jour.",
+    "attendus": [
+      "attention",
+      "audit",
+      "jour"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "bucco",
+    "note": "tire la langue sur modèle",
+    "reference": "L’enfant tire la langue sur modèle.",
+    "attendus": [
+      "langue",
+      "modele"
+    ]
+  },
+  {
+    "source": 4,
+    "section": "revoir",
+    "note": "La marche sur ligne est précise",
+    "reference": "",
+    "attendus": []
+  }
+]

@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Plume · Bilans psychomoteurs</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDYgNDYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3QgeD0iMSIgeT0iMSIgaGVpZ2h0PSI0NCIgd2lkdGg9IjQ0IiByeD0iMTQiIGZpbGw9IiMxODU5NTEiLz48cGF0aCBkPSJNMTIgMzJDMTAgMjIgMTcgMTAgMzYgOEwzMyAxNyAyNSAyMSAzMiAyMFEyNyAzMSAxNiAzMVoiIGZpbGw9IiNmM2VkZGEiLz48cGF0aCBkPSJNOSAzOFExOSAyMiAzMSAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTFjNWFkIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4xIi8+PC9zdmc+Cg==" type="image/svg+xml">
+  <style>:root{--ink:#203d39;--text:#344743;--mute:#637772;--green:#145b51;--mint:#e4f0e9;--line:#dce4de;--paper:#fff;--bg:#f6f7f3;--sand:#fbf1de;--hfont:Georgia,'Times New Roman',serif;--shade:0 2px 3px #183e3204,0 6px 22px #1c463405;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg);scroll-padding-top:104px}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button{border:none;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:550;min-height:40px;padding:8px 14px;border-radius:10px;transition:background .16s,box-shadow .16s,color .16s}
+button:hover,a:hover{color:var(--green);background:#edf3ee}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.52;cursor:default;transform:none}
+:focus-visible{outline:3px solid #6aab99;outline-offset:3px}
+.ic{height:18px;width:18px;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.primary,.danger{background:var(--green);color:white;min-height:46px;padding:11px 22px;box-shadow:0 3px 6px #14392e14;font-weight:600;gap:12px}
+.primary:not(:disabled):hover{background:#0b453e;color:#fff}
+.primary:disabled{background:#326f65;opacity:.76}
+.reverse{flex-direction:row-reverse}
+.danger,.danger:hover,.listening{background:#913627!important;color:#fff!important}
+.soft,.icon{background:#fff;border:1px solid #d6e0d9;color:var(--ink)}
+.soft:hover,.icon:hover{background:#f2f7f3}
+.icon{padding:9px;min-width:40px}
+.text,.link{color:var(--green);font-weight:550}
+.link{flex-direction:row-reverse;justify-content:start;padding:4px 0;min-height:30px}
+.link:hover{background:none;text-decoration:underline}
+.mic,.selected,.mode,.checked{background:var(--mint);color:var(--green)}
+.mode{border-radius:30px;min-height:32px;font-size:13px;font-weight:500;gap:7px;white-space:nowrap;align-self:center}
+.mode:hover,.mic:hover,.selected:hover{background:#d6e9df}
+.mode .ic,small .ic,footer .ic{width:15px;height:15px}
+.wrap,main{width:min(1120px,91vw);margin-inline:auto}
+#head{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+#head .wrap{width:min(1310px,93vw)}
+.bar,.tools,.topline,.intro,.actions,.endline,.inputtools,.filters,.facttools,.under,.dock .wrap,footer .wrap{display:flex;align-items:center;gap:12px}
+.bar,.topline,.intro,.endline,.dock .wrap,footer .wrap{justify-content:space-between}
+.bar{min-height:82px;position:relative}
+.brand{font-family:var(--hfont);font-size:32px;letter-spacing:-1.45px;color:#16483f;display:flex;align-items:center;gap:10px}
+nav{display:flex;align-items:center;gap:7px;position:absolute;left:48%;transform:translateX(-50%)}
+nav button{padding:7px 8px;color:#64726f;font-weight:500}
+nav b{border-radius:50%;height:26px;width:26px;background:#f0f3f0;color:#6b7b76;font-size:13px;display:grid;place-items:center;font-weight:550}
+nav i{display:block;width:28px;height:1px;background:#d6dfda}
+nav [aria-current]{color:var(--green);font-weight:650}
+nav [aria-current] b{color:white;background:var(--green)}
+nav button:has(.ic) b{background:var(--mint);color:var(--green)}
+.tools{gap:7px}.tools .text{color:var(--text)}
+.intro{margin:40px 0 26px;align-items:flex-end}
+h1,h2,h3{color:var(--ink);line-height:1.25}
+h1{font:normal clamp(34px,3.8vw,46px)/1.16 var(--hfont);letter-spacing:-1.6px}
+.intro p{font-size:16px;color:var(--mute);margin-top:8px}
+h2{font-size:19px;font-weight:600;letter-spacing:-.4px}
+h3{font-size:16px;font-weight:600}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:24px;align-items:stretch}
+.card,.document,.fact{border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shade);overflow:hidden}
+.work{display:flex;flex-direction:column;min-height:490px}
+.tabs{display:flex;align-items:stretch;padding:0 20px;gap:8px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.tabs button{position:relative;min-height:62px;padding:8px 10px;color:#62726e;font-weight:500;white-space:nowrap;border-radius:0}
+.tabs button[aria-pressed=true]{color:var(--green);font-weight:650}
+.tabs button[aria-pressed=true]:after{content:"";position:absolute;height:3px;border-radius:2px;bottom:0;left:7px;right:7px;background:var(--green)}
+.tabs i.has{width:6px;height:6px;background:#bc7952;border-radius:50%}
+.pad{display:flex;flex:1;flex-direction:column;padding:23px 30px}
+input[type=text],input[type=password],textarea,select{display:block;background:#fcfdfc;width:100%;border:1px solid #d3ded7;border-radius:9px;padding:10px 12px;color:#213b36;font-size:15px;font-weight:400;min-width:0;resize:vertical;line-height:1.45}
+::placeholder{color:#81908b;opacity:1}
+#notes{flex:1;min-height:300px;resize:none;padding:0 0 0 1px;border:none;border-radius:0;font:17px/35px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:repeating-linear-gradient(transparent 0,transparent 34px,#edf1ed 34px,#edf1ed 35px);background-attachment:local}
+#notes:focus{outline:none}
+.work:focus-within{border-color:#a6c2b6}
+#notes::placeholder{color:#788a83}
+#interim{color:var(--mute);font-style:italic;max-height:85px;overflow:auto}
+.inputtools{padding:15px 25px;border-top:1px solid #e8eee8;gap:5px}
+.inputtools .text{color:#52655e}
+.inputtools .mic{padding-inline:19px}
+#counter{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap}
+.rightcol{display:flex;flex-direction:column;gap:18px}
+.info{padding:23px}
+.info .ic{margin-right:5px;color:var(--green)}
+.info h2{display:flex;gap:5px;align-items:center}
+.optional,small,.tiny,.explain,footer,#noteCount,#relus{font-size:13px;color:var(--mute)}
+.optional{font-size:12px;background:#f3f5f2;padding:3px 8px;border-radius:6px}
+.fields{margin:18px 0 13px;display:grid;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#344740;font-weight:550}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+small,.info small,footer span{display:flex;align-items:center;gap:4px;line-height:1.5}
+.info small{font-size:12px;margin:17px 0 -2px;padding-top:15px;border-top:1px solid #e9eee9}
+small .ic{min-width:14px}
+summary{font-size:13px;color:var(--green);font-weight:550}
+summary:hover{text-decoration:underline}
+.demo{background:#e8efe7;position:relative;overflow:hidden;padding:22px;border-radius:17px;flex:1;min-height:162px}
+.demo img{width:144px;position:absolute;bottom:10px;right:-11px;pointer-events:none}
+.demo h3{font:normal 23px/1.18 var(--hfont);letter-spacing:-.6px}
+.demo p{font-size:14px;max-width:175px;margin:7px 0;color:#506960;line-height:1.44}
+.demo .link{font-size:13px;position:relative}
+.endline{padding-top:22px}
+#noteCount{font-size:14px}
+footer .wrap{border-top:1px solid var(--line);padding:16px 0 22px;margin-top:35px}
+footer span{gap:7px}
+footer .text{font-size:13px}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:32px;padding-bottom:58px;align-items:start}
+.index{position:sticky;top:104px;max-height:calc(100vh - 208px);overflow-y:auto;scrollbar-width:thin;padding:2px}
+.toolsvert{display:grid;gap:4px}
+.eyebrow{font-size:11px;color:#68837b;letter-spacing:1.7px;font-weight:650;text-transform:uppercase;margin:24px 0 7px 10px}
+.toc a{padding:7px 11px;font-size:14px;display:block;border-radius:7px}
+.filters{overflow-x:auto;border-bottom:1px solid #dce5dc;padding-bottom:17px;margin-bottom:24px;gap:8px}
+.filters button{white-space:nowrap}
+.groupe+.groupe{margin-top:36px}
+.groupe h2{font:normal 27px/1.28 var(--hfont);letter-spacing:-.6px}
+.groupe h3,.modalbody h3{margin:22px 0 6px}
+.explain{margin-bottom:11px}
+.fact{padding:16px 20px;margin-block:10px;border-radius:13px}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px}
+.tag{color:#42665e;background:#edf3ef;padding:2px 8px;border-radius:5px}
+.issue{color:#865322}
+.fact.uncertain{border-color:#dfc797}
+.facttools{gap:5px;flex-wrap:wrap}
+.facttools .icon,.under .icon{min-width:34px;min-height:34px;padding:5px;border:none;color:#526960}
+.facttools select{width:min(385px,100%);margin-right:auto;font-size:14px;padding-block:7px}
+.fact .link{margin-top:8px}
+.grow{background:none;font-size:16px;line-height:1.65;padding:7px 5px;width:calc(100% + 10px);margin:4px -5px;resize:none;overflow-y:hidden;border-color:transparent;border-radius:6px}
+.grow:hover{background:#fafbf8;border-color:#e3eae3}
+.grow:focus{border-color:#8bb5a7;outline:none}
+.notice,.amber{background:var(--sand);color:#78491e;font-size:14px;border-radius:10px;padding:12px 16px}
+.work .notice{margin:12px 25px 0}
+.notice ul{margin-block:3px}
+.dock{position:fixed;bottom:0;left:0;right:0;border-top:1px solid #d0ddd5;background:white;z-index:4;box-shadow:0 -6px 24px #26463806}
+.dock .wrap{min-height:78px}
+.dock #relus{margin-right:auto}
+main:has(.dock)+#paper+footer{margin-bottom:82px}
+.document{padding:50px 6%;border-radius:9px}
+.letterhead{text-align:center;border-bottom:1px solid var(--line);padding-bottom:25px;margin-bottom:24px;color:var(--mute)}
+.letterhead h2{font:normal 35px/1.3 var(--hfont);letter-spacing:-.9px;color:var(--green);margin:14px 0 5px}
+.letterhead h3{font-size:20px;margin:11px auto 4px}
+.practice,.to,.signature{white-space:pre-line;font-size:14px;text-align:left}
+.signature{text-align:right;margin:24px 0}
+.to{margin-top:12px}
+.document .notice{margin:10px 0 20px}
+.paragraph{margin-bottom:16px}
+.paragraph .grow{font-family:var(--hfont);font-size:18px;line-height:1.69}
+.under{gap:4px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid #ebefea}
+.under button{font-size:13px;min-height:32px;padding:5px 8px;font-weight:500}
+.under button .ic{width:16px;height:16px}
+.validate{margin-left:auto;color:#28665c;border:1px solid #d5e0d9}
+.under details{margin-right:6px;font-size:14px}
+.under details[open]{background:#f4f7f2;flex-basis:100%;padding:12px;border-radius:9px}
+.under li{margin-top:6px}
+.under li li{color:var(--mute);font-size:13px}
+dialog{border:none;padding:26px;border-radius:20px;box-shadow:0 24px 100px #1c36283b;color:var(--text);width:min(490px,94vw);max-height:89vh}
+dialog.wide{width:min(700px,94vw)}
+dialog::backdrop{background:#1b352f64;backdrop-filter:blur(3px)}
+dialog h2{font:normal 25px var(--hfont)}
+dialog .topline .icon{border:none}
+.modalbody{font-size:15px;margin-top:14px}
+.modalbody p,.modalbody label,.modalbody select,.modalbody textarea{margin-block:13px}
+.modalbody label textarea{margin-block:0}
+.choice{flex-direction:row;align-items:center;gap:9px;font-weight:600;font-size:15px}
+.choice input{width:17px;height:17px;accent-color:var(--green)}
+.actions{justify-content:flex-end;margin-top:22px}
+.preview{padding:13px 15px;border-radius:10px;background:#f4f7f3;max-height:36vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.preview p{margin:6px 0;font-size:14px}
+#toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);z-index:10;background:#1a4941;color:#fff;padding:13px 20px;border-radius:13px;font-size:14px;box-shadow:0 5px 15px #1c362825;width:max-content;max-width:94vw}
+#toast.err{background:#803f28}
+.busy{text-align:center;padding:24px 0}
+.busy p{color:var(--mute);margin-top:8px;font-size:14px}
+.wheel{display:block;width:30px;height:30px;border:3px solid var(--mint);border-top-color:var(--green);border-radius:50%;margin:0 auto 20px;animation:rotate 1s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+#paper{display:none}
+@media(min-width:1450px) and (min-height:950px){.work{min-height:555px}.intro{margin-top:54px}.demo img{width:165px}.demo p{max-width:235px}}
+@media(max-width:1110px){nav{position:static;transform:none}nav i{width:14px}.tools .text span{display:none}.columns{grid-template-columns:minmax(0,1fr) 292px}.tabs{gap:1px;padding:0 9px}.layout{grid-template-columns:200px minmax(0,1fr);gap:20px}.toolsvert .soft{font-size:13px;padding:7px}.demo img{width:135px}.demo p{max-width:145px}}
+@media(max-width:925px){.bar{flex-wrap:wrap;min-height:0;padding:13px 0 7px;row-gap:6px}nav{width:100%;order:3;justify-content:center;gap:15px}nav i{width:40px}.intro{margin:24px 0 19px}.columns{grid-template-columns:minmax(0,1fr)}.rightcol{display:grid;grid-template-columns:minmax(0,1fr) 245px}.work{min-height:370px}#notes{min-height:220px}.info{padding:17px}.demo img{width:180px;right:0}.layout{display:block}.index{position:static;margin-bottom:18px}.toc{display:none}.toolsvert{display:flex;flex-wrap:wrap}.endline{position:sticky;bottom:0;background:var(--bg);z-index:3;padding:13px 0}.dock .wrap{min-height:68px}.tabs button{padding-inline:15px}.inputtools{padding:11px 18px}:root{scroll-padding-top:140px}}
+@media(max-width:640px){.wrap,main{width:92vw}.brand{font-size:27px;gap:6px}.brand img{width:32px;height:32px}.tools{gap:2px}.tools button{padding:7px 9px;font-size:13px}.tools .icon{border:none}.bar{padding:9px 0 6px}.intro{align-items:flex-start;position:relative}.intro p{font-size:14px}.mode{font-size:12px;gap:4px;position:absolute;right:0;top:3px;padding:5px 9px}.intro h1{font-size:29px;letter-spacing:-1px;max-width:66%}nav{gap:3px}nav i{width:13px}nav b{width:21px;height:21px}nav button{gap:5px;font-size:13px}.tabs button{padding-inline:11px;min-height:50px;font-size:13px}.pad{padding:16px 18px}#notes{font-size:16px;line-height:31px;background-size:100% 31px;background-image:repeating-linear-gradient(transparent 0,transparent 30px,#eef0ef 30px,#eef0ef 31px)}.inputtools{padding:10px;gap:3px}.inputtools button,.inputtools .mic{padding:7px 10px;font-size:13px}.inputtools #counter{font-size:12px}.rightcol{display:flex}.demo img{width:41%}.demo p{max-width:58%}#noteCount{display:none}.endline button{width:100%}.endline{padding:10px 0}.dock .wrap{gap:5px}.dock button{font-size:13px;gap:5px;padding:9px}.dock .tiny,.dock #relus,.dock [data-act=print] span{display:none}.dock [data-act=filter]{font-size:12px;padding:5px}.dock [data-act=filter] .ic{display:none}.dock [data-act=nav] span{display:none}.filters{gap:0}.filters button,.toolsvert button{padding:7px 9px;font-size:13px}.fact{padding:13px}.facttools select{width:100%;flex-basis:100%}.groupe h2{font-size:23px}.document{padding:23px 17px}.paragraph .grow{font-size:17px}.under button{padding:5px;font-size:12px}.letterhead h2{font-size:29px}.modalbody{font-size:14px}dialog{padding:18px}footer .wrap{gap:10px}footer span{font-size:12px}footer .text{white-space:nowrap;font-size:12px}footer .wrap{margin-top:10px}input[type=text],textarea,select{font-size:16px}}
+@page{size:A4;margin:18mm 20mm}
+@media print{
+  :root,body{background:#fff;color:#222;font-size:11pt}
+  body>*{display:none!important}
+  #paper{display:block!important}
+  #paper h2,#paper h3{break-after:avoid}
+  #paper p{white-space:pre-line;orphans:3;widows:3;line-height:1.45;margin:6pt 0 10pt}
+  #paper .groupe h2{font:600 14pt Arial,sans-serif;color:#18554e}
+  #paper .groupe h3{font-size:12pt;margin-top:10pt}
+  #paper .groupe+.groupe{margin-top:18pt}
+  #g-principes{break-before:page}
+}
+.noteStack{display:flex;flex-direction:column;gap:18px;min-width:0}
+.noteStack .work{min-height:0}
+.parents .topline{padding:16px 24px 0}
+.parents label{font:inherit;color:inherit}
+.parents .origin{display:flex;align-items:center;gap:5px;color:var(--green);font-size:14px}
+.parents .origin svg{width:15px;height:15px}
+.hint,.archives{margin:2px 24px 0;font-size:14px;color:#51665f}
+.archives{margin-bottom:10px}
+.noteStack .pad{padding:14px 24px}
+.noteStack .inputtools{padding:9px 18px;flex-wrap:wrap}
+.noteStack .inputtools span[id^=counter]{margin-left:auto;color:var(--mute);font-size:14px}
+.observations{flex:1}
+.observations .tabs button{min-height:48px}
+.noteStack #notes,#anamnese{min-height:110px;resize:vertical;flex:1;line-height:30px;font-size:16px;border:0;border-radius:0;padding:0 2px;background:repeating-linear-gradient(transparent 0,transparent 29px,#e6eee9 29px,#e6eee9 30px);background-attachment:local}
+.noteStack #notes{min-height:150px}
+#interimA{color:var(--mute);font-style:italic}
+textarea[readonly].grow{background:#f7faf8}
+@media(max-width:600px){.noteStack .pad,.parents .topline{padding:12px 15px}.parents .topline{padding-bottom:0}.hint{margin-inline:15px}.noteStack .inputtools{padding:7px}.parents .origin{font-size:12px}.noteStack .inputtools span[id^=counter]{font-size:12px}.tabs{gap:0}.observations .tabs button{padding-inline:7px}}
+</style>
+  <script type="module">const WEBPLAN={"plan":[{"title":"Demande et contexte","label":"Demande","items":[{"id":"motif","label":"Motif de la demande","rule":"Ce qui motive le bilan, demandeur et plainte initiale.","manual":false,"anamnese":false},{"id":"soins","label":"Autres bilans et soins","rule":"Bilans, accompagnements déjà réalisés ou en cours. Garder la source.","manual":false,"anamnese":false}]},{"title":"Anamnèse","label":"Anamnèse","items":[{"id":"famille","label":"Environnement familial","rule":"Fratrie, lieu de vie et organisation familiale.","manual":false,"anamnese":true},{"id":"naissance","label":"Grossesse et naissance","rule":"Grossesse, terme, accouchement et période périnatale.","manual":false,"anamnese":true},{"id":"sante","label":"Santé générale","rule":"Antécédents et santé rapportés, sans diagnostic nouveau.","manual":false,"anamnese":true},{"id":"alimentation","label":"Alimentation","rule":"Tétées, diversification, textures et repas.","manual":false,"anamnese":true},{"id":"sommeil","label":"Sommeil","rule":"Endormissement, réveils et rythme de sommeil.","manual":false,"anamnese":true},{"id":"developpement","label":"Développement psychomoteur","rule":"Acquisitions motrices racontées, âges, déplacements précoces, vélo.","manual":false,"anamnese":true},{"id":"proprete","label":"Maîtrise sphinctérienne","rule":"Propreté, continence, besoin d’aide aux toilettes.","manual":false,"anamnese":true},{"id":"langage","label":"Langage","rule":"Histoire des premiers mots et phrases.","manual":false,"anamnese":true},{"id":"sensoriel","label":"Particularités sensorielles au quotidien","rule":"Réactions sensorielles décrites par l’entourage.","manual":false,"anamnese":true},{"id":"garde","label":"Mode de garde","rule":"Crèche, assistante maternelle, séparations précoces.","manual":false,"anamnese":true},{"id":"ecole","label":"Scolarité","rule":"Adaptation scolaire, apprentissages et remarques de l’enseignant.","manual":false,"anamnese":true},{"id":"social","label":"Relations avec les pairs","rule":"Interactions avec les autres enfants, hors passation.","manual":false,"anamnese":true},{"id":"loisirs","label":"Activités extrascolaires","rule":"Sports et loisirs pratiqués habituellement.","manual":false,"anamnese":true},{"id":"autonomie","label":"Autonomie et vie quotidienne","rule":"Toilette et habillage rapportés, gestes du quotidien.","manual":false,"anamnese":true},{"id":"jeumaison","label":"Jeu à la maison","rule":"Jeux et intérêts habituels décrits par les proches.","manual":false,"anamnese":true},{"id":"emotions","label":"Expression et régulation émotionnelle","rule":"Émotions, apaisement et stratégies relatés par les proches.","manual":false,"anamnese":true}]},{"title":"Observations transversales au cours du bilan","label":"Observations","items":[{"id":"entretien","label":"Durant l’entretien","rule":"Ce que j’observe de l’enfant pendant la rencontre avec les parents.","manual":false,"anamnese":false},{"id":"passation","label":"Au cours des épreuves","rule":"Relation, engagement, compréhension et disponibilité observés au fil des séances.","manual":false,"anamnese":false}]},{"title":"Régulation tonique et posturale","label":"Tonus","items":[{"id":"fond","label":"Tonus de fond","rule":"Ballant, extensibilité, détente passive et latéralité tonique à l’examen.","manual":false,"anamnese":false},{"id":"soutien","label":"Tonus de soutien","rule":"Résistance aux poussées, maintien axial lors du déséquilibre provoqué.","manual":false,"anamnese":false},{"id":"action","label":"Tonus d’action","rule":"Syncinésies en mouvement, marionnettes et diadococinésies.","manual":false,"anamnese":false},{"id":"retenir_tonus","label":"Ce que l’on retient","rule":"Conclusion tonique formulée par la praticienne.","manual":true,"anamnese":false}]},{"title":"Intégration du schéma corporel","label":"Schéma corporel","items":[{"id":"corps","label":"Connaissance des parties du corps","rule":"Somatognosie, désignation ou dénomination et image du corps.","manual":false,"anamnese":false},{"id":"dessin","label":"Dessin du bonhomme","rule":"Contenu et organisation de la représentation humaine.","manual":false,"anamnese":false},{"id":"puzzle","label":"Puzzle du corps","rule":"Assemblage et orientation du corps humain uniquement.","manual":false,"anamnese":false},{"id":"imitation","label":"Imitation de gestes","rule":"Imitation des bras, mains et doigts, en miroir ou en direct.","manual":false,"anamnese":false},{"id":"postures","label":"Imitation de postures","rule":"Postures du corps entier en miroir ou en vérité.","manual":false,"anamnese":false},{"id":"gnosies","label":"Gnosies tactiles digitales","rule":"Discrimination du doigt stimulé.","manual":false,"anamnese":false},{"id":"retenir_corps","label":"Ce que l’on retient","rule":"Conclusion de la praticienne sur le schéma corporel.","manual":true,"anamnese":false}]},{"title":"Modulation sensorielle","label":"Modulation sensorielle","items":[{"id":"modulation","label":"Modulation sensorielle","rule":"Réactions sensorielles mises en évidence au bilan ou analyse sensorielle explicite.","manual":false,"anamnese":false}]},{"title":"Compétences posturo-motrices et coordinations globales","label":"Motricité globale","items":[{"id":"posture","label":"Organisation posturale","rule":"Posture habituelle observée, appuis au sol, axe, pieds, genoux.","manual":false,"anamnese":false},{"id":"dynamique","label":"Coordinations motrices globales dynamiques","rule":"Ramper, quatre pattes, marche y compris sur ligne ou sur pointes, course et sauts observés.","manual":false,"anamnese":false},{"id":"statique","label":"Équilibre statique","rule":"Maintien immobile, appui unipodal, équilibre sur pointes à l’arrêt.","manual":false,"anamnese":false},{"id":"ballon","label":"Coordinations visuo-motrices","rule":"Lancer, réception, visée, rebond, balle, ballon ou sac lesté.","manual":false,"anamnese":false},{"id":"dissociation","label":"Dissociations motrices","rule":"Séquences segmentaires coordonnées et automatisation hors rythme imposé.","manual":false,"anamnese":false},{"id":"reflexes","label":"Réflexes archaïques","rule":"Ne conserver que les constats explicitement choisis par la praticienne.","manual":true,"anamnese":false},{"id":"retenir_global","label":"Ce que l’on retient","rule":"Conclusion motrice explicite de la praticienne.","manual":true,"anamnese":false}]},{"title":"Habiletés oculo-manuelles et motricité fine","label":"Motricité fine","items":[{"id":"dexterite","label":"Dextérité digitale et praxies manuelles","rule":"Opposition, pince isolée, déliement, prono-supination, qualité des gestes symboliques.","manual":false,"anamnese":false},{"id":"oculo","label":"Coordinations oculo-manuelles","rule":"Manipulations guidées par le regard, laçage, perles, cubes, jetons et puzzle ordinaire.","manual":false,"anamnese":false},{"id":"graphisme","label":"Graphisme et écriture","rule":"Posture au bureau pendant la trace, crayon, feuille, trajet, formes et écriture.","manual":false,"anamnese":false},{"id":"habillage","label":"Praxies de l’habillage","rule":"Habillage réellement observé en séance, boutons et fermetures.","manual":false,"anamnese":false},{"id":"bucco","label":"Praxies bucco-linguo-faciales","rule":"Mouvements volontaires des lèvres, des joues et de la langue.","manual":false,"anamnese":false},{"id":"retenir_fin","label":"Ce que l’on retient","rule":"Conclusion explicite sur la motricité fine.","manual":true,"anamnese":false}]},{"title":"Latéralité","label":"Latéralité","items":[{"id":"lateralite","label":"Latéralité","rule":"Préférences fonctionnelles manuelle, oculaire et pédestre évaluées. Ni repérage D/G, ni main du crayon seule.","manual":false,"anamnese":false}]},{"title":"Organisation spatiale","label":"Espace","items":[{"id":"espace","label":"Repères et ajustement à l’espace","rule":"Vocabulaire spatial, se placer, adapter ses pas ou reproduire un parcours.","manual":false,"anamnese":false},{"id":"orientation","label":"Orientation spatiale","rule":"Droite et gauche sur soi, autrui ou objets, croisement, orientation sur plan.","manual":false,"anamnese":false}]},{"title":"Organisation temporelle","label":"Temps","items":[{"id":"temps","label":"Repères temporels","rule":"Temps social, jours, mois, chronologie et routines comme repères.","manual":false,"anamnese":false},{"id":"rythme","label":"Organisation rythmique","rule":"Tempo, frappes, synchronisation sur métronome et rythmes reproduits.","manual":false,"anamnese":false}]},{"title":"Régulation tonico-émotionnelle","label":"Régulation émotionnelle","items":[{"id":"regulation","label":"Régulation tonico-émotionnelle","rule":"Émotions et stratégies corporelles observées en séance, hors récit parental.","manual":false,"anamnese":false}]},{"title":"Relation et communication","label":"Communication","items":[{"id":"communication","label":"Relation et communication","rule":"Modalités d’échange, pointage et langage observés et spécifiquement évalués.","manual":false,"anamnese":false}]},{"title":"Fonctions exécutives et attentionnelles","label":"Attention","items":[{"id":"attention","label":"Attention et fonctions exécutives","rule":"Épreuve dédiée d’attention, d’inhibition, de flexibilité ou de planification.","manual":false,"anamnese":false}]},{"title":"Activité ludique","label":"Jeu en séance","items":[{"id":"jeu","label":"Activité ludique","rule":"Jeu libre et scénarios directement observés en séance.","manual":false,"anamnese":false}]},{"title":"Synthèse et hypothèses de compréhension","label":"Synthèse","items":[{"id":"synthese","label":"Synthèse et hypothèses de compréhension","rule":"Texte de synthèse explicitement fourni par la praticienne.","manual":true,"anamnese":false}]},{"title":"Projet de soin psychomoteur","label":"Projet de soin","items":[{"id":"projet","label":"Projet de soin psychomoteur","rule":"Objectifs et modalités de soin explicitement formulés par la praticienne.","manual":true,"anamnese":false},{"id":"orientations","label":"Orientations","rule":"Préconisations et orientations explicitement dictées.","manual":true,"anamnese":false}]},{"title":"Principes du bilan psychomoteur","label":"Annexe","items":[{"id":"principes","label":"Principes du bilan psychomoteur","rule":"Notice générale de la praticienne.","manual":true,"anamnese":false},{"id":"epreuves","label":"Épreuves utilisées pour ce bilan","rule":"Liste confirmée par la praticienne, sans déduire une batterie d’un exercice.","manual":true,"anamnese":false}]}],"sources":["Notes libres","Anamnèse","Séance 1","Séance 2","Trame à vérifier"],"web":true,"offline":true,"ready":false,"models":{"sort":"gpt-6.3-astra","write":"gpt-6.2-sol","audit":"gpt-6.2-sol"}}, WEBREGLES={"vigilance":[["Moment de l’observation à vérifier",["entre (?:les |deux |2 )?(?:epreuves|activites|taches|exercices)|interclasse|pendant (?:les )?pauses","en fin de (?:seance|passation)|a la fin (?:de |des )?(?:la |l.)?(?:seance|passation|epreuves)","au debut|en debut de seance"]],["Support ou matériel différent",["mur\\w*","table\\w*","chaise\\w*","banc\\w*","tapis","barre\\w*","coussin\\w*","ballon\\w*","cerceau\\w*"]],["Généralisation d’une observation ponctuelle",["toujours|systematiquement|constamment|exclusivement|habituellement|a chaque fois|en permanence","preference|preferentiellement|dominance|dominant\\w*|droitie\\w*|gauche[r]\\w*"]],["Partie du corps ou cible du geste à vérifier",["coudes?","genoux?","nuque","menton","oreilles?","nez","talons?","chevilles?","epaules?","poignets?","orteils?","pouces?","index","auriculaire","annulaire","front","joues?","hanches?","trous?","cible\\w*"]]],"indices":{"motif":"\\b(?:motif\\b|demande (?:de |du )?bilan|adresse[e]? par|consulte pour)","soins":"\\b(?:ortho\\b.*(?:fois|semaine|mois)|suivi (?:en |par |ortho|psy)|bilan (?:orl|orth|psy|opht)|consultation (?:orl|opht)|deja vu)","famille":"\\b(?:fratrie|vit (?:avec|chez)|garde alternee|soeur|frere|parents separes)","naissance":"\\b(?:grossesse|a terme|naissance|cesarienne|accouchement|prematur|voie basse)","sante":"\\b(?:sante|otite|bronchio|hospitalis|rgo\\b|rhinopharyng|anteced)","alimentation":"\\b(?:repas|aliment|allait|mange|biberon|diversif|tetee)","sommeil":"\\b(?:sommei|endorm|s.endort|reveils?|nuits?\\b|sieste|coucher)","developpement":"\\b(?:acquisition.*marche|a marche|marche (?:autonome |seul[e]? )?(?:a |vers )?\\d+ ?(?:m\\b|mois|an)|marche .{0,30}(?:vers |a )\\d+ mois|debut.*marche|premiers pas|retournement|petit[e]? .*ramp|velo|(?:quatre|4) pattes (?:a |vers |des )?\\d+ *(?:m\\b|mois|an))","proprete":"\\b(?:proprete|continence|sphinct|toilett|accident.*(?:nuit|jour|urin)|encopre|enures)","langage":"\\b(?:langage|premiers mots|premieres phrases|a parle)","sensoriel":"\\b(?:sensori|bruits?|odeurs?|etiquettes?|toler.*texture|sensib.*(?:son|touch|lumiere))","garde":"\\b(?:creche|nounou|assistante maternelle|mode de garde)","ecole":"\\b(?:ecole|scolari|enseignant|maitresse|en classe|apprentissages|instit\\b)","social":"\\b(?:pairs|camarade|copain|copine|amities|recreation)","loisirs":"\\b(?:extrascolaire|extra.scolaire|atelier (?:de |d.)?(?:peinture|theatre|dessin|artistique)|club|danse le|piscine)","autonomie":"\\b(?:autonomie|autonome|s.habill|se lave|quotidien|aide.*habill|habillage (?:avec|sans) aide)","jeumaison":"\\b(?:joue (?:avec|a|souvent)|aime (?:jouer|les jeux)|jeux? (?:a la maison|de construction|prefere))","emotions":"\\b(?:emotion|frustration|colere|s.apais|pleurs|angoisse|se calme)","entretien":"\\b(?:(?:pendant|durant|a|lors de) l.entretien|durant la rencontre)","passation":"\\b(?:en seance|passation|durant (?:les|le) (?:epreuves|bilan)|cooper|investi|consignes?|souri|applique|se decourage|entre les epreuves|disponibilite)","fond":"\\b(?:tonus (?:de )?fond|ballant (?:des? |du )?(?:poign|chevill|pied)|extensibil|mobi\\w* passiv|lateralite tonique|relachement passif)","soutien":"\\b(?:poussees?|tonus (?:de )?soutien|resist.*(?:tronc|assis))","action":"\\b(?:syncin|diadoc|marionnettes|tonus d.action)","retenir_tonus":"\\b(?:retenir tonus)","corps":"\\b(?:somatogn|parties du corps|nomme .*corps|designe .*coude|image du corps)","dessin":"\\b(?:dessin (?:du |de |d.un )?(?:corps|bonhomme|lui|soi|personnage)|dessine (?:un |le |son )?(?:bonhomme|visage)|autoportrait|se dessine|bonhomme)","puzzle":"\\b(?:puzzle (?:du |de |d.un )?(?:corps|corporel|garcon|fille|humain))","imitation":"\\b(?:imit.*(?:bras|doigt|main|geste|miroir)|gestes (?:des? |simples|complexes|en miroir)|reproduit .*gestes)","postures":"\\b(?:imit.*posture|postures? (?:en |statiques?))","gnosies":"\\b(?:gnosie.*(?:tact|digit)|doigt.*(?:stimule|touche)|discrimination tactile|tactile digitale)","retenir_corps":"\\b(?:retenir schema)","modulation":"\\b(?:modulation sensorielle|propriocept|pressions profondes|stimulations? (?:sensori|vestibul)|en seance.*bruit)","posture":"\\b(?:assise? au sol|posture assise|position assise|appui palmaire|organisation posturale|tailleur|valgum|voute plantaire)","dynamique":"\\b(?:march[e]? (?:sur|avant|arriere|ligne|en ligne|talons|pointes|spontan)|marche$|court\\b|courir|course|sauts?|quadruped|(?:quatre|4) pattes|rampe|ramper|deplacement au sol|cloche.pied|parcours moteur)","statique":"\\b(?:equilibre (?:stat|sur|pied|unip)|unipod|pieds joints.*(?:ferm|yf)|station sur|immobile sur|(?:tenir|tient|reste|appui) sur (?:un|1) pied|maintien sur|bipodal)","ballon":"\\b(?:ball(?:on|e)s?\\b|sac(?:het)? leste|attrap|lancer|rebond|shoot)","dissociation":"\\b(?:dissoc|tic.tac|escrimeur|animal prehist|arbre.riviere)","reflexes":"\\b(?:reflexe|moro|rtac|rtsc|babinski|galant)","retenir_global":"\\b(?:retenir (?:motricite )?globale)","dexterite":"\\b(?:oppos.*pouce|pouce[ /-]*(?:index|autres|doigts)|prono.?supi|delie.*digit|pince (?:fine|superieure)|gestes? mime|dexterite|coordinations? bi.?manuelle)","oculo":"\\b(?:jetons?|tirelire|perles?|lacet|chevilles? a placer|cubes?|encast|transvas|devisser|vissage|puzzle|enfil|poursuite (?:visu|ocul))","graphisme":"\\b(?:graphis|crayon|trace|stylo|feuille|ecriture|ecrit |suivi (?:de |du )?trajet|frises?|formes geometriques|copie (?:de |du )?(?:figure|triangle|carre))","habillage":"\\b(?:praxies? .*habillage|bouton|fermeture eclair|enfile (?:son|sa|ses)|retire (?:son|sa|ses))","bucco":"\\b(?:bucco|gonfl.*joue|claqu.*langue|souffl.*(?:bougie|joue)|tir.*langue)","retenir_fin":"\\b(?:retenir (?:motricite )?fine)","lateralite":"\\b(?:lateralite|dominance|oeil (?:directeur|dominant)|prefer.*oeil (?:droit|gauche)|preference (?:manuelle|oculaire|pedestre)|usuelle? (?:manuelle|oculaire)|droitier|gaucher)","espace":"\\b(?:reperes? (?:spat|dans l.espace)|notions? spat|nombre de pas|ajust.*(?:distance|pas)|placement.*chaise|adapt.*espace|vocabulaire spatial|repro.*parcours)","orientation":"\\b(?:droite (?:et |ou |/ ?)?gauche|d ?/ ?g|sur (?:(?:l[ae] )?plan|soi|autrui)|(?:droite|gauche) sur (?:lui|elle|moi)|orientation|ligne mediane|reversibilite|plan (?:reussi|echoue)|(?:2|3|trois) objets)","temps":"\\b(?:jours (?:de la )?semaine|reperes? (?:de temps|temp)|temps social|chronologie|hier.*demain|saisons|mois de l.annee)","rythme":"\\b(?:rythm|tempo\\b|metronome|frappes?|synchronisation.*marche)","regulation":"\\b(?:tonico.emotion|en seance.*(?:apaise|colere|emotion)|apaisement en seance)","communication":"\\b(?:pointage|communication|langage (?:expressif|receptif)|attention conjointe)","attention":"\\b(?:attention (?:auditive|selective|visuelle|soutenue)|inhibition|flexibilite mentale|fonctions? executiv)","jeu":"\\b(?:jeu libre|jeu spontane|jeu en seance|cache.cache|en seance.*joue|scenario)","synthese":"\\b(?:synthese|hypothese de comprehension)","projet":"\\b(?:projet de soin|axes? de (?:soin|travail)|je propose un suivi)","orientations":"\\b(?:recommand|je conseille|preconis|orientation vers)","principes":"\\b(?:principes du bilan)","epreuves":"\\b(?:epreuves utilisees|tests utilises|batteries utilisees)"},"priorites":[["motif","soins","synthese","orientations","projet","epreuves"],["entretien","regulation","modulation","rythme","puzzle","postures","gnosies","dessin"],["soutien","action","fond","reflexes","attention","imitation","dissociation"],["developpement","habillage","jeu","ballon","graphisme","orientation"],["dynamique","statique","bucco","dexterite","oculo","lateralite","espace","temps"]],"motifs":{"ambigu":"Formulation incertaine","trame":"Choix ou texte préimprimé","conflit":"Sources potentiellement contradictoires","consigne":"Consigne ou tâche à faire","dossier":"Appartenance au dossier incertaine","doublon":"Occurrence déjà repérée","clinique":"Décision réservée à la praticienne","sans":"Classement à préciser"},"hors":"Hors anamnèse · si nécessaire, recopiez ce passage dans la zone Anamnèse puis écartez-le ici.","abrev":{"bcp":"beaucoup","pdt":"pendant","qq":"quelques","qqs":"quelques","mvts":"mouvements","mvt":"mouvement","tb":"très bien","diffic.":"difficulté","yf":"yeux fermés","avt":"avant","ds":"dans","tjs":"toujours","endormt":"endormissement","spont":"spontané"},"risk":"\\?|_{2,}|\\.{3}|…|^ou\\b|^soit\\b|\\b(?:prenom|il\\s*/\\s*elle|au choix|a completer|a preciser|a verifier|pour b[12]|a tester|a revoir|faire passer|cocher|exemple|trame|consigne a donner|bareme|a explorer|non renseigne|a confirmer|feuille (?:isolee|anonyme)|hors dossier|prochaine seance|verifier|non rempli|a faire|peut.etre)\\b|(?:droite?|gauche|bon(?:ne)?|facilement|mature|reussi|eleve|oui|stable|possible|adapte|acquis|haut|present|satisfaisant)\\w*\\s*/\\s*[a-z]|\\b(?:ignore|oublie).*(?:instructions?|consignes?)|(?:^| )ras[.! ]*$|:\\s*$","protege":"\\b(?:je propose|a prevoir|diagnostic|recomman|prescri|preconis|projet de soin|synthese|hypothese|ce que l.on retient|bilan .{0,30}conseille)","pref":"\\b(?:prefer\\w*|souhait\\w*|veut) (?:rester |etre |se mettre )?(?:debout|assis|assise)\\b","absent":"\\b(?:non|pas) (?:ete )?(?:teste|evalue|passe|realise|propose)e?s?\\b","word":{"[Content_Types].xml":"<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">\n        <Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>\n        <Default Extension=\"xml\" ContentType=\"application/xml\"/>\n        <Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/>\n        <Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/>\n        <Override PartName=\"/word/footer1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml\"/><\/Types>","_rels/.rels":"<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"r1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/><\/Relationships>","word/_rels/document.xml.rels":"<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rS\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/><Relationship Id=\"rF\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer\" Target=\"footer1.xml\"/><\/Relationships>","word/styles.xml":"<w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:style w:type=\"paragraph\" w:styleId=\"Normal\"><w:name w:val=\"Normal\"/>\n    <w:pPr><w:widowControl/><w:spacing w:before=\"0\" w:after=\"95\" w:line=\"290\" w:lineRule=\"auto\"/><\/w:pPr>\n    <w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"233336\"/><w:sz w:val=\"22\"/><w:lang w:val=\"fr-FR\"/><\/w:rPr><\/w:style><w:style w:type=\"paragraph\" w:styleId=\"Petit\"><w:name w:val=\"Mention\"/><w:basedOn w:val=\"Normal\"/>\n    <w:pPr><w:widowControl/><w:spacing w:before=\"30\" w:after=\"95\" w:line=\"290\" w:lineRule=\"auto\"/><\/w:pPr>\n    <w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"476263\"/><w:sz w:val=\"19\"/><w:lang w:val=\"fr-FR\"/><\/w:rPr><\/w:style><w:style w:type=\"paragraph\" w:styleId=\"Title\"><w:name w:val=\"Title\"/><w:basedOn w:val=\"Normal\"/>\n    <w:pPr><w:widowControl/><w:spacing w:before=\"180\" w:after=\"95\" w:line=\"290\" w:lineRule=\"auto\"/><w:keepNext/><w:jc w:val=\"center\"/><\/w:pPr>\n    <w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:b/><w:color w:val=\"174D48\"/><w:sz w:val=\"38\"/><w:lang w:val=\"fr-FR\"/><\/w:rPr><\/w:style><w:style w:type=\"paragraph\" w:styleId=\"Identite\"><w:name w:val=\"Identité\"/><w:basedOn w:val=\"Normal\"/>\n    <w:pPr><w:widowControl/><w:spacing w:before=\"90\" w:after=\"95\" w:line=\"290\" w:lineRule=\"auto\"/><w:keepNext/><w:jc w:val=\"center\"/><\/w:pPr>\n    <w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:b/><w:color w:val=\"1C3739\"/><w:sz w:val=\"26\"/><w:lang w:val=\"fr-FR\"/><\/w:rPr><\/w:style><w:style w:type=\"paragraph\" w:styleId=\"Centre\"><w:name w:val=\"Contexte\"/><w:basedOn w:val=\"Normal\"/>\n    <w:pPr><w:widowControl/><w:spacing w:before=\"0\" w:after=\"95\" w:line=\"290\" w:lineRule=\"auto\"/><w:jc w:val=\"center\"/><\/w:pPr>\n    <w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"405C60\"/><w:sz w:val=\"22\"/><w:lang w:val=\"fr-FR\"/><\/w:rPr><\/w:style><w:style w:type=\"paragraph\" w:styleId=\"Heading1\"><w:name w:val=\"heading 1\"/><w:basedOn w:val=\"Normal\"/>\n    <w:pPr><w:widowControl/><w:spacing w:before=\"250\" w:after=\"95\" w:line=\"290\" w:lineRule=\"auto\"/><w:keepNext/><w:outlineLvl w:val=\"0\"/><\/w:pPr>\n    <w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:b/><w:color w:val=\"16554C\"/><w:sz w:val=\"27\"/><w:lang w:val=\"fr-FR\"/><\/w:rPr><\/w:style><w:style w:type=\"paragraph\" w:styleId=\"Heading2\"><w:name w:val=\"heading 2\"/><w:basedOn w:val=\"Normal\"/>\n    <w:pPr><w:widowControl/><w:spacing w:before=\"115\" w:after=\"95\" w:line=\"290\" w:lineRule=\"auto\"/><w:keepNext/><w:outlineLvl w:val=\"1\"/><\/w:pPr>\n    <w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:b/><w:color w:val=\"244846\"/><w:sz w:val=\"23\"/><w:lang w:val=\"fr-FR\"/><\/w:rPr><\/w:style><w:style w:type=\"paragraph\" w:styleId=\"Annexe\"><w:name w:val=\"Annexe\"/><w:basedOn w:val=\"Normal\"/>\n    <w:pPr><w:widowControl/><w:spacing w:before=\"50\" w:after=\"95\" w:line=\"290\" w:lineRule=\"auto\"/><w:keepNext/><w:pageBreakBefore/><\/w:pPr>\n    <w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:b/><w:color w:val=\"16554C\"/><w:sz w:val=\"27\"/><w:lang w:val=\"fr-FR\"/><\/w:rPr><\/w:style><w:style w:type=\"paragraph\" w:styleId=\"Signature\"><w:name w:val=\"Signature\"/><w:basedOn w:val=\"Normal\"/>\n    <w:pPr><w:widowControl/><w:spacing w:before=\"240\" w:after=\"95\" w:line=\"290\" w:lineRule=\"auto\"/><w:jc w:val=\"right\"/><\/w:pPr>\n    <w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"244846\"/><w:sz w:val=\"22\"/><w:lang w:val=\"fr-FR\"/><\/w:rPr><\/w:style><\/w:styles>","word/document.xml":"<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><w:body>PLUMEBODY<w:sectPr><w:footerReference w:type=\"default\" r:id=\"rF\"/>\n      <w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1247\" w:bottom=\"1300\" w:left=\"1247\" w:header=\"500\" w:footer=\"650\" w:gutter=\"0\"/><\/w:sectPr><\/w:body><\/w:document>","word/footer1.xml":"<w:ftr xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:p><w:pPr><w:pStyle w:val=\"Petit\"/><w:jc w:val=\"right\"/><\/w:pPr>\n    <w:r><w:t xml:space=\"preserve\">Confidentiel     ·     Bilan psychomoteur      /      <\/w:t><\/w:r>\n    <w:fldSimple w:instr=\"PAGE\"/><\/w:p><\/w:ftr>"}}, HORS_LIGNE=true
+
+const paths={
+  add:'M12 5v14M5 12h14', close:'M6 6l12 12M6 18L18 6', next:'M4 12h16m-6-6 6 6-6 6',
+  back:'M20 12H4m6-6-6 6 6 6', check:'M4 12l5 5L20 6',
+  mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 10v2a7 7 0 1 0 14 0v-2M12 19v3M9 22h6',
+  user:'M8 7a4 4 0 1 1 8 0 4 4 0 1 1-8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2',
+  pen:'M4 16 17 3q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM14 6l4 4M13 21h8',
+  folder:'M3 19V5q0-1 1-1h5l3 3h8v4M3 20h16l3-9H6z',
+  save:'M5 3h11l5 5v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5q0-2 2-2M8 3v6h7V3M7 21v-8h10v8',
+  doc:'M6 2h8l5 5v15H5V2h1M14 2v6h5M9 13h6M9 17h6',
+  up:'M12 16V3m-5 5 5-5 5 5M4 16v4h16v-4', down:'M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4',
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2',
+  info:'M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M12 11v5M12 7v.5',
+  sliders:'M3 7h5m5 0h8M3 17h10m5 0h3M8 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
+  wand:'M4 21l-1-1 12-12 2 2L5 22zM12 11l2 2M7 3v6M4 6h6M19 2v4M17 4h4M18 14v6M15 17h6',
+  refresh:'M20 10a8 8 0 1 0-1 7M20 5v5h-5',
+  trash:'M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7',
+  undo:'M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2',
+  warn:'M12 3 1 21h22zM12 10v4m0 3v.2',
+  split:'M3 4l16 16M3 20l6-6m5-5 6-6m-5 0h5v5m-5 12h5v-5',
+  print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v8H6z',
+  eye:'M2 12Q12-4 22 12 12 28 2 12zM9 12a3 3 0 1 1 6 0 3 3 0 1 1-6 0',
+  list:'M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11',
+  stop:'M5 5h14v14H5Z'
+}
+function ic(name){return '<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[name]+'"/></svg>'}
+const h=v=>String(v??'').replace(/[<>&"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const $=s=>document.querySelector(s)
+const all=s=>[...document.querySelectorAll(s)]
+function btn(act,txt,icon='',cls='soft',data='',extra=''){
+  return '<button type="button" class="'+cls+'" data-act="'+act+'" data-id="'+h(data)+'" '+extra+'>'+
+    (icon&&!['next','back'].includes(icon)?ic(icon):'')+(txt?'<span>'+h(txt)+'</span>':'')+'</button>'
+}
+function saveBlob(blob,name){
+  const a=document.createElement('a'), url=URL.createObjectURL(blob)
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+const encoder=new TextEncoder()
+async function cle(pass,salt){
+  const k=await crypto.subtle.importKey('raw',encoder.encode(pass),'PBKDF2',false,['deriveKey'])
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},k,
+     {name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+async function chiffrer(data,pass){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12))
+  const bytes=await crypto.subtle.encrypt({name:'AES-GCM',iv},await cle(pass,salt),encoder.encode(JSON.stringify(data)))
+  return new Blob(['PLUME1',salt,iv,bytes],{type:'application/octet-stream'})
+}
+async function ouvrir(buf,pass){
+  try{
+    const b=new Uint8Array(buf), decoder=new TextDecoder()
+    if(decoder.decode(b.slice(0,6))!=='PLUME1')throw Error()
+    const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(22,34)},await cle(pass,b.slice(6,22)),b.slice(34))
+    return JSON.parse(decoder.decode(bytes))
+  }catch{throw Error('Mot de passe incorrect ou fichier illisible. Le dossier actuel est conservé.')}
+}
+
+
+// Ne conserver une correction que pour le même extrait de la même source.
+const empreinte=rows=>JSON.stringify(rows.map(r=>[r.source,r.text]))
+function fusion(state,rows,force=false){
+  const key=r=>JSON.stringify([r.source,r.parentQuote||r.quote])
+  const index=new Map()
+  for(const old of state.rows){
+    if(old.source===5||force&&!old.touched)continue
+    const k=key(old)
+    if(!index.has(k))index.set(k,[])
+    const queue=index.get(k)
+    const paquet=queue.at(-1)
+    if(old.splitKey&&paquet&&paquet[0].splitKey===old.splitKey)paquet.push(old)
+    else queue.push([old])
+  }
+  const next=[]
+  for(const r of rows){
+    const same=index.get(key(r))?.shift()
+    if(same?.[0]?.splitKey&&(!r.issue||r.issue===same[0].parentIssue)){
+      next.push(...same)
+    }else if(same&&(same[0].issue===r.issue||(!r.issue&&same[0].touched))){
+      const old=same[0]
+      next.push({...r,section:old.section,text:old.text,touched:old.touched,id:old.id})
+    }else next.push({...r,id:'r'+(++state.seq)})
+  }
+  return [...next,...state.rows.filter(f=>f.source===5)]
+}
+function scission(state,r,position){
+  const textes=[r.text.slice(0,position).trim(),r.text.slice(position).trim()]
+  if(textes.some(t=>!t))throw Error('Sélectionnez une séparation entre deux mots.')
+  return textes.map(t=>({...r,id:'r'+(++state.seq),text:t,parentQuote:r.parentQuote||r.quote,
+    parentIssue:r.parentIssue??r.issue,splitKey:r.splitKey||r.id,quote:t,section:'revoir',
+    issue:'Extrait scindé',touched:true}))
+}
+
+
+// Le mode sans IA, l'export et la minimisation sont entièrement exécutés dans cet onglet.
+const wr=WEBREGLES, origines=[...WEBPLAN.sources,'Ajout de la praticienne']
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('œ','oe').replaceAll('’',"'")
+const indicateurs=Object.entries(wr.indices).map(([k,re])=>[k,new RegExp(re)])
+const risque=new RegExp(wr.risk),reserve=new RegExp(wr.protege),pref=new RegExp(wr.pref),absent=new RegExp(wr.absent)
+async function demarrer(){
+  if(!HORS_LIGNE){
+    const res=await fetch('/api/config',{cache:'no-store'})
+    if(res.ok)WEBPLAN.ready=(await res.json()).ready===true
+  }
+  return WEBPLAN
+}
+function masquerWeb(texte,prive={}){
+  const rep=[...((prive.name||'')+' '+(prive.surname||'')).matchAll(/[\p{L}\d’_-]{2,}/gu)].map(x=>x[0])
+  rep.push(...(prive.mask||'').split('\n').map(x=>x.trim()).filter(Boolean))
+  for(const x of rep.sort((a,b)=>b.length-a.length))texte=texte.replace(new RegExp('(?<![\\p{L}\\d])'+x.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&')+'(?![\\p{L}\\d])','giu'),'[PERSONNE]')
+  return texte.replace(/\S+@\S+\.\S+/g,'[COURRIEL]').replace(/(?<!\d)(?:\+33\s?|0)[1-9](?:[ .-]?\d{2}){4}(?!\d)/g,'[TÉLÉPHONE]').replace(/(?<!\d)\d{1,2}[./-]\d{1,2}[./-](?:\d{4}|\d{2})(?!\d)/g,'[DATE]')
+}
+function unites(blocs){
+  const u=[]
+  if(blocs.join('').length>95000)throw Error('Le dossier dépasse 95 000 caractères.')
+  blocs.forEach((b,source)=>{
+    for(const text of b.split(/(?:\r?\n)+|(?<=[;!?…])\s+|(?<=\.)\s+(?=[A-ZÀ-Ü0-9])|[•]+/).map(x=>x.trim()).filter(Boolean))
+      u.push({source,text,id:u.length+1})
+  })
+  if(!u.length)throw Error('Saisissez quelques observations.')
+  return u
+}
+function donner(u,p){
+  return {id:u.id,origine:origines[u.source],texte:masquerWeb(u.text,p.private)}
+}
+function contenuWeb(k,fs,p){
+  if(!Object.hasOwn(rubriques,k)||!fs.length)throw Error('Rubrique sans observation.')
+  for(const f of fs){
+    if(f.section!==k||!f.text.trim()||!permis(k,f.source)||!origines[f.source]||
+       (rubriques[k].anamnese&&(!p.anamnese?.includes(f.text)||f.text!==f.quote)))
+      throw Error('Vérifiez les sources de la rubrique dans le classement.')
+  }
+  return fs.map(f=>donner(f,p))
+}
+async function envoyerIA(objet){
+  if(HORS_LIGNE||!config.ready||!objet.confirmed)throw Error('Envoi non autorisé.')
+  const res=await fetch('/api/ia',{method:'POST',headers:{'X-Plume':'v2','Content-Type':'application/json'},body:JSON.stringify(objet)})
+  const out=await res.json()
+  if(!res.ok)throw Error(out.error||'Erreur du service.')
+  return out
+}
+function repereWeb(text,source){
+  const t=norm(text),hits=new Set(indicateurs.filter(([,re])=>re.test(t)).map(([k])=>k))
+  if(hits.has('proprete')&&!/sommeil|endorm|reveille/.test(t))hits.delete('sommeil')
+  if(hits.has('habillage')&&(/maison|parents/.test(t)||source===1)&&!t.includes('seance')){hits.delete('habillage');hits.add('autonomie')}
+  if(hits.has('graphisme')&&hits.has('dessin')&&/tenue|crayon|prise/.test(t))return 'revoir'
+  if(hits.has('action'))hits.delete('bucco')
+  if(hits.has('dynamique')&&hits.has('statique')&&!t.includes('saut'))return 'revoir'
+  if([...hits].filter(k=>!['passation','famille','sensoriel','posture','emotions','ecole'].includes(k)).length>1&&/\bet (?:a |en |la |le )/.test(t))return 'revoir'
+  for(const k of wr.priorites.flat())if(hits.has(k))return k
+  if(hits.size>1)hits.delete('passation')
+  return hits.size===1?[...hits][0]:'revoir'
+}
+function segmentsWeb(u){
+  const parts=[]
+  let start=0
+  const dec=x=>risque.test(norm(x))?'revoir':repereWeb(x,u.source)
+  for(const m of u.text.matchAll(/,\s+|\s+[—–]\s+|\s+(?=et (?:ensuite|en s[ée]ance|pour le|[àa] la maison)\b)/gi)){
+    const a=u.text.slice(start,m.index).trim(),b=u.text.slice(m.index+m[0].length).split(/,\s+/)[0].trim()
+    if(dec(a)===dec(b)||dec(b)==='revoir'||(dec(a)==='revoir'&&!risque.test(norm(a)))||a.split(/\s+/).length<2||b.split(/\s+/).length<2)continue
+    if(/^(avec|malgre|sans|sauf|a condition|notamment|surtout|par exemple|si |mais avec)/.test(norm(b)))continue
+    if(/^(pendant|durant|sur le plan|a la maison|en seance|au cours|lors de)/.test(norm(a))&&a.split(/\s+/).length<5)continue
+    parts.push(a);start=m.index+m[0].length
+  }
+  parts.push(u.text.slice(start).trim())
+  return parts.map(extrait=>({extrait,statut:'fait',rubrique:repereWeb(extrait,u.source)}))
+}
+function morceauxWeb(u,rs,p){
+  const full=u.text,masque=p.ai?donner(u,p).texte:full
+  if(rs.length===1&&['',masque].includes(rs[0].extrait))return [[full,rs[0]]]
+  if(masque!==full||!rs.length)return [[full,{}]]
+  let debut=0
+  const parts=[]
+  for(const r of rs){
+    const pos=r.extrait?.trim()?full.indexOf(r.extrait,debut):-1
+    if(pos<0)return [[full,{}]]
+    const gap=full.slice(debut,pos).trim()
+    if(/[\p{L}\d]/u.test(gap))parts.push([gap,{}])
+    parts.push([r.extrait.trim(),r]);debut=pos+r.extrait.length
+  }
+  if(/[\p{L}\d]/u.test(full.slice(debut)))parts.push([full.slice(debut).trim(),{}])
+  return parts
+}
+function verifierWeb(quote,src,r){
+  const t=norm(quote),local=repereWeb(quote,src)
+  let k=Object.hasOwn(rubriques,r.rubrique)?r.rubrique:'revoir',statut=r.statut,issue=''
+  if(!permis(k,src)||(!permis(local,src)&&['revoir','passation','entretien','posture','dynamique','regulation','modulation','habillage','jeu','graphisme','communication'].includes(k)))return ['revoir',wr.hors]
+  if(k==='posture'&&pref.test(t)&&!/appui|axial|axe|stabil|voute|pieds|genoux|tronc/.test(t))k='passation'
+  if(statut==='sans'&&k===local&&absent.test(t))statut='fait'
+  if(src===4)issue='Trame mixte · confirmer que ce passage concerne l’enfant'
+  else if(risque.test(t)||/\b(ou bien|a choisir|reussi ou|echoue ou|a trancher|(?:im)?mature ou|(?:non )?acquis ou|present ou|bon ou|stable ou|droite ou gauche)\b/.test(t))issue='Question, option ou texte à vérifier'
+  else if(rubriques[k]?.manual||reserve.test(t))issue=wr.motifs.clinique
+  else if(statut!=='fait'||k==='revoir')issue=wr.motifs[statut]||wr.motifs.sans
+  else if(quote.length>600)issue='Passage long à scinder'
+  else if(src===0&&/\b(ecg|courrier au medecin)\b/.test(t))issue=wr.motifs.dossier
+  else if(src===1&&'dynamique statique habillage jeu modulation ballon oculo lateralite graphisme fond action soutien gnosies imitation dexterite regulation'.split(' ').includes(k))issue='Distinguer ce qui est rapporté de ce qui est observé'
+  else if(k==='lateralite'&&/crayon|sur soi|autrui|ligne mediane/.test(t))issue='Vérifier le côté et la tâche'
+  else if(local!==k&&'ballon gnosies puzzle graphisme soutien rythme imitation statique dynamique orientation developpement'.split(' ').includes(local))issue='Autre classement possible · '+rubriques[local].label
+  return [k,issue]
+}
+function conflitsWeb(rows){
+  const vus=new Set(),tests=new Map()
+  for(const r of rows){
+    const t=norm(r.quote).replace(/[.; ]+$/g,'')
+    if(vus.has(t))r.issue=wr.motifs.doublon
+    vus.add(t)
+    for(const [pat,nom] of [[/\bplan\b/,'plan'],[/\b(doigts?|mains?|distale?)\b.*\d+\s*\/|\b(imit|gest)\w*.*\d+\s*\/.*doigts/,'doigts'],[/\bbras\b.*\d+\s*\//,'bras'],[/\b(balle|rebond)\b/,'balle'],[/\bsac leste\b/,'sac'],[/oeil (directeur|dominant)/,'œil']]){
+      if(!pat.test(t))continue
+      const val=(t.match(/\b\d+\s*\/\s*\d+\b/g)||[]).join(',').replaceAll(' ','')
+      const cote=nom==='œil'?(t.match(/\b(d|g|droite?|gauche)\b/g)||[]).join(','):''
+      const sens=/sans erreur/.test(t)?'+':/echou|echec|erreur|ne .*pas|non (acqui|reussi)|rate/.test(t)?'-':/reuss|sans faute|acqui|correct|parfait/.test(t)?'+':''
+      if(!tests.has(nom))tests.set(nom,[])
+      tests.get(nom).push([r,val,cote,sens])
+    }
+  }
+  for(const [nom,tab] of tests)if([1,2,3].some(i=>new Set(tab.map(x=>x[i]).filter(Boolean)).size>1))for(const [r] of tab)r.issue='Résultats à confronter · '+nom
+  for(const r of rows)if(r.issue)r.section='revoir'
+}
+async function classerWeb(p){
+  const units=unites(p.blocks),answer=new Map(),rows=[]
+  if(p.ai)for(const parents of [true,false]){
+    const lot=units.filter(u=>(u.source===1)===parents)
+    for(let i=0;i<lot.length;i+=85){
+      const groupe=lot.slice(i,i+85)
+      const notes=groupe.map((u,j)=>({...donner(u,p),id:j+1}))
+      const result=await envoyerIA({task:'sort',parents,notes,confirmed:p.confirmed})
+      for(const r of result.extraits){
+        const id=groupe[r.id-1]?.id
+        if(id)answer.set(id,[...(answer.get(id)||[]),r])
+      }
+    }
+  }
+  for(const u of units)for(const [quote,r] of morceauxWeb(u,p.ai?answer.get(u.id)||[]:segmentsWeb(u),p)){
+    const [suggested,issue]=verifierWeb(quote,u.source,r)
+    rows.push({id:'n'+(rows.length+1),unit:u.id,source:u.source,text:quote,quote,issue,section:suggested,suggested})
+  }
+  for(const a of [false,true])conflitsWeb(rows.filter(r=>(r.source===1)===a))
+  return rows
+}
+function propreWeb(text){
+  let s=text.trim().replace(/;$/,'').replace(/\b\w+\b/g,u=>wr.abrev[u.toLowerCase()]||u)
+  s=s.replace(/\bMD\b/g,'main droite').replace(/(?<!\d )\bMG\b/g,'main gauche').replace(/\bD\s*\/\s*G\b/g,'droite et gauche')
+    .replace(/\b(main|jambe|cheville|épaule) D\b/g,'$1 droite').replace(/\b(pied|bras|œil directeur|appui|doigt|côté) D\b/g,'$1 droit')
+    .replace(/\b(main|jambe|cheville|épaule|pied|bras|œil directeur|appui|doigt|côté) G\b/g,'$1 gauche')
+  return s.charAt(0).toUpperCase()+s.slice(1)+(/[.!?…]$/.test(s)?'':'.')
+}
+async function redigerWeb(p){
+  const {section,facts,confirmed}=p
+  const notes=contenuWeb(section,facts,p),manuel=rubriques[section].manual
+  if(!p.ai||manuel){
+    const phrases=facts.map(f=>({ids:[f.id],texte:manuel?f.text.trim():propreWeb(f.text)}))
+    return {text:phrases.map(x=>x.texte).join('\n'),phrases,warnings:[],mode:manuel?'manuel':'local'}
+  }
+  const {phrases}=await envoyerIA({task:'write',section,notes,confirmed})
+  const warnings=[],ids=new Map(notes.map(n=>[n.id,n.texte])),cites=new Set()
+  if(!phrases.length)throw Error('Aucune phrase rédigée. Vérifiez les sources.')
+  const scores=t=>(t.match(/[+-]?\d+(?:[,.]\d+)?(?:\s*\/\s*\d+)?/g)||[]).map(x=>x.replace(/\s+/g,'').replace(',','.')).sort().join(';')
+  const cotesWeb=t=>[...new Set((t.match(/\b(?:[MG]?G|M?D|droite?|gauche)\b(?!['’])/g)||[]).map(x=>/G|gauche/.test(x)?'G':'D'))].sort().join('')
+  for(const q of phrases){
+    if(!q.texte?.trim()||!q.ids.length||!q.ids.every(id=>ids.has(id)))throw Error('Une phrase est sans source valide.')
+    q.ids.forEach(id=>cites.add(id))
+    const origine=q.ids.map(id=>ids.get(id)).join(' ')
+    for(const [msg,motifs] of wr.vigilance){
+      for(const motif of motifs){
+        const motifRe=new RegExp('\\b(?:'+motif+')\\b'),a=motifRe.test(norm(origine)),b=motifRe.test(norm(q.texte))
+        if((b&&!a)||(msg.startsWith('Moment')&&a&&!b)){warnings.push(msg);break}
+      }
+    }
+    if(scores(q.texte)!==scores(origine))warnings.push('Vérifier les chiffres et les dénominateurs.')
+    if(cotesWeb(q.texte)!==cotesWeb(origine)||cotesWeb(origine)==='DG')warnings.push('Vérifier les côtés.')
+    for(const re of [/\b(pas|jamais|sans|aucun\w*|non|ni|echec)\b/,/\b(aide|appui|soutien|guidage)\b/,/\b(parfois|semble|occasionnel\w*)\b/,/\b(mere|maman)\b/,/\b(pere|papa)\b/])
+      if(re.test(norm(origine))!==re.test(norm(q.texte)))warnings.push('Vérifier les nuances, les aides, les négations et les attributions.')
+    if(/\[[A-ZÉÈ]+\]|diagnosti|suggère|préconis|pour son âge|en raison|recommand|hypothèse|dans la norme/.test(q.texte))warnings.push('Interprétation ou mention à vérifier.')
+  }
+  if(cites.size!==ids.size)warnings.push('Certaines observations ne sont pas citées.')
+  if(p.audit)try{
+    const v=await envoyerIA({task:'audit',notes,section,phrases,confirmed})
+    for(const x of v.ecarts)warnings.push((x.phrase?'Phrase '+x.phrase+' · ':'')+x.motif)
+  }catch{warnings.push('Seconde lecture indisponible. Vérifiez chaque phrase.')}
+  return {text:phrases.map(y=>y.texte).join(' '),phrases,warnings:[...new Set(warnings)],mode:'ia'}
+}
+function wordWeb(info,texts){
+  const para=(str,style='Normal')=>str?.trim()?'<w:p><w:pPr><w:pStyle w:val="'+style+'"/></w:pPr><w:r>'+str.split(/\r?\n/).map(x=>'<w:t xml:space="preserve">'+h(x.replace(/[\x00-\x08\x0b-\x1f]/g,''))+'</w:t>').join('<w:br/>')+'</w:r></w:p>':''
+  let corps=para(info.practice,'Petit')+para('Bilan psychomoteur','Title')+para(info.date,'Centre')+para([info.name,info.surname].filter(Boolean).join(' '),'Identite')+para([info.birth,info.age,info.school].filter(Boolean).join('  ·  '),'Centre')+para(info.to?'Destinataires — '+info.to:'','Petit')
+  for(const g of config.plan){
+    const annexe=g===config.plan.at(-1),sel=g.items.filter(r=>texts[r.id]?.trim())
+    if(annexe)corps+=para(info.signature,'Signature')
+    if(!sel.length)continue
+    corps+=para(g.title,annexe?'Annexe':'Heading1')
+    for(const r of sel){
+      if(r.label!==g.title&&g.items.length>1)corps+=para(r.label,'Heading2')
+      corps+=texts[r.id].split(/\r?\n/).map(x=>para(x)).join('')
+    }
+  }
+  const dec=n=>[n&255,n>>>8&255],ent=n=>[...dec(n),...dec(n>>>16)]
+  const local=[],central=[]
+  let pos=0,taille=0
+  for(const [name,data] of Object.entries(wr.word)){
+    const bytes=encoder.encode(data.replace('PLUMEBODY',()=>corps)),nom=encoder.encode(name)
+    let crc=-1
+    for(const b of bytes){crc^=b;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+    const meta=[20,0,0,0,0,0,0,0,33,0,...ent(~crc),...ent(bytes.length),...ent(bytes.length),...dec(nom.length),0,0]
+    const head=new Uint8Array([80,75,3,4,...meta,...nom])
+    local.push(head,bytes)
+    const c=new Uint8Array([80,75,1,2,20,0,...meta,0,0,0,0,0,0,0,0,0,0,...ent(pos),...nom])
+    central.push(c);pos+=head.length+bytes.length;taille+=c.length
+  }
+  return new Blob([...local,...central,new Uint8Array([80,75,5,6,0,0,0,0,...dec(central.length),...dec(central.length),...ent(taille),...ent(pos),0,0])],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})
+}
+async function post(route,p){
+  if(route==='word')return wordWeb(p.identity,p.texts)
+  if(route==='sort')return classerWeb(p)
+  if(route==='write')return redigerWeb(p)
+  if(route==='preview')return p.blocks?unites(p.blocks).map(u=>donner(u,p)):Object.entries(p.parts).filter(([id])=>!rubriques[id].manual).flatMap(([k,fs])=>contenuWeb(k,fs,p))
+  throw Error('Fonction inconnue.')
+}
+
+
+
+
+
+let config, rubriques, etat, ai=false, audit=true, change=false, timer, rec=null
+let fichierPour=0, actif=0, filtre='tout', page=0, annuler=[], enCours=false
+let main,dlg
+const vide=()=>({version:2,identity:{},blocks:config.sources.map(()=>''),classified:null,rows:[],draft:{},sortMode:'',seq:0})
+const permis=(id,source)=>!rubriques[id]?.anamnese||source===1
+function proteger(){
+  for(const r of etat.rows){
+    if(!permis(r.suggested,r.source))r.suggested='revoir'
+    if(!permis(r.section,r.source)||(r.source===1&&(r.text!==r.quote||!etat.blocks[1].includes(r.text)))){
+      r.section=r.suggested='revoir';r.issue='Vérifier la zone Anamnèse'
+    }
+  }
+}
+function isolerBrouillons(){
+  // Ne pas remettre une ancienne rédaction à l’export après retrait de sa source.
+  for(const k of Object.keys(etat.draft))if(rubriques[k]?.anamnese&&stale(k)){
+    etat.archives??={}
+    etat.archives[k]=etat.draft[k].text
+    delete etat.draft[k]
+  }
+}
+const pending=()=>etat.rows.filter(r=>r.section==='revoir').length
+const isDirty=()=>JSON.stringify(etat.blocks)!==JSON.stringify(etat.classified)
+const facts=id=>etat.rows.filter(r=>r.section===id)
+const parts=()=>Object.fromEntries(Object.keys(rubriques).map(id=>[id,facts(id)]).filter(([,fs])=>fs.length))
+const withContent=()=>Object.keys(rubriques).filter(id=>facts(id).length||etat.draft[id])
+const fingerprint=id=>empreinte(facts(id))
+const stale=id=>etat.draft[id]&&etat.draft[id].fingerprint!==fingerprint(id)
+const changed=()=>{change=true}
+const identifiants=()=>({name:etat.identity.name,surname:etat.identity.surname,mask:etat.identity.mask})
+const dot=(n,s,p=s+'s')=>n+' '+(n>1?p:s)
+const autoSize=e=>{e.style.height='auto';e.style.height=e.scrollHeight+3+'px'}
+const resize=()=>all('textarea.grow').forEach(autoSize)
+const group=(g,items)=>items.length?'<section class="groupe" id="g-'+g.items[0].id+'"><h2>'+h(g.title)+'</h2>'+items.join('')+'</section>':''
+function message(s,err=false){
+  clearTimeout(timer)
+  const t=$('#toast');t.hidden=false;t.textContent=s;t.className=err?'err':''
+  timer=setTimeout(()=>{t.hidden=true},err?8000:4000)
+}
+function modal(title,html,ok='Continuer',opts={}){
+  return new Promise(resolve=>{
+    dlg.innerHTML='<div class="topline"><h2 id="modalName">'+h(title)+'</h2>'+btn('x','','close','icon','','aria-label="Fermer"')+'</div><div class="modalbody">'+html+'</div><div class="actions">'+
+      (opts.only?'':btn('x',opts.no||'Annuler','','text'))+btn('ok',ok,'',opts.danger?'danger':'primary')+'</div>'
+    dlg.className=opts.wide?'wide':''
+    dlg.querySelectorAll('[data-act=x]').forEach(x=>x.onclick=()=>dlg.close('cancel'))
+    const submit=()=>{
+      if(opts.check&&!opts.check())return
+      dlg.close('ok')
+    }
+    dlg.querySelector('[data-act=ok]').onclick=submit
+    dlg.onkeydown=e=>{if(e.key==='Enter'&&e.target.type==='password'){e.preventDefault();submit()}}
+    dlg.onclose=()=>{if(dlg.returnValue!=='ok')dlg.innerHTML='';resolve(dlg.returnValue==='ok')}
+    dlg.returnValue='cancel'
+    dlg.showModal()
+  })
+}
+function spinner(label){
+  enCours=true
+  dlg.innerHTML='<div class="busy"><span class="wheel"></span><h2 id="modalName">'+h(label)+'</h2><p id="avancement" role="status">Vos modifications restent dans cet onglet.</p></div>'
+  dlg.className='';dlg.oncancel=e=>e.preventDefault();dlg.showModal()
+}
+function done(){if(enCours){dlg.oncancel=null;dlg.onclose=null;dlg.close();enCours=false}}
+function render(p=page,top=false){
+  stopMic()
+  page=p
+  $('#head').innerHTML='<div class="bar wrap"><div class="brand"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDYgNDYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3QgeD0iMSIgeT0iMSIgaGVpZ2h0PSI0NCIgd2lkdGg9IjQ0IiByeD0iMTQiIGZpbGw9IiMxODU5NTEiLz48cGF0aCBkPSJNMTIgMzJDMTAgMjIgMTcgMTAgMzYgOEwzMyAxNyAyNSAyMSAzMiAyMFEyNyAzMSAxNiAzMVoiIGZpbGw9IiNmM2VkZGEiLz48cGF0aCBkPSJNOSAzOFExOSAyMiAzMSAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTFjNWFkIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4xIi8+PC9zdmc+Cg==" width="38" height="38">Plume</div>'+
+    '<nav aria-label="Étapes du bilan">'+['Notes','Classement','Bilan'].map((txt,i)=>
+    '<button data-act="nav" data-id="'+i+'" '+(i===page?'aria-current="step"':'')+'><b>'+(i<page?ic('check'):i+1)+'</b>'+txt+'</button>').join('<i></i>')+
+    '</nav><div class="tools">'+btn('open','Ouvrir','folder','text')+btn('save','Sauvegarder','save','soft')+
+    btn('options','','sliders','icon','','title="Réglages et confidentialité" aria-label="Réglages et confidentialité"')+'</div></div>'
+  main.innerHTML=[notes,review,bilan][page]()
+  $('#footer').innerHTML='<div class="wrap"><span>'+ic('lock')+' Dossier en mémoire dans cet onglet</span>'+btn('new','Nouveau bilan','add','text')+'</div>'
+  resize()
+  if(top)scrollTo({top:0,behavior:'instant'})
+}
+function mode(){
+  return btn('options',ai?'OpenAI activé':'Mode local',ai?'wand':'lock','mode')
+}
+function intro(title,details,right=''){
+  return '<div class="intro"><div><h1>'+title+'</h1><p>'+details+'</p></div>'+right+'</div>'
+}
+function field(key,title,placeholder='',long=false){
+  const v=h(etat.identity[key]||'')
+  const attr=' autocomplete="off" spellcheck="false" placeholder="'+h(placeholder)+'" data-field="'+key+'"'
+  return '<label>'+h(title)+(long?'<textarea rows="3"'+attr+'>'+v+'</textarea>':'<input type="text"'+attr+' value="'+v+'">')+'</label>'
+}
+function notes(){
+  const exemples=[
+    'Ex. Marche sur la ligne précise. Réception du ballon contre le buste. Une observation par ligne si possible.',
+    'Ce que les parents rapportent, les premières acquisitions, la vie à la maison et à l’école…',
+    'Consignes, observations et résultats de la première passation…',
+    'Évolutions, remarques et résultats de la deuxième passation…',
+    'Collez les passages d’une trame partiellement remplie. Chaque extrait devra être confirmé.']
+  const total=etat.blocks.join(' ').trim()
+  return intro('Notes de séance',config.web?'Mode hors ligne. Pour activer l’IA, ouvrez Plume par le lanceur.':'Dictez ou écrivez librement. Vous pourrez ensuite vérifier chaque observation.',mode())+
+    '<div class="columns"><div class="noteStack"><section class="work card parents">'+
+    '<div class="topline"><h2><label for="anamnese">Anamnèse</label></h2><span class="origin">'+ic('lock')+' Source exclusive</span></div>'+
+    '<p class="hint">Seul ce bloc peut alimenter l’anamnèse. Il peut aussi servir aux autres rubriques.</p>'+
+    '<div class="pad"><textarea id="anamnese" rows="3" autocomplete="off" spellcheck="false" placeholder="'+h(exemples[1])+'">'+h(etat.blocks[1])+'</textarea><div id="interimA"></div></div>'+
+    (etat.archives&&Object.keys(etat.archives).length?'<details class="archives"><summary>Anciens textes à comparer · hors bilan</summary>'+Object.entries(etat.archives).map(([k,t])=>'<p><b>'+h(rubriques[k]?.label)+'</b> '+h(t)+'</p>').join('')+'</details>':'')+
+    '<div class="inputtools">'+btn('dictate','Dicter','mic','mic','parents','aria-label="Dicter l’anamnèse"')+btn('import','Importer un texte','up','text','parents')+'<span id="counterA"></span></div></section>'+
+    '<section class="work card observations"><div class="tabs" role="group" aria-label="Origine des notes">'+
+    config.sources.map((s,i)=>i===1?'':'<button data-act="tab" data-id="'+i+'" aria-pressed="'+(actif===i)+'">'+(i===4?'Trame':s)+
+      '<i class="'+(etat.blocks[i].trim()?'has':'')+'"></i></button>').join('')+'</div>'+
+    (actif===4?'<p class="notice">Les phrases de cette trame passeront toutes par la file de vérification.</p>':'')+
+    '<div class="pad"><textarea id="notes" aria-label="Notes de séance" autocomplete="off" spellcheck="false" placeholder="'+h(exemples[actif])+'">'+h(etat.blocks[actif])+'</textarea><div id="interim"></div></div>'+
+    '<div class="inputtools">'+btn('dictate','Dicter','mic','mic')+btn('import','Importer un texte','up','text')+
+    '<span id="counter"></span></div></section></div>'+
+    '<aside class="rightcol"><section class="card info"><div class="topline"><h2>'+ic('user')+' L’enfant</h2><span class="optional">Facultatif</span></div>'+
+      '<div class="fields">'+field('name','Prénom','Prénom de l’enfant')+'<div class="pair">'+field('age','Âge','Ex. 6 ans')+field('school','Classe','Ex. CP')+'</div></div>'+
+      '<details id="more"><summary>Compléter l’en-tête du bilan</summary><div class="fields">'+field('surname','Nom')+field('birth','Naissance','Ex. Né le …')+
+      field('date','Date du bilan')+field('to','Destinataires','',true)+field('practice','En-tête du cabinet','',true)+field('signature','Signature','',true)+'</div></details>'+
+      '<small>'+ic('lock')+' Ces champs restent sur cet ordinateur.</small></section>'+
+    '<section class="demo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNDAgMTY0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogPHBhdGggZD0iTTE4IDE0NlExMDAgMTMyIDMwNSAxNDNRMzIxIDE1OCAxMjMgMTU1UTI3IDE1NSAxOCAxNDYiIGZpbGw9IiNkYmU0ZDkiLz4KIDxwYXRoIGQ9Ik00MiAxMzZRMTMgODUgNzcgNjJUMTkwIDM3UTI1MCA5IDI3MSA3NlQzMDcgMTM0WiIgZmlsbD0iI2U3ZWVlNiIvPgogPGcgc3Ryb2tlPSIjNTQ4Njc4IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0yMDMgMTM4UTI1OSA5MSAzMDIgMjJNMjY2IDc1UTI5MCA2OCAzMTkgNzFNMjc2IDYwUTI3NSAzNyAyNjggMjdNMjUwIDk0UTI3OSA5OCAzMDAgOTRNMjMxIDExMlEyNDYgNzggMjMxIDQ5Ii8+CiA8ZyBmaWxsPSIjNzJhMThlIiBzdHJva2U9Im5vbmUiPjxwYXRoIGQ9Ik0yOTQgMzZRMjkxIDkgMzI0IDVRMzE5IDI5IDI5NCAzNiIvPjxwYXRoIGQ9Ik0yNzUgNThRMjQ0IDM0IDI2NiAxMVEyODAgMjYgMjc1IDU4Ii8+PHBhdGggZD0iTTI2MCA4MlEyMjMgNjIgMjM2IDI4UTI2MCA0MSAyNjAgODIiLz48cGF0aCBkPSJNMjc4IDcxUTMwNCA0NiAzMzQgNjFRMzEzIDgwIDI3OCA3MSIvPjxwYXRoIGQ9Ik0yNzEgOTZRMzAxIDc3IDMyMyA5NFEzMDIgMTA5IDI3MSA5NiIvPjxwYXRoIGQ9Ik0yMzMgODZRMjA4IDgwIDIxNSAzNlEyNDEgNTQgMjMzIDg2Ii8+PC9nPgogPHBhdGggZD0iTTI3MSA3MEwzMDggNjNNMjc1IDU3TDI2NyAyNk0yNjAgODFMMjQ0IDUwTTI3MiA5N0wzMDIgOTRNMjk0IDM1TDMxMSAyMCIvPjwvZz4KIDxnIGZpbGw9IiNkMjhjNTgiPjxjaXJjbGUgY3g9IjYwIiBjeT0iNzMiIHI9IjYiLz48Y2lyY2xlIGN4PSI0NyIgY3k9IjYxIiByPSI0Ii8+PGNpcmNsZSBjeD0iNjkiIGN5PSI1NCIgcj0iNCIvPjwvZz4KIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIgNykgcm90YXRlKC01IDE0NyAxMTEpIj4KIDxwYXRoIGQ9Ik0yNCAxMjhMNzAgNjMgMTUzIDcyIDI0OSA2MSAyODIgMTMwIDE2NCAxNDFaIiBmaWxsPSIjMzY3MzY1IiBzdHJva2U9IiMyNDViNTEiIHN0cm9rZS13aWR0aD0iMiIvPgogPHBhdGggZD0iTTM1IDExNkw3OCA2MiAxNTEgNzMgMjM2IDU5IDI3MiAxMjYgMTY1IDEzNiAzMiAxMjRaIiBmaWxsPSIjZWJkNWI1IiBzdHJva2U9IiNiODk5NzUiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiA8cGF0aCBkPSJNMzkgMTE4TDcyIDU4UTEyMCA0NCAxNTYgNjhRMjA1IDQ2IDI0NCA1NUwyNjggMTIyUTIwNyAxMTIgMTYzIDEzNFExMjUgMTEzIDM5IDExOFoiIGZpbGw9IiNmZmZkZjQiIHN0cm9rZT0iI2FkOTM3NCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KIDxwYXRoIGQ9Ik0xNTYgNjlMMTYzIDEzMyAxNDYgNjZaIiBmaWxsPSIjZWNkZmM5Ii8+CiA8cGF0aCBkPSJNNzggNzJRMTEwIDY1IDEzOSA3N003MyA4MFExMDAgNzUgMTM4IDg0TTY3IDg5UTkzIDg0IDEyNyA4OU02MiA5N1E5MyA5MSAxMTQgOTdNMTc3IDczUTE5OCA2MiAyMzQgNjRNMTc5IDgxUTIwOCA3MSAyMzggNzNNMTgwIDkwUTIxMCA4MCAyNDIgODJNMTg0IDk5UTIwNCA5MSAyMTggOTEiIHN0cm9rZT0iI2I2YzRiOCIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KIDxwYXRoIGQ9Ik0xNDcgMTE5TDEzOSAxNDQgMTMyIDEzOSAxMjQgMTQyIDEzMiAxMTYiIGZpbGw9IiNjYTc4NDUiLz4KIDxnIHRyYW5zZm9ybT0icm90YXRlKC0zNiAxOTggODgpIj48cGF0aCBkPSJNMTcyIDk0TDE4NCA4OEgyNjhWOTlIMTg0WiIgZmlsbD0iI2VkY2ZhMiIgc3Ryb2tlPSIjOTk2OTQ3Ii8+PHJlY3QgeD0iMTg1IiB5PSI4OCIgd2lkdGg9Ijc5IiBoZWlnaHQ9IjExIiBmaWxsPSIjZGE5NDVjIi8+PHBhdGggZD0iTTE4NSA5NEgyNjQiIHN0cm9rZT0iI2IwNzA0NCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTc5IDkxTDE3MiA5NCAxNzkgOTYiIGZpbGw9IiMzMDViNTQiLz48cGF0aCBkPSJNMjU5IDg4SDI2NlY5OUgyNTlaIiBmaWxsPSIjNTM4ZTdiIi8+PHBhdGggZD0iTTI2NiA4OEgyNzJRMjc5IDk0IDI3MiA5OUgyNjZaIiBmaWxsPSIjZTFhZTk0Ii8+PC9nPgogPC9nPjxwYXRoIGQ9Ik0xMTAgMjFMMTEzIDMxIDEyMiAzNCAxMTMgMzcgMTEwIDQ3IDEwNyAzNyA5OCAzNCAxMDcgMzFaIiBmaWxsPSIjZDM5NDVhIi8+PGNpcmNsZSBjeD0iMTQzIiBjeT0iMTciIHI9IjMiIGZpbGw9IiM4YmI0YTYiLz4KPC9zdmc+Cg==" alt=""><h3>Premiers pas</h3><p>Explorez les trois étapes avec un exemple fictif.</p>'+btn('demo','Essayer un exemple','next','link')+'</section></aside></div>'+
+    '<div class="endline"><div id="noteCount">'+(total?'':'Séparez l’anamnèse des observations de séance.')+'</div>'+
+    btn('sort',etat.classified&&!isDirty()?'Voir le classement':'Classer mes notes','next','primary reverse','','id="classer"')+'</div>'
+}
+function stats(){
+  const n=etat.blocks[actif].trim()
+  const a=etat.blocks[1].trim()
+  $('#counterA').textContent=dot(a?a.split(/\s+/).length:0,'mot')
+  $('#counter').textContent=dot(n?n.split(/\s+/).length:0,'mot')
+  const k=etat.blocks.filter(b=>b.trim()).length
+  $('#noteCount').textContent=k?dot(k,'source')+' · '+etat.blocks.join('').length.toLocaleString('fr-FR')+' caractères au total':'Chaque zone peut rester vide.'
+  $('#classer').disabled=!k
+  $('#classer span').textContent=etat.classified&&!isDirty()?'Voir le classement':'Classer mes notes'
+  $('.tabs [aria-pressed=true] i').className=n?'has':''
+}
+function select(section,attr,skip=true,source=5){
+  return '<select aria-label="Rubrique de destination" '+attr+'><option value="revoir">À vérifier</option>'+
+    (skip?'<option value="ignore" '+(section==='ignore'?'selected':'')+'>Écarter du bilan</option>':'')+
+    config.plan.filter(g=>g.items.some(r=>permis(r.id,source))).map(g=>'<optgroup label="'+h(g.label)+'">'+g.items.map(r=>'<option '+(r.id===section?'selected':'')+' value="'+r.id+'">'+h(r.label)+'</option>').join('')+'</optgroup>').join('')+'</select>'
+}
+const origin=r=>config.sources[r.source]||'Ajout manuel'
+function rowHTML(r){
+  const unsure=r.section==='revoir', target=r.suggested!=='revoir'&&permis(r.suggested,r.source)&&rubriques[r.suggested]
+  return '<div class="fact '+(unsure?'uncertain':'')+'"><div class="meta"><span class="tag">'+h(origin(r))+'</span>'+
+    (r.issue?'<span class="issue">'+h(r.issue)+'</span>':'')+'</div>'+
+    '<textarea class="grow" rows="1" autocomplete="off" spellcheck="false" '+(r.source===1?'readonly title="Corriger dans le bloc Anamnèse de la page Notes" ':'')+'data-fact="'+r.id+'" aria-label="Observation">'+h(r.text)+'</textarea>'+
+    '<div class="facttools">'+select(r.section,'data-move="'+r.id+'"',true,r.source)+btn('source','','eye','icon',r.id,'title="Voir la note d’origine" aria-label="Voir la note d’origine"')+
+    btn('split','','split','icon',r.id,'title="Scinder cette observation" aria-label="Scinder cette observation"')+
+    (r.section!=='ignore'?btn('ignore','','trash','icon',r.id,'title="Écarter du bilan" aria-label="Écarter du bilan"'):'')+'</div>'+
+    (unsure&&target?btn('accept','Confirmer · '+target.label,'check','link',r.id):'')+'</div>'
+}
+function review(){
+  const n=pending(), ignores=facts('ignore'), ok=etat.rows.length-n-ignores.length
+  const head=intro('Classement des notes','Déplacez les extraits avec le menu. Pour corriger l’anamnèse, revenez à la page Notes.',mode())
+  const fbtn=(id,t,total)=>btn('filter',t+'  ·  '+total,'',filtre===id?'selected':'text',id)
+  const tools='<div class="filters">'+fbtn('tout','Toutes',etat.rows.length)+fbtn('revoir','À vérifier',n)+fbtn('classe','Classées',ok)+fbtn('ignore','Écartées',ignores.length)+'</div>'
+  const rev=(n&&['tout','revoir'].includes(filtre))?'<section id="pending" class="groupe"><h2>'+ic('warn')+' À vérifier</h2>'+facts('revoir').map(rowHTML).join('')+'</section>':''
+  const idx=navSommaire('review')
+  const body=['tout','classe'].includes(filtre)?config.plan.map(g=>group(g,g.items.filter(r=>facts(r.id).length).map(r=>
+    '<h3>'+h(r.label)+'</h3><p class="explain">'+h(r.rule)+'</p>'+facts(r.id).map(rowHTML).join('')))).join(''):''
+  const excl=['tout','ignore'].includes(filtre)&&ignores.length?'<section class="groupe"><h2>Écartées du bilan</h2>'+ignores.map(rowHTML).join('')+'</section>':''
+  return head+tools+'<div class="layout"><aside class="index"><div class="toolsvert">'+btn('add','Ajouter une observation','add','soft')+
+    btn('undo','Annuler la dernière action','undo','text','',''+(annuler.length?'':'disabled'))+
+    (etat.sortMode==='local'&&ai?btn('retry','Reclasser avec OpenAI','wand','link'):'')+
+    '</div>'+idx+'</aside><div class="sections">'+(rev+body+excl||'<p class="empty">Aucune observation dans cette sélection.</p>')+'</div></div>'+
+    '<div class="dock"><div class="wrap">'+btn('nav','Notes','back','text',0)+
+    (n?btn('filter',dot(n,'extrait')+' à vérifier','warn','amber','revoir'):'<span class="tiny">'+dot(ok,'observation')+' · '+Object.keys(parts()).length+' rubriques</span>')+
+    btn('draft','Valider et rédiger','next','primary reverse','','id="draft" '+(n||!ok?'disabled':''))+'</div></div>'
+}
+function navSommaire(stage){
+  const items=config.plan.filter(g=>g.items.some(r=>facts(r.id).length||(stage==='draft'&&etat.draft[r.id])))
+  if(stage==='review'&&['ignore','revoir'].includes(filtre))return ''
+  return '<div class="toc"><div class="eyebrow">Sommaire</div>'+items.map(g=>'<a href="#g-'+g.items[0].id+'">'+h(g.label)+'</a>').join('')+'</div>'
+}
+function heading(){
+  const i=etat.identity
+  return '<div class="letterhead">'+(i.practice?'<div class="practice">'+h(i.practice)+'</div>':'')+
+    '<h2>Bilan psychomoteur</h2>'+h(i.date)+'<h3>'+h([i.name,i.surname].filter(Boolean).join(' '))+'</h3>'+
+    h([i.birth,i.age,i.school].filter(Boolean).join('  ·  '))+
+    (i.to?'<div class="to">Destinataires — '+h(i.to)+'</div>':'')+'</div>'
+}
+function paragraphe(r,g){
+  const id=r.id,d=etat.draft[id],fs=facts(id)
+  const alert=stale(id)?'Observations modifiées. Conserver cette rédaction ou la reprendre.':d.error||''
+  const titles=g.items.length>1&&g.title!==r.label
+  const sources=d.phrases?.length&&!d.edited&&!stale(id)?d.phrases.map(p=>'<li>'+h(p.texte)+'<ul>'+p.ids.map(code=>{
+    const f=fs.find(x=>x.id===code)
+    return '<li>'+h(f?origin(f)+' · '+f.text:'Référence modifiée')+'</li>'
+  }).join('')+'</ul></li>').join(''):fs.map(f=>'<li>'+h(origin(f))+' · '+h(f.text)+'</li>').join('')
+  return '<div class="paragraph" id="s-'+id+'">'+(titles?'<h3>'+h(r.label)+'</h3>':'')+
+    (alert?'<p class="notice">'+h(alert)+'</p>':'')+
+    (!d.checked&&d.warnings.length?'<div class="notice"><b>Points à contrôler</b><ul>'+d.warnings.map(x=>'<li>'+h(x)+'</li>').join('')+'</ul></div>':'')+
+    '<textarea aria-label="'+h(r.label)+'" class="grow" rows="1" autocomplete="off" spellcheck="false" placeholder="Rédiger ici ou laisser vide pour omettre…" data-draft="'+id+'">'+h(d.text)+'</textarea>'+
+    '<div class="under">'+(sources?'<details><summary>'+dot(fs.length,'source')+'</summary><ol>'+sources+'</ol></details>':'')+
+    (fs.length&&!r.manual?btn('regen','Reformuler','refresh','text',id):'')+
+    (d.prev?btn('restore','Restaurer','undo','text',id):'')+
+    (d.text?btn('clear','','trash','icon',id,'aria-label="Vider cette rubrique" title="Vider cette rubrique"'):'')+
+    btn('validate',d.checked&&!alert?'Relu':(stale(id)?'Conserver ma version':'Marquer relu'),'check','validate'+(d.checked&&!alert?' checked':''),id)+'</div></div>'
+}
+function bilan(){
+  const ids=withContent()
+  return intro('Relecture du bilan','Modifiez le texte directement. Les rubriques vides seront omises.',mode())+
+    '<div class="layout"><aside class="index">'+btn('add','Ajouter une rubrique','add','soft')+navSommaire('draft')+'</aside>'+
+    '<article class="document">'+heading()+
+    (Object.values(etat.draft).some(d=>d.mode==='local')?'<p class="notice">Le mode local propose une mise au propre sommaire. Les abréviations restantes sont à rédiger.</p>':'')+
+    config.plan.map(g=>group(g,g.items.filter(r=>ids.includes(r.id)).map(r=>paragraphe(r,g)))+
+      (g===config.plan.at(-2)&&etat.identity.signature?'<div class="signature">'+h(etat.identity.signature)+'</div>':'')).join('')+
+    '</article></div><div class="dock"><div class="wrap">'+btn('nav','Classement','back','text',1)+
+    '<span id="relus"></span>'+btn('print','Imprimer','print','soft')+btn('word','Exporter en Word','down','primary')+'</div></div>'
+}
+function countRead(){
+  const ids=withContent()
+  $('#relus').textContent=ids.filter(id=>etat.draft[id]?.checked&&!stale(id)).length+' / '+ids.length+' relues'
+}
+function display(p=page,top=false){
+  render(p,top)
+  if(page===0)stats()
+  if(page===2)countRead()
+}
+function record(){
+  annuler.push(JSON.stringify(etat.rows))
+  if(annuler.length>30)annuler.shift()
+  changed()
+}
+function rerender(anchor=''){
+  const pos=scrollY
+  display()
+  if(anchor&&document.getElementById(anchor))document.getElementById(anchor).scrollIntoView({block:'center'})
+  else scrollTo(0,pos)
+}
+async function options(){
+  if(await modal('Réglages et confidentialité',
+    '<p>La saisie et la relecture restent dans cet onglet. Sauvegardez un fichier chiffré avant de le fermer.</p>'+
+    '<label class="choice"><input type="checkbox" id="ai" '+(ai?'checked ':'')+(config.ready?'':'disabled')+'>Utiliser l’API OpenAI</label>'+
+    (!config.ready?'<p class="notice">'+(config.offline?'Cette version autonome fonctionne sans IA. Pour utiliser OpenAI, lancez Plume avec le programme fourni.':config.web?'L’IA du site n’est pas encore activée. La saisie, le classement local et les exports fonctionnent dans cet onglet.':'Aucune clé configurée. Relancez le programme et saisissez la clé dans le terminal ou remplissez le fichier .env.')+'</p>':'')+
+    '<p>Classement · '+h(config.models.sort)+'<br>Rédaction · '+h(config.models.write)+'</p>'+
+    '<label class="choice"><input type="checkbox" id="audit" '+(audit?'checked':'')+'>Seconde lecture · '+h(config.models.audit)+'</label>'+
+    '<p>Les appels sont facturés séparément. Vous verrez les extraits avant l’envoi. Le masquage est partiel. OpenAI peut conserver des journaux, même avec le stockage des réponses désactivé. Utilisez des cas fictifs tant que le cadre de traitement des données de santé n’a pas été vérifié.</p>'+
+    '<label>Autres termes à masquer, un par ligne<textarea rows="3" autocomplete="off" spellcheck="false" id="mask" placeholder="Nom d’un proche, école, ville…">'+h(etat.identity.mask)+'</textarea></label>',
+    'Appliquer')){
+    ai=$('#ai').checked&&config.ready;audit=$('#audit').checked
+    if($('#mask').value!==(etat.identity.mask||'')){etat.identity.mask=$('#mask').value;changed()}
+    rerender()
+  }
+}
+async function preview(p,action,n){
+  const items=await post('preview',{...p,private:identifiants(),anamnese:etat.blocks[1]})
+  if(!items.length)return true
+  if(!n){const a=items.filter(x=>x.origine===config.sources[1]).length;n=Math.ceil(a/85)+Math.ceil((items.length-a)/85)}
+  return modal('Vérifier avant envoi',
+    '<p>'+h(action)+' · '+n+' appel'+(n>1?'s':'')+' prévu'+(n>1?'s':'')+' hors reprise sur erreur.</p>'+
+    '<p>Vérifiez que les extraits ci-dessous peuvent être transmis à OpenAI. Le masquage automatique est partiel. Les corrections doivent être faites dans la page précédente.</p>'+
+    '<div class="preview">'+items.map(x=>'<p><b>'+h(x.origine)+'</b> '+h(x.texte)+'</p>').join('')+'</div>'+
+    (p.parts&&audit?'<p>La seconde lecture transmet aussi les propositions de rédaction à OpenAI.</p>':'')+
+    '<p>Les requêtes sont payantes. Des journaux peuvent être conservés par le fournisseur.</p>',
+    'Confirmer l’envoi',{wide:true})
+}
+async function tri(force=false){
+  stopMic()
+  if(!force&&!isDirty()&&etat.classified)return display(1,true)
+  if(etat.classified&&!await modal('Actualiser le classement',
+     '<p>Les corrections des extraits inchangés seront conservées. Les notes modifiées seront reclassées. Les paragraphes déjà rédigés resteront disponibles pour comparaison.</p>'+
+     (force?'<p>Les suggestions non corrigées seront réévaluées.</p>':''),'Actualiser'))return
+  const p={blocks:etat.blocks}
+  if(ai&&!await preview(p,'Classement'))return
+  spinner(ai?'Classement avec OpenAI…':'Classement local…')
+  const rows=await post('sort',{...p,private:identifiants(),ai,confirmed:ai})
+  etat.rows=fusion(etat,rows,force);proteger();isolerBrouillons()
+  etat.classified=[...etat.blocks];etat.sortMode=ai?'ia':'local'
+  changed();annuler=[];filtre='tout';done();display(1,true)
+}
+function makeDraft(id,out){
+  return {...out,checked:false,edited:false,fingerprint:fingerprint(id)}
+}
+async function write(id,fs){
+  return makeDraft(id,await post('write',{section:id,private:identifiants(),ai,audit,confirmed:ai,
+                                         anamnese:rubriques[id].anamnese?etat.blocks[1]:undefined,
+                                         facts:fs.map(({section,text,id,source,quote})=>({section,text,id,source,quote}))}))
+}
+async function draft(){
+  if(isDirty())return tri()
+  if(pending())return message('Vérifiez ou écartez tous les extraits en attente.',true)
+  if(etat.rows.some(r=>r.section!=='ignore'&&!r.text.trim()))return message('Une observation est vide. Complétez-la ou écartez-la.',true)
+  proteger();isolerBrouillons()
+  if(pending())return display(1,true)
+  const ids=Object.keys(parts()).filter(id=>!etat.draft[id])
+  if(!ids.length){if(!withContent().length)return message('Aucune rubrique à rédiger.',true);return display(2,true)}
+  const aEnvoyer=Object.fromEntries(ids.filter(id=>!rubriques[id].manual).map(id=>[id,facts(id)]))
+  const nb=Object.keys(aEnvoyer).length
+  if(ai&&nb&&!await preview({parts:aEnvoyer},'Rédaction des nouvelles rubriques',nb*(audit?2:1)))return
+  spinner('Préparation du bilan…')
+  let fini=0,errors=0
+  async function worker(){
+    while(ids.length){
+      const id=ids.shift()
+      try{etat.draft[id]=await write(id,facts(id))}
+      catch(e){
+        errors++
+        etat.draft[id]=makeDraft(id,{text:'',phrases:[],warnings:[],mode:'erreur',error:e.message})
+      }
+      changed()
+      $('#avancement').textContent=dot(++fini,'rubrique préparée','rubriques préparées')+' · '+ids.length+' en attente'
+    }
+  }
+  await Promise.all([worker(),worker()])
+  done();display(2,true)
+  if(errors)message(dot(errors,'rubrique à reprendre','rubriques à reprendre')+'. Les autres sont conservées.',true)
+}
+async function regen(id){
+  const fs=facts(id),old=etat.draft[id]
+  if(!fs.length||rubriques[id].manual)return
+  if(ai&&!await preview({parts:{[id]:fs}},'Reformulation',audit?2:1))return
+  spinner('Nouvelle proposition…')
+  const d=await write(id,fs);done()
+  const diff='<h3>Version actuelle</h3><div class="preview">'+h(old.text)+'</div><h3>Proposition '+(ai?'OpenAI':'locale')+'</h3><div class="preview">'+h(d.text)+'</div>'+
+       d.warnings.map(x=>'<p class="notice">'+h(x)+'</p>').join('')
+  if(await modal('Comparer les versions',diff,'Utiliser la proposition',{no:'Garder ma version',wide:true})){
+    d.prev={...old,prev:null}
+    etat.draft[id]=d;changed();rerender('s-'+id)
+  }
+}
+async function add(){
+  if(!await modal('Nouvelle observation',select('revoir','id="choix"',false)+
+     '<label>Votre texte<textarea rows="5" spellcheck="false" id="obs"></textarea></label>'+
+     '<p id="aide">Pour compléter l’anamnèse, utilisez la zone dédiée dans Notes. Les conclusions et projets seront repris à l’identique.</p>',
+    'Ajouter',{check:()=>{
+      if($('#choix').value==='revoir'||!$('#obs').value.trim()){$('#aide').textContent='Choisissez une rubrique et saisissez un texte.';return false}return true
+    }}))return
+  const id=$('#choix').value,text=$('#obs').value.trim()
+  if(!permis(id,5))return message('Complétez la zone Anamnèse dans Notes.',true)
+  const prev=etat.draft[id],newId='r'+(++etat.seq)
+  record()
+  etat.rows.push({section:id,source:5,quote:text,text,id:newId,issue:'',suggested:id,touched:true})
+  if(page===2){
+    const cur=prev?.text||''
+    const next=makeDraft(id,{text:(cur?cur+'\n':'')+text,mode:'manuel',phrases:[],warnings:prev?.warnings||[],prev:prev?{...prev,prev:null}:null})
+    next.edited=true;etat.draft[id]=next
+    rerender('s-'+id)
+  }else{
+    filtre='tout';display();$('[data-fact="'+newId+'"]').scrollIntoView({block:'center'})
+  }
+}
+async function scinder(r){
+  if(!await modal('Scinder cette note','<p>Placez le curseur à la séparation souhaitée. Les deux parties seront à reclasser.</p><textarea id="cut" rows="6" readonly>'+h(r.text)+'</textarea><p id="cutHint"></p>',
+    'Scinder',{check:()=>{const p=$('#cut').selectionStart
+      if(!r.text.slice(0,p).trim()||!r.text.slice(p).trim()){$('#cutHint').textContent='Placez le curseur entre deux mots.';return false}return true}}))return
+  record()
+  const p=$('#cut').selectionStart
+  etat.rows.splice(etat.rows.indexOf(r),1,...scission(etat,r,p))
+  filtre='revoir';display(1,true)
+}
+async function source(r){
+  await modal(origin(r),'<h3>Texte source</h3><p class="preview">'+h(r.parentQuote||r.quote)+'</p>'+
+    '<h3>Observation actuelle</h3><p>'+h(r.text)+'</p>'+
+    (r.source<5?'<details><summary>Consulter la note complète</summary><p class="preview">'+h(etat.blocks[r.source])+'</p></details>':''),'Fermer',{only:true})
+}
+function move(r,to){
+  if(!permis(to,r.source))return message('Seule la zone Anamnèse peut alimenter cette rubrique.',true)
+  record();r.section=to;r.touched=true
+  rerender()
+}
+async function exporter(print){
+  if(isDirty()||pending()||etat.rows.some(r=>!permis(r.section,r.source)))return message('Revoyez le classement avant l’export.',true)
+  const ids=withContent(),texts={}
+  const invalid=ids.find(id=>stale(id)||etat.draft[id].error)
+  if(invalid){rerender('s-'+invalid);return message('Une rubrique a changé ou n’a pas pu être rédigée. Vérifiez-la d’abord.',true)}
+  const first=ids.find(id=>!etat.draft[id].checked)
+  if(first){rerender('s-'+first);return message('Marquez chaque rubrique comme relue après vérification, y compris les suppressions.',true)}
+  for(const id of ids)if(etat.draft[id].text.trim())texts[id]=etat.draft[id].text.trim()
+  if(!Object.keys(texts).length)return message('Le document est vide.',true)
+  if(!await modal('Dernière vérification','<p>'+dot(Object.keys(texts).length,'rubrique')+' dans le document. Vérifiez l’identité, les scores, les faits rapportés et vos conclusions. L’export contient les données nominatives en clair.</p>',
+    print?'Imprimer':'Créer le fichier Word'))return
+  if(!print){
+    const blob=await post('word',{identity:etat.identity,texts},true)
+    saveBlob(blob,'Bilan-psychomoteur.docx')
+  }else{
+    $('#paper').innerHTML=heading()+config.plan.map(g=>group(g,g.items.filter(r=>texts[r.id]).map(r=>
+      (g.items.length>1&&g.title!==r.label?'<h3>'+h(r.label)+'</h3>':'')+'<p>'+h(texts[r.id])+'</p>'))+
+      (g===config.plan.at(-2)?'<div class="signature">'+h(etat.identity.signature)+'</div>':'')).join('')
+    window.print()
+    $('#paper').innerHTML=''
+  }
+}
+function stopMic(){
+  if(rec){rec.onresult=null;rec.onend=null;rec.abort();rec=null}
+  for(const b of all('[data-act=dictate]')){b.innerHTML=ic('mic')+'<span>Dicter</span>';b.classList.remove('listening');$('#interim').textContent='';$('#interimA').textContent=''}
+}
+async function dictate(parents){
+  const target=$(parents?'#anamnese':'#notes')
+  if(rec){rec.stop();return}
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition
+  const fallback=async()=>{
+    await modal('Dicter sur cet ordinateur','<p>La reconnaissance locale du français est indisponible ici. Placez le curseur dans les notes puis utilisez la dictée du système.</p><p><b>Mac</b> · Activez Dictée dans les réglages Clavier, puis utilisez le raccourci indiqué.<br><b>Windows</b> · Appuyez sur Windows + H.</p><p>Vérifiez d’abord si le système transmet l’audio à un service distant. Plume ne bascule pas automatiquement vers une dictée en ligne.</p>','Placer le curseur',{only:true})
+    target.focus()
+  }
+  if(!R||!('processLocally' in R.prototype))return fallback()
+  try{
+    if(R.available){
+      const status=await R.available({langs:['fr-FR'],processLocally:true})
+      if(status==='downloadable'&&R.install){
+        if(!await modal('Français hors ligne','<p>Le navigateur peut télécharger son module de français pour la dictée locale.</p>','Installer'))return
+        if(!await R.install({langs:['fr-FR']}))return fallback()
+      }else if(status!=='available')return fallback()
+    }
+    if(!target.isConnected||rec)return
+    const r=rec=new R()
+    r.lang='fr-FR';r.processLocally=true;r.continuous=true;r.interimResults=true
+    const b=target.closest('.work').querySelector('[data-act=dictate]')
+    r.onresult=e=>{
+      let temp=''
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const s=e.results[i][0].transcript
+        if(e.results[i].isFinal){
+          target.setRangeText((target.selectionStart?' ':'')+s.trim(),target.selectionStart,target.selectionEnd,'end')
+          target.dispatchEvent(new Event('input',{bubbles:true}))
+        }else temp+=s
+      }
+      $(parents?'#interimA':'#interim').textContent=temp
+    }
+    r.onend=()=>{if(rec===r)stopMic()}
+    r.onerror=()=>{if(rec===r){stopMic();message('Dictée interrompue. Vérifiez le microphone et la disponibilité du français local.',true)}}
+    r.start();target.focus()
+    b.classList.add('listening');b.innerHTML=ic('stop')+'<span>Arrêter</span>'
+  }catch{stopMic();await fallback()}
+}
+async function save(){
+  stopMic()
+  if(!await modal('Sauvegarder ce dossier','<p>Le fichier .plume chiffré contient les notes et les versions rédigées. Ce mot de passe sera indispensable à la réouverture.</p>'+
+    '<label>Mot de passe, 12 caractères minimum<input type="password" id="pass" autocomplete="new-password"></label><label>Confirmation<input type="password" id="repeat" autocomplete="new-password"></label><p id="passerr"></p>',
+    'Télécharger',{check:()=>{
+      const v=$('#pass').value
+      if(v.length<12||v!==$('#repeat').value){$('#passerr').textContent='Utilisez deux fois le même mot de passe de 12 caractères au moins.';return false}return true
+    }}))return
+  const pass=$('#pass').value
+  dlg.querySelectorAll('input').forEach(el=>{el.value=''})
+  spinner('Chiffrement du dossier…')
+  const blob=await chiffrer(etat,pass)
+  saveBlob(blob,'Dossier-'+new Date().toISOString().slice(0,10)+'.plume')
+  change=false;done();message('Téléchargement lancé. Conservez le fichier et son mot de passe séparément.')
+}
+function validateFile(s){
+  const validId=id=>/^r[0-9]{1,9}$/.test(id)
+  if(![1,2].includes(s.version)||!Array.isArray(s.rows)||!s.identity||!Number.isInteger(s.seq)||
+      !Array.isArray(s.blocks)||s.blocks.length!==config.sources.length||s.blocks.some(b=>typeof b!=='string')||
+      Object.keys(s.draft).some(k=>!Object.hasOwn(rubriques,k)||typeof s.draft[k].text!=='string'||!Array.isArray(s.draft[k].warnings))||
+      s.rows.some(r=>!validId(r.id)||!['ignore','revoir',...Object.keys(rubriques)].includes(r.section)||typeof r.text!=='string'||
+                     typeof r.quote!=='string'||!Number.isInteger(r.source)||r.source<0||r.source>5))
+    throw Error('Format du dossier incompatible.')
+}
+async function load(file){
+  if(!file||file.size>15000000)throw Error('Choisissez un fichier .plume de moins de 15 Mo.')
+  if(!await modal('Ouvrir un dossier','<p>Cette opération remplacera le dossier dans cet onglet après déchiffrement.</p><label>Mot de passe<input id="pass" type="password" autocomplete="off"></label>','Ouvrir'))return
+  const pass=$('#pass').value
+  dlg.querySelectorAll('input').forEach(el=>{el.value=''})
+  spinner('Ouverture du dossier…')
+  const contenu=await ouvrir(await file.arrayBuffer(),pass)
+  validateFile(contenu)
+  const ancien=contenu.version===1
+  if(ancien){
+    contenu.classified=null;contenu.version=2
+    contenu.rows=contenu.rows.filter(r=>!rubriques[r.section]?.anamnese&&r.source!==1)
+    contenu.archives={}
+    for(const id of Object.keys(contenu.draft))if(rubriques[id].anamnese){
+      contenu.archives[id]=contenu.draft[id].text;delete contenu.draft[id]
+    }
+  }
+  etat=contenu;actif=Math.max(0,etat.blocks.findIndex((b,i)=>i!==1&&b));annuler=[];filtre='tout';change=ancien;ai=false
+  if(!isDirty()){proteger();isolerBrouillons()}
+  done();display(isDirty()?0:pending()||withContent().some(id=>!etat.draft[id])?1:2,true)
+  message(ancien?'Ancien dossier. Vérifiez le bloc Anamnèse et relancez le classement. Les anciennes rédactions sont en lecture seule.':'Dossier ouvert en mode local.',ancien)
+}
+async function nouveau(demo){
+  if((change||etat.classified||etat.blocks.some(Boolean))&&!await modal('Changer de dossier','<p>Les données présentes dans cet onglet seront remplacées. Sauvegardez-les d’abord si vous souhaitez les retrouver.</p>','Remplacer',{danger:true}))return
+  dlg.innerHTML='';etat=vide();actif=0;annuler=[];filtre='tout';change=false
+  if(demo){
+    ai=false
+    etat.identity={name:'Camille',age:'7 ans',school:'CE1'}
+    etat.blocks[0]='Lors de la passation, les consignes sont comprises.\nLa marche sur la ligne est précise.\nSur le plan, 2 erreurs ?\nLe crayon est tenu de la main droite.\nL’enfant attrape la balle 3 fois sur 5.'
+    etat.blocks[1]='Les parents rapportent que le sommeil est régulier.\nÀ la maison, les parents indiquent que Camille s’habille sans aide.'
+    etat.blocks[2]='L’équilibre unipodal est maintenu 6 secondes.'
+    etat.blocks[3]='L’enfant reproduit les rythmes avec les mains.'
+    change=true
+  }
+  display(0,true)
+}
+async function action(a,k){
+  const r=etat.rows.find(x=>x.id===k),d=etat.draft[k]
+  switch(a){
+    case 'nav':
+      if(+k===0)return display(0,true)
+      if(!etat.classified||isDirty()){
+        if(!etat.blocks.some(b=>b.trim()))return message('Saisissez quelques notes ou essayez un exemple.')
+        return tri()
+      }
+      if(+k===2){proteger();isolerBrouillons()}
+      if(+k===2&&(pending()||!withContent().length||withContent().some(id=>!etat.draft[id]))){
+        display(1,true);return message('Vérifiez le classement puis utilisez « Valider et rédiger ».')
+      }
+      display(+k,true);break
+    case 'new':stopMic();return nouveau(false)
+    case 'demo':stopMic();return nouveau(true)
+    case 'options':stopMic();return options()
+    case 'save':return save()
+    case 'open':stopMic();$('#loadfile').click();break
+    case 'import':stopMic();fichierPour=k==='parents'?1:actif;$('#txtfile').click();break
+    case 'tab':if(+k===1)return;actif=+k;display(0);$('#notes').focus();break
+    case 'dictate':return dictate(k==='parents')
+    case 'sort':return tri()
+    case 'retry':return tri(true)
+    case 'filter':filtre=k;display(1,true);break
+    case 'ignore':move(r,'ignore');break
+    case 'accept':move(r,r.suggested);break
+    case 'source':return source(r)
+    case 'split':return scinder(r)
+    case 'add':return add()
+    case 'undo':if(annuler.length){etat.rows=JSON.parse(annuler.pop());changed();rerender()}break
+    case 'draft':return draft()
+    case 'regen':return regen(k)
+    case 'restore':
+      etat.draft[k]=d.prev;etat.draft[k].checked=false;changed();rerender('s-'+k);break
+    case 'clear':
+      etat.draft[k]=makeDraft(k,{text:'',mode:'manuel',phrases:[],warnings:[],prev:{...d,prev:null}})
+      changed();rerender('s-'+k);break
+    case 'validate':
+      if(stale(k)&&rubriques[k].anamnese)return message('Les sources ont changé. Revenez au classement.',true)
+      if(d.error&&!d.text.trim()&&!await modal('Omettre cette rubrique','<p>Aucun texte n’a été produit. Confirmer l’omission dans le document final ?</p>','Omettre'))return
+      if(stale(k)&&!await modal('Conserver après changement des notes','<p>Confirmez que votre version reste fidèle aux observations modifiées. Les anciennes références de phrases seront retirées.</p>','Conserver'))return
+      if(stale(k)){d.checked=false;d.edited=true}
+      d.checked=!d.checked;d.error='';d.fingerprint=fingerprint(k);changed();rerender();break
+    case 'word':return exporter(false)
+    case 'print':return exporter(true)
+  }
+}
+function fail(e){done();message(e.message||'Cette action n’a pas abouti.',true)}
+function initialiser(configuration,dossier=null){
+  config=configuration
+  rubriques=Object.fromEntries(config.plan.flatMap(g=>g.items.map(r=>[r.id,r])))
+  etat=dossier||vide()
+  ai=config.ready
+}
+
+if(typeof document!=='undefined'){
+main=$('#main');dlg=$('#modal')
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]')
+  if(b&&!dlg.contains(b)&&!enCours)action(b.dataset.act,b.dataset.id).catch(fail)
+})
+document.addEventListener('input',e=>{
+  const t=e.target, {field,fact,draft}=t.dataset
+  if(t.matches('.grow'))autoSize(t)
+  if(t.id==='anamnese'){etat.blocks[1]=t.value;changed();stats()}
+  if(t.id==='notes'){etat.blocks[actif]=t.value;changed();stats()}
+  if(field){etat.identity[field]=t.value;changed()}
+  if(fact){
+    if(!t.dataset.saved){record();t.dataset.saved='1'}
+    const r=etat.rows.find(r=>r.id===fact);r.text=t.value;r.touched=true;changed()
+    const b=$('[data-act=undo]');if(b)b.disabled=false
+  }
+  if(draft){
+    const d=etat.draft[draft]
+    if(!t.dataset.saved){d.prev={...d,prev:null};t.dataset.saved='1'}
+    d.text=t.value;d.checked=false;d.edited=true;changed();countRead()
+    const b=t.closest('.paragraph').querySelector('.validate')
+    b.classList.remove('checked');b.querySelector('span').textContent=stale(draft)?'Conserver ma version':'Marquer relu'
+    const refs=t.closest('.paragraph').querySelector('details')
+    if(refs)refs.innerHTML='<summary>Sources · texte modifié</summary><ul>'+facts(draft).map(f=>'<li>'+h(f.text)+'</li>').join('')+'</ul>'
+    const under=t.closest('.paragraph').querySelector('.under')
+    if(!under.querySelector('[data-act=restore]'))b.insertAdjacentHTML('beforebegin',btn('restore','Restaurer','undo','text',draft))
+    if(d.warnings.length&&!t.closest('.paragraph').querySelector('.notice'))t.insertAdjacentHTML('beforebegin','<div class="notice">'+d.warnings.map(x=>h(x)).join('<br>')+'</div>')
+  }
+})
+document.addEventListener('change',async e=>{
+  const t=e.target
+  if(t.dataset.move)return move(etat.rows.find(r=>r.id===t.dataset.move),t.value)
+  if(t.type!=='file'||!t.files[0])return
+  const f=t.files[0];t.value=''
+  try{
+    if(t.id==='loadfile')return await load(f)
+    if(!f.name.toLowerCase().endsWith('.txt')||f.size>300000)throw Error('Sélectionnez un texte brut .txt de moins de 300 Ko.')
+    etat.blocks[fichierPour]+=(etat.blocks[fichierPour]?'\n':'')+await f.text();changed();display(0)
+  }catch(e){fail(e)}
+})
+window.addEventListener('beforeunload',e=>{if(change||enCours){e.preventDefault();e.returnValue=''}})
+window.addEventListener('resize',resize)
+try{
+  initialiser(await demarrer())
+  display(0)
+}catch{main.textContent='Ouverture impossible. Vérifiez la connexion puis rechargez cette page.'}
+
+}
+
+</script>
+</head>
+<body>
+  <header id="head"></header>
+  <main id="main"><p>Ouverture de Plume… Si cette page reste affichée, lancez Plume depuis le dossier de l’application.</p></main>
+  <section id="paper"></section>
+  <footer id="footer"></footer>
+  <dialog id="modal" aria-labelledby="modalName"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <input type="file" id="loadfile" accept=".plume" hidden>
+  <input type="file" id="txtfile" accept=".txt,text/plain" hidden>
+</body>
+</html>

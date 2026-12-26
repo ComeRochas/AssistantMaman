@@ -1,0 +1,593 @@
+import {empreinte,fusion,scission} from './etat.js'
+import {ic,h,$,all,btn,saveBlob,chiffrer,ouvrir} from './lib.js'
+
+let config, rubriques, etat, ai=false, audit=true, change=false, timer, rec=null
+let fichierPour=0, actif=0, filtre='tout', page=0, annuler=[], enCours=false
+let main,dlg
+const vide=()=>({version:2,identity:{},blocks:config.sources.map(()=>''),classified:null,rows:[],draft:{},sortMode:'',seq:0})
+const permis=(id,source)=>!rubriques[id]?.anamnese||source===1
+function proteger(){
+  for(const r of etat.rows){
+    if(!permis(r.suggested,r.source))r.suggested='revoir'
+    if(!permis(r.section,r.source)||(r.source===1&&(r.text!==r.quote||!etat.blocks[1].includes(r.text)))){
+      r.section=r.suggested='revoir';r.issue='Vérifier la zone Anamnèse'
+    }
+  }
+}
+function isolerBrouillons(){
+  // Ne pas remettre une ancienne rédaction à l’export après retrait de sa source.
+  for(const k of Object.keys(etat.draft))if(rubriques[k]?.anamnese&&stale(k)){
+    etat.archives??={}
+    etat.archives[k]=etat.draft[k].text
+    delete etat.draft[k]
+  }
+}
+const pending=()=>etat.rows.filter(r=>r.section==='revoir').length
+const isDirty=()=>JSON.stringify(etat.blocks)!==JSON.stringify(etat.classified)
+const facts=id=>etat.rows.filter(r=>r.section===id)
+const parts=()=>Object.fromEntries(Object.keys(rubriques).map(id=>[id,facts(id)]).filter(([,fs])=>fs.length))
+const withContent=()=>Object.keys(rubriques).filter(id=>facts(id).length||etat.draft[id])
+const fingerprint=id=>empreinte(facts(id))
+const stale=id=>etat.draft[id]&&etat.draft[id].fingerprint!==fingerprint(id)
+const changed=()=>{change=true}
+const identifiants=()=>({name:etat.identity.name,surname:etat.identity.surname,mask:etat.identity.mask})
+const dot=(n,s,p=s+'s')=>n+' '+(n>1?p:s)
+const autoSize=e=>{e.style.height='auto';e.style.height=e.scrollHeight+3+'px'}
+const resize=()=>all('textarea.grow').forEach(autoSize)
+const group=(g,items)=>items.length?'<section class="groupe" id="g-'+g.items[0].id+'"><h2>'+h(g.title)+'</h2>'+items.join('')+'</section>':''
+function message(s,err=false){
+  clearTimeout(timer)
+  const t=$('#toast');t.hidden=false;t.textContent=s;t.className=err?'err':''
+  timer=setTimeout(()=>{t.hidden=true},err?8000:4000)
+}
+async function post(route,p,blob=false){
+  const res=await fetch('/api/'+route,{method:'POST',headers:{'Content-Type':'application/json','X-Plume':config.token},body:JSON.stringify(p)})
+    .catch(()=>{throw Error('Le serveur local ne répond pas. Gardez cet onglet ouvert et sauvegardez le dossier.')})
+  if(res.status===403)throw Error('La session locale a changé. Sauvegardez le dossier puis rouvrez-le dans la nouvelle session.')
+  if(!res.ok)throw Error((await res.json()).error||'Erreur locale')
+  return blob?res.blob():res.json()
+}
+function modal(title,html,ok='Continuer',opts={}){
+  return new Promise(resolve=>{
+    dlg.innerHTML='<div class="topline"><h2 id="modalName">'+h(title)+'</h2>'+btn('x','','close','icon','','aria-label="Fermer"')+'</div><div class="modalbody">'+html+'</div><div class="actions">'+
+      (opts.only?'':btn('x',opts.no||'Annuler','','text'))+btn('ok',ok,'',opts.danger?'danger':'primary')+'</div>'
+    dlg.className=opts.wide?'wide':''
+    dlg.querySelectorAll('[data-act=x]').forEach(x=>x.onclick=()=>dlg.close('cancel'))
+    const submit=()=>{
+      if(opts.check&&!opts.check())return
+      dlg.close('ok')
+    }
+    dlg.querySelector('[data-act=ok]').onclick=submit
+    dlg.onkeydown=e=>{if(e.key==='Enter'&&e.target.type==='password'){e.preventDefault();submit()}}
+    dlg.onclose=()=>{if(dlg.returnValue!=='ok')dlg.innerHTML='';resolve(dlg.returnValue==='ok')}
+    dlg.returnValue='cancel'
+    dlg.showModal()
+  })
+}
+function spinner(label){
+  enCours=true
+  dlg.innerHTML='<div class="busy"><span class="wheel"></span><h2 id="modalName">'+h(label)+'</h2><p id="avancement" role="status">Vos modifications restent dans cet onglet.</p></div>'
+  dlg.className='';dlg.oncancel=e=>e.preventDefault();dlg.showModal()
+}
+function done(){if(enCours){dlg.oncancel=null;dlg.onclose=null;dlg.close();enCours=false}}
+function render(p=page,top=false){
+  stopMic()
+  page=p
+  $('#head').innerHTML='<div class="bar wrap"><div class="brand"><img alt="" src="/plume.svg" width="38" height="38">Plume</div>'+
+    '<nav aria-label="Étapes du bilan">'+['Notes','Classement','Bilan'].map((txt,i)=>
+    '<button data-act="nav" data-id="'+i+'" '+(i===page?'aria-current="step"':'')+'><b>'+(i<page?ic('check'):i+1)+'</b>'+txt+'</button>').join('<i></i>')+
+    '</nav><div class="tools">'+btn('open','Ouvrir','folder','text')+btn('save','Sauvegarder','save','soft')+
+    btn('options','','sliders','icon','','title="Réglages et confidentialité" aria-label="Réglages et confidentialité"')+'</div></div>'
+  main.innerHTML=[notes,review,bilan][page]()
+  $('#footer').innerHTML='<div class="wrap"><span>'+ic('lock')+' Dossier en mémoire dans cet onglet</span>'+btn('new','Nouveau bilan','add','text')+'</div>'
+  resize()
+  if(top)scrollTo({top:0,behavior:'instant'})
+}
+function mode(){
+  return btn('options',ai?'OpenAI activé':'Mode local',ai?'wand':'lock','mode')
+}
+function intro(title,details,right=''){
+  return '<div class="intro"><div><h1>'+title+'</h1><p>'+details+'</p></div>'+right+'</div>'
+}
+function field(key,title,placeholder='',long=false){
+  const v=h(etat.identity[key]||'')
+  const attr=' autocomplete="off" spellcheck="false" placeholder="'+h(placeholder)+'" data-field="'+key+'"'
+  return '<label>'+h(title)+(long?'<textarea rows="3"'+attr+'>'+v+'</textarea>':'<input type="text"'+attr+' value="'+v+'">')+'</label>'
+}
+function notes(){
+  const exemples=[
+    'Ex. Marche sur la ligne précise. Réception du ballon contre le buste. Une observation par ligne si possible.',
+    'Ce que les parents rapportent, les premières acquisitions, la vie à la maison et à l’école…',
+    'Consignes, observations et résultats de la première passation…',
+    'Évolutions, remarques et résultats de la deuxième passation…',
+    'Collez les passages d’une trame partiellement remplie. Chaque extrait devra être confirmé.']
+  const total=etat.blocks.join(' ').trim()
+  return intro('Notes de séance',config.web?'Essais sur cas fictifs uniquement. Sauvegardez le dossier avant de fermer la page.':'Dictez ou écrivez librement. Vous pourrez ensuite vérifier chaque observation.',mode())+
+    '<div class="columns"><div class="noteStack"><section class="work card parents">'+
+    '<div class="topline"><h2><label for="anamnese">Anamnèse</label></h2><span class="origin">'+ic('lock')+' Source exclusive</span></div>'+
+    '<p class="hint">Seul ce bloc peut alimenter l’anamnèse. Il peut aussi servir aux autres rubriques.</p>'+
+    '<div class="pad"><textarea id="anamnese" rows="3" autocomplete="off" spellcheck="false" placeholder="'+h(exemples[1])+'">'+h(etat.blocks[1])+'</textarea><div id="interimA"></div></div>'+
+    (etat.archives&&Object.keys(etat.archives).length?'<details class="archives"><summary>Anciens textes à comparer · hors bilan</summary>'+Object.entries(etat.archives).map(([k,t])=>'<p><b>'+h(rubriques[k]?.label)+'</b> '+h(t)+'</p>').join('')+'</details>':'')+
+    '<div class="inputtools">'+btn('dictate','Dicter','mic','mic','parents','aria-label="Dicter l’anamnèse"')+btn('import','Importer un texte','up','text','parents')+'<span id="counterA"></span></div></section>'+
+    '<section class="work card observations"><div class="tabs" role="group" aria-label="Origine des notes">'+
+    config.sources.map((s,i)=>i===1?'':'<button data-act="tab" data-id="'+i+'" aria-pressed="'+(actif===i)+'">'+(i===4?'Trame':s)+
+      '<i class="'+(etat.blocks[i].trim()?'has':'')+'"></i></button>').join('')+'</div>'+
+    (actif===4?'<p class="notice">Les phrases de cette trame passeront toutes par la file de vérification.</p>':'')+
+    '<div class="pad"><textarea id="notes" aria-label="Notes de séance" autocomplete="off" spellcheck="false" placeholder="'+h(exemples[actif])+'">'+h(etat.blocks[actif])+'</textarea><div id="interim"></div></div>'+
+    '<div class="inputtools">'+btn('dictate','Dicter','mic','mic')+btn('import','Importer un texte','up','text')+
+    '<span id="counter"></span></div></section></div>'+
+    '<aside class="rightcol"><section class="card info"><div class="topline"><h2>'+ic('user')+' L’enfant</h2><span class="optional">Facultatif</span></div>'+
+      '<div class="fields">'+field('name','Prénom','Prénom de l’enfant')+'<div class="pair">'+field('age','Âge','Ex. 6 ans')+field('school','Classe','Ex. CP')+'</div></div>'+
+      '<details id="more"><summary>Compléter l’en-tête du bilan</summary><div class="fields">'+field('surname','Nom')+field('birth','Naissance','Ex. Né le …')+
+      field('date','Date du bilan')+field('to','Destinataires','',true)+field('practice','En-tête du cabinet','',true)+field('signature','Signature','',true)+'</div></details>'+
+      '<small>'+ic('lock')+' Ces champs restent sur cet ordinateur.</small></section>'+
+    '<section class="demo"><img src="/carnet.svg" alt=""><h3>Premiers pas</h3><p>Explorez les trois étapes avec un exemple fictif.</p>'+btn('demo','Essayer un exemple','next','link')+'</section></aside></div>'+
+    '<div class="endline"><div id="noteCount">'+(total?'':'Séparez l’anamnèse des observations de séance.')+'</div>'+
+    btn('sort',etat.classified&&!isDirty()?'Voir le classement':'Classer mes notes','next','primary reverse','','id="classer"')+'</div>'
+}
+function stats(){
+  const n=etat.blocks[actif].trim()
+  const a=etat.blocks[1].trim()
+  $('#counterA').textContent=dot(a?a.split(/\s+/).length:0,'mot')
+  $('#counter').textContent=dot(n?n.split(/\s+/).length:0,'mot')
+  const k=etat.blocks.filter(b=>b.trim()).length
+  $('#noteCount').textContent=k?dot(k,'source')+' · '+etat.blocks.join('').length.toLocaleString('fr-FR')+' caractères au total':'Chaque zone peut rester vide.'
+  $('#classer').disabled=!k
+  $('#classer span').textContent=etat.classified&&!isDirty()?'Voir le classement':'Classer mes notes'
+  $('.tabs [aria-pressed=true] i').className=n?'has':''
+}
+function select(section,attr,skip=true,source=5){
+  return '<select aria-label="Rubrique de destination" '+attr+'><option value="revoir">À vérifier</option>'+
+    (skip?'<option value="ignore" '+(section==='ignore'?'selected':'')+'>Écarter du bilan</option>':'')+
+    config.plan.filter(g=>g.items.some(r=>permis(r.id,source))).map(g=>'<optgroup label="'+h(g.label)+'">'+g.items.map(r=>'<option '+(r.id===section?'selected':'')+' value="'+r.id+'">'+h(r.label)+'</option>').join('')+'</optgroup>').join('')+'</select>'
+}
+const origin=r=>config.sources[r.source]||'Ajout manuel'
+function rowHTML(r){
+  const unsure=r.section==='revoir', target=r.suggested!=='revoir'&&permis(r.suggested,r.source)&&rubriques[r.suggested]
+  return '<div class="fact '+(unsure?'uncertain':'')+'"><div class="meta"><span class="tag">'+h(origin(r))+'</span>'+
+    (r.issue?'<span class="issue">'+h(r.issue)+'</span>':'')+'</div>'+
+    '<textarea class="grow" rows="1" autocomplete="off" spellcheck="false" '+(r.source===1?'readonly title="Corriger dans le bloc Anamnèse de la page Notes" ':'')+'data-fact="'+r.id+'" aria-label="Observation">'+h(r.text)+'</textarea>'+
+    '<div class="facttools">'+select(r.section,'data-move="'+r.id+'"',true,r.source)+btn('source','','eye','icon',r.id,'title="Voir la note d’origine" aria-label="Voir la note d’origine"')+
+    btn('split','','split','icon',r.id,'title="Scinder cette observation" aria-label="Scinder cette observation"')+
+    (r.section!=='ignore'?btn('ignore','','trash','icon',r.id,'title="Écarter du bilan" aria-label="Écarter du bilan"'):'')+'</div>'+
+    (unsure&&target?btn('accept','Confirmer · '+target.label,'check','link',r.id):'')+'</div>'
+}
+function review(){
+  const n=pending(), ignores=facts('ignore'), ok=etat.rows.length-n-ignores.length
+  const head=intro('Classement des notes','Déplacez les extraits avec le menu. Pour corriger l’anamnèse, revenez à la page Notes.',mode())
+  const fbtn=(id,t,total)=>btn('filter',t+'  ·  '+total,'',filtre===id?'selected':'text',id)
+  const tools='<div class="filters">'+fbtn('tout','Toutes',etat.rows.length)+fbtn('revoir','À vérifier',n)+fbtn('classe','Classées',ok)+fbtn('ignore','Écartées',ignores.length)+'</div>'
+  const rev=(n&&['tout','revoir'].includes(filtre))?'<section id="pending" class="groupe"><h2>'+ic('warn')+' À vérifier</h2>'+facts('revoir').map(rowHTML).join('')+'</section>':''
+  const idx=navSommaire('review')
+  const body=['tout','classe'].includes(filtre)?config.plan.map(g=>group(g,g.items.filter(r=>facts(r.id).length).map(r=>
+    '<h3>'+h(r.label)+'</h3><p class="explain">'+h(r.rule)+'</p>'+facts(r.id).map(rowHTML).join('')))).join(''):''
+  const excl=['tout','ignore'].includes(filtre)&&ignores.length?'<section class="groupe"><h2>Écartées du bilan</h2>'+ignores.map(rowHTML).join('')+'</section>':''
+  return head+tools+'<div class="layout"><aside class="index"><div class="toolsvert">'+btn('add','Ajouter une observation','add','soft')+
+    btn('undo','Annuler la dernière action','undo','text','',''+(annuler.length?'':'disabled'))+
+    (etat.sortMode==='local'&&ai?btn('retry','Reclasser avec OpenAI','wand','link'):'')+
+    '</div>'+idx+'</aside><div class="sections">'+(rev+body+excl||'<p class="empty">Aucune observation dans cette sélection.</p>')+'</div></div>'+
+    '<div class="dock"><div class="wrap">'+btn('nav','Notes','back','text',0)+
+    (n?btn('filter',dot(n,'extrait')+' à vérifier','warn','amber','revoir'):'<span class="tiny">'+dot(ok,'observation')+' · '+Object.keys(parts()).length+' rubriques</span>')+
+    btn('draft','Valider et rédiger','next','primary reverse','','id="draft" '+(n||!ok?'disabled':''))+'</div></div>'
+}
+function navSommaire(stage){
+  const items=config.plan.filter(g=>g.items.some(r=>facts(r.id).length||(stage==='draft'&&etat.draft[r.id])))
+  if(stage==='review'&&['ignore','revoir'].includes(filtre))return ''
+  return '<div class="toc"><div class="eyebrow">Sommaire</div>'+items.map(g=>'<a href="#g-'+g.items[0].id+'">'+h(g.label)+'</a>').join('')+'</div>'
+}
+function heading(){
+  const i=etat.identity
+  return '<div class="letterhead">'+(i.practice?'<div class="practice">'+h(i.practice)+'</div>':'')+
+    '<h2>Bilan psychomoteur</h2>'+h(i.date)+'<h3>'+h([i.name,i.surname].filter(Boolean).join(' '))+'</h3>'+
+    h([i.birth,i.age,i.school].filter(Boolean).join('  ·  '))+
+    (i.to?'<div class="to">Destinataires — '+h(i.to)+'</div>':'')+'</div>'
+}
+function paragraphe(r,g){
+  const id=r.id,d=etat.draft[id],fs=facts(id)
+  const alert=stale(id)?'Observations modifiées. Conserver cette rédaction ou la reprendre.':d.error||''
+  const titles=g.items.length>1&&g.title!==r.label
+  const sources=d.phrases?.length&&!d.edited&&!stale(id)?d.phrases.map(p=>'<li>'+h(p.texte)+'<ul>'+p.ids.map(code=>{
+    const f=fs.find(x=>x.id===code)
+    return '<li>'+h(f?origin(f)+' · '+f.text:'Référence modifiée')+'</li>'
+  }).join('')+'</ul></li>').join(''):fs.map(f=>'<li>'+h(origin(f))+' · '+h(f.text)+'</li>').join('')
+  return '<div class="paragraph" id="s-'+id+'">'+(titles?'<h3>'+h(r.label)+'</h3>':'')+
+    (alert?'<p class="notice">'+h(alert)+'</p>':'')+
+    (!d.checked&&d.warnings.length?'<div class="notice"><b>Points à contrôler</b><ul>'+d.warnings.map(x=>'<li>'+h(x)+'</li>').join('')+'</ul></div>':'')+
+    '<textarea aria-label="'+h(r.label)+'" class="grow" rows="1" autocomplete="off" spellcheck="false" placeholder="Rédiger ici ou laisser vide pour omettre…" data-draft="'+id+'">'+h(d.text)+'</textarea>'+
+    '<div class="under">'+(sources?'<details><summary>'+dot(fs.length,'source')+'</summary><ol>'+sources+'</ol></details>':'')+
+    (fs.length&&!r.manual?btn('regen','Reformuler','refresh','text',id):'')+
+    (d.prev?btn('restore','Restaurer','undo','text',id):'')+
+    (d.text?btn('clear','','trash','icon',id,'aria-label="Vider cette rubrique" title="Vider cette rubrique"'):'')+
+    btn('validate',d.checked&&!alert?'Relu':(stale(id)?'Conserver ma version':'Marquer relu'),'check','validate'+(d.checked&&!alert?' checked':''),id)+'</div></div>'
+}
+function bilan(){
+  const ids=withContent()
+  return intro('Relecture du bilan','Modifiez le texte directement. Les rubriques vides seront omises.',mode())+
+    '<div class="layout"><aside class="index">'+btn('add','Ajouter une rubrique','add','soft')+navSommaire('draft')+'</aside>'+
+    '<article class="document">'+heading()+
+    (Object.values(etat.draft).some(d=>d.mode==='local')?'<p class="notice">Le mode local propose une mise au propre sommaire. Les abréviations restantes sont à rédiger.</p>':'')+
+    config.plan.map(g=>group(g,g.items.filter(r=>ids.includes(r.id)).map(r=>paragraphe(r,g)))+
+      (g===config.plan.at(-2)&&etat.identity.signature?'<div class="signature">'+h(etat.identity.signature)+'</div>':'')).join('')+
+    '</article></div><div class="dock"><div class="wrap">'+btn('nav','Classement','back','text',1)+
+    '<span id="relus"></span>'+btn('print','Imprimer','print','soft')+btn('word','Exporter en Word','down','primary')+'</div></div>'
+}
+function countRead(){
+  const ids=withContent()
+  $('#relus').textContent=ids.filter(id=>etat.draft[id]?.checked&&!stale(id)).length+' / '+ids.length+' relues'
+}
+function display(p=page,top=false){
+  render(p,top)
+  if(page===0)stats()
+  if(page===2)countRead()
+}
+function record(){
+  annuler.push(JSON.stringify(etat.rows))
+  if(annuler.length>30)annuler.shift()
+  changed()
+}
+function rerender(anchor=''){
+  const pos=scrollY
+  display()
+  if(anchor&&document.getElementById(anchor))document.getElementById(anchor).scrollIntoView({block:'center'})
+  else scrollTo(0,pos)
+}
+async function options(){
+  if(await modal('Réglages et confidentialité',
+    '<p>La saisie et la relecture restent dans cet onglet. Sauvegardez un fichier chiffré avant de le fermer.</p>'+
+    '<label class="choice"><input type="checkbox" id="ai" '+(ai?'checked ':'')+(config.ready?'':'disabled')+'>Utiliser l’API OpenAI</label>'+
+    (!config.ready?'<p class="notice">'+(config.offline?'Cette version autonome fonctionne sans IA. Pour utiliser OpenAI, lancez Plume avec le programme fourni.':config.web?'L’IA du site n’est pas encore activée. La saisie, le classement local et les exports fonctionnent dans cet onglet.':'Aucune clé configurée. Relancez le programme et saisissez la clé dans le terminal ou remplissez le fichier .env.')+'</p>':'')+
+    '<p>Classement · '+h(config.models.sort)+'<br>Rédaction · '+h(config.models.write)+'</p>'+
+    '<label class="choice"><input type="checkbox" id="audit" '+(audit?'checked':'')+'>Seconde lecture · '+h(config.models.audit)+'</label>'+
+    '<p>Les appels sont facturés séparément. Vous verrez les extraits avant l’envoi. Le masquage est partiel. OpenAI peut conserver des journaux, même avec le stockage des réponses désactivé. Utilisez des cas fictifs tant que le cadre de traitement des données de santé n’a pas été vérifié.</p>'+
+    '<label>Autres termes à masquer, un par ligne<textarea rows="3" autocomplete="off" spellcheck="false" id="mask" placeholder="Nom d’un proche, école, ville…">'+h(etat.identity.mask)+'</textarea></label>',
+    'Appliquer')){
+    ai=$('#ai').checked&&config.ready;audit=$('#audit').checked
+    if($('#mask').value!==(etat.identity.mask||'')){etat.identity.mask=$('#mask').value;changed()}
+    rerender()
+  }
+}
+async function preview(p,action,n){
+  const items=await post('preview',{...p,private:identifiants(),anamnese:etat.blocks[1]})
+  if(!items.length)return true
+  if(!n){const a=items.filter(x=>x.origine===config.sources[1]).length;n=Math.ceil(a/85)+Math.ceil((items.length-a)/85)}
+  return modal('Vérifier avant envoi',
+    '<p>'+h(action)+' · '+n+' appel'+(n>1?'s':'')+' prévu'+(n>1?'s':'')+' hors reprise sur erreur.</p>'+
+    '<p>Vérifiez que les extraits ci-dessous peuvent être transmis à OpenAI. Le masquage automatique est partiel. Les corrections doivent être faites dans la page précédente.</p>'+
+    '<div class="preview">'+items.map(x=>'<p><b>'+h(x.origine)+'</b> '+h(x.texte)+'</p>').join('')+'</div>'+
+    (p.parts&&audit?'<p>La seconde lecture transmet aussi les propositions de rédaction à OpenAI.</p>':'')+
+    '<p>Les requêtes sont payantes. Des journaux peuvent être conservés par le fournisseur.</p>',
+    'Confirmer l’envoi',{wide:true})
+}
+async function tri(force=false){
+  stopMic()
+  if(!force&&!isDirty()&&etat.classified)return display(1,true)
+  if(etat.classified&&!await modal('Actualiser le classement',
+     '<p>Les corrections des extraits inchangés seront conservées. Les notes modifiées seront reclassées. Les paragraphes déjà rédigés resteront disponibles pour comparaison.</p>'+
+     (force?'<p>Les suggestions non corrigées seront réévaluées.</p>':''),'Actualiser'))return
+  const p={blocks:etat.blocks}
+  if(ai&&!await preview(p,'Classement'))return
+  spinner(ai?'Classement avec OpenAI…':'Classement local…')
+  const rows=await post('sort',{...p,private:identifiants(),ai,confirmed:ai})
+  etat.rows=fusion(etat,rows,force);proteger();isolerBrouillons()
+  etat.classified=[...etat.blocks];etat.sortMode=ai?'ia':'local'
+  changed();annuler=[];filtre='tout';done();display(1,true)
+}
+function makeDraft(id,out){
+  return {...out,checked:false,edited:false,fingerprint:fingerprint(id)}
+}
+async function write(id,fs){
+  return makeDraft(id,await post('write',{section:id,private:identifiants(),ai,audit,confirmed:ai,
+                                         anamnese:rubriques[id].anamnese?etat.blocks[1]:undefined,
+                                         facts:fs.map(({section,text,id,source,quote})=>({section,text,id,source,quote}))}))
+}
+async function draft(){
+  if(isDirty())return tri()
+  if(pending())return message('Vérifiez ou écartez tous les extraits en attente.',true)
+  if(etat.rows.some(r=>r.section!=='ignore'&&!r.text.trim()))return message('Une observation est vide. Complétez-la ou écartez-la.',true)
+  proteger();isolerBrouillons()
+  if(pending())return display(1,true)
+  const ids=Object.keys(parts()).filter(id=>!etat.draft[id])
+  if(!ids.length){if(!withContent().length)return message('Aucune rubrique à rédiger.',true);return display(2,true)}
+  const aEnvoyer=Object.fromEntries(ids.filter(id=>!rubriques[id].manual).map(id=>[id,facts(id)]))
+  const nb=Object.keys(aEnvoyer).length
+  if(ai&&nb&&!await preview({parts:aEnvoyer},'Rédaction des nouvelles rubriques',nb*(audit?2:1)))return
+  spinner('Préparation du bilan…')
+  let fini=0,errors=0
+  async function worker(){
+    while(ids.length){
+      const id=ids.shift()
+      try{etat.draft[id]=await write(id,facts(id))}
+      catch(e){
+        errors++
+        etat.draft[id]=makeDraft(id,{text:'',phrases:[],warnings:[],mode:'erreur',error:e.message})
+      }
+      changed()
+      $('#avancement').textContent=dot(++fini,'rubrique préparée','rubriques préparées')+' · '+ids.length+' en attente'
+    }
+  }
+  await Promise.all([worker(),worker()])
+  done();display(2,true)
+  if(errors)message(dot(errors,'rubrique à reprendre','rubriques à reprendre')+'. Les autres sont conservées.',true)
+}
+async function regen(id){
+  const fs=facts(id),old=etat.draft[id]
+  if(!fs.length||rubriques[id].manual)return
+  if(ai&&!await preview({parts:{[id]:fs}},'Reformulation',audit?2:1))return
+  spinner('Nouvelle proposition…')
+  const d=await write(id,fs);done()
+  const diff='<h3>Version actuelle</h3><div class="preview">'+h(old.text)+'</div><h3>Proposition '+(ai?'OpenAI':'locale')+'</h3><div class="preview">'+h(d.text)+'</div>'+
+       d.warnings.map(x=>'<p class="notice">'+h(x)+'</p>').join('')
+  if(await modal('Comparer les versions',diff,'Utiliser la proposition',{no:'Garder ma version',wide:true})){
+    d.prev={...old,prev:null}
+    etat.draft[id]=d;changed();rerender('s-'+id)
+  }
+}
+async function add(){
+  if(!await modal('Nouvelle observation',select('revoir','id="choix"',false)+
+     '<label>Votre texte<textarea rows="5" spellcheck="false" id="obs"></textarea></label>'+
+     '<p id="aide">Pour compléter l’anamnèse, utilisez la zone dédiée dans Notes. Les conclusions et projets seront repris à l’identique.</p>',
+    'Ajouter',{check:()=>{
+      if($('#choix').value==='revoir'||!$('#obs').value.trim()){$('#aide').textContent='Choisissez une rubrique et saisissez un texte.';return false}return true
+    }}))return
+  const id=$('#choix').value,text=$('#obs').value.trim()
+  if(!permis(id,5))return message('Complétez la zone Anamnèse dans Notes.',true)
+  const prev=etat.draft[id],newId='r'+(++etat.seq)
+  record()
+  etat.rows.push({section:id,source:5,quote:text,text,id:newId,issue:'',suggested:id,touched:true})
+  if(page===2){
+    const cur=prev?.text||''
+    const next=makeDraft(id,{text:(cur?cur+'\n':'')+text,mode:'manuel',phrases:[],warnings:prev?.warnings||[],prev:prev?{...prev,prev:null}:null})
+    next.edited=true;etat.draft[id]=next
+    rerender('s-'+id)
+  }else{
+    filtre='tout';display();$('[data-fact="'+newId+'"]').scrollIntoView({block:'center'})
+  }
+}
+async function scinder(r){
+  if(!await modal('Scinder cette note','<p>Placez le curseur à la séparation souhaitée. Les deux parties seront à reclasser.</p><textarea id="cut" rows="6" readonly>'+h(r.text)+'</textarea><p id="cutHint"></p>',
+    'Scinder',{check:()=>{const p=$('#cut').selectionStart
+      if(!r.text.slice(0,p).trim()||!r.text.slice(p).trim()){$('#cutHint').textContent='Placez le curseur entre deux mots.';return false}return true}}))return
+  record()
+  const p=$('#cut').selectionStart
+  etat.rows.splice(etat.rows.indexOf(r),1,...scission(etat,r,p))
+  filtre='revoir';display(1,true)
+}
+async function source(r){
+  await modal(origin(r),'<h3>Texte source</h3><p class="preview">'+h(r.parentQuote||r.quote)+'</p>'+
+    '<h3>Observation actuelle</h3><p>'+h(r.text)+'</p>'+
+    (r.source<5?'<details><summary>Consulter la note complète</summary><p class="preview">'+h(etat.blocks[r.source])+'</p></details>':''),'Fermer',{only:true})
+}
+function move(r,to){
+  if(!permis(to,r.source))return message('Seule la zone Anamnèse peut alimenter cette rubrique.',true)
+  record();r.section=to;r.touched=true
+  rerender()
+}
+async function exporter(print){
+  if(isDirty()||pending()||etat.rows.some(r=>!permis(r.section,r.source)))return message('Revoyez le classement avant l’export.',true)
+  const ids=withContent(),texts={}
+  const invalid=ids.find(id=>stale(id)||etat.draft[id].error)
+  if(invalid){rerender('s-'+invalid);return message('Une rubrique a changé ou n’a pas pu être rédigée. Vérifiez-la d’abord.',true)}
+  const first=ids.find(id=>!etat.draft[id].checked)
+  if(first){rerender('s-'+first);return message('Marquez chaque rubrique comme relue après vérification, y compris les suppressions.',true)}
+  for(const id of ids)if(etat.draft[id].text.trim())texts[id]=etat.draft[id].text.trim()
+  if(!Object.keys(texts).length)return message('Le document est vide.',true)
+  if(!await modal('Dernière vérification','<p>'+dot(Object.keys(texts).length,'rubrique')+' dans le document. Vérifiez l’identité, les scores, les faits rapportés et vos conclusions. L’export contient les données nominatives en clair.</p>',
+    print?'Imprimer':'Créer le fichier Word'))return
+  if(!print){
+    const blob=await post('word',{identity:etat.identity,texts},true)
+    saveBlob(blob,'Bilan-psychomoteur.docx')
+  }else{
+    $('#paper').innerHTML=heading()+config.plan.map(g=>group(g,g.items.filter(r=>texts[r.id]).map(r=>
+      (g.items.length>1&&g.title!==r.label?'<h3>'+h(r.label)+'</h3>':'')+'<p>'+h(texts[r.id])+'</p>'))+
+      (g===config.plan.at(-2)?'<div class="signature">'+h(etat.identity.signature)+'</div>':'')).join('')
+    window.print()
+    $('#paper').innerHTML=''
+  }
+}
+function stopMic(){
+  if(rec){rec.onresult=null;rec.onend=null;rec.abort();rec=null}
+  for(const b of all('[data-act=dictate]')){b.innerHTML=ic('mic')+'<span>Dicter</span>';b.classList.remove('listening');$('#interim').textContent='';$('#interimA').textContent=''}
+}
+async function dictate(parents){
+  const target=$(parents?'#anamnese':'#notes')
+  if(rec){rec.stop();return}
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition
+  const fallback=async()=>{
+    await modal('Dicter sur cet ordinateur','<p>La reconnaissance locale du français est indisponible ici. Placez le curseur dans les notes puis utilisez la dictée du système.</p><p><b>Mac</b> · Activez Dictée dans les réglages Clavier, puis utilisez le raccourci indiqué.<br><b>Windows</b> · Appuyez sur Windows + H.</p><p>Vérifiez d’abord si le système transmet l’audio à un service distant. Plume ne bascule pas automatiquement vers une dictée en ligne.</p>','Placer le curseur',{only:true})
+    target.focus()
+  }
+  if(!R||!('processLocally' in R.prototype))return fallback()
+  try{
+    if(R.available){
+      const status=await R.available({langs:['fr-FR'],processLocally:true})
+      if(status==='downloadable'&&R.install){
+        if(!await modal('Français hors ligne','<p>Le navigateur peut télécharger son module de français pour la dictée locale.</p>','Installer'))return
+        if(!await R.install({langs:['fr-FR']}))return fallback()
+      }else if(status!=='available')return fallback()
+    }
+    if(!target.isConnected||rec)return
+    const r=rec=new R()
+    r.lang='fr-FR';r.processLocally=true;r.continuous=true;r.interimResults=true
+    const b=target.closest('.work').querySelector('[data-act=dictate]')
+    r.onresult=e=>{
+      let temp=''
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const s=e.results[i][0].transcript
+        if(e.results[i].isFinal){
+          target.setRangeText((target.selectionStart?' ':'')+s.trim(),target.selectionStart,target.selectionEnd,'end')
+          target.dispatchEvent(new Event('input',{bubbles:true}))
+        }else temp+=s
+      }
+      $(parents?'#interimA':'#interim').textContent=temp
+    }
+    r.onend=()=>{if(rec===r)stopMic()}
+    r.onerror=()=>{if(rec===r){stopMic();message('Dictée interrompue. Vérifiez le microphone et la disponibilité du français local.',true)}}
+    r.start();target.focus()
+    b.classList.add('listening');b.innerHTML=ic('stop')+'<span>Arrêter</span>'
+  }catch{stopMic();await fallback()}
+}
+async function save(){
+  stopMic()
+  if(!await modal('Sauvegarder ce dossier','<p>Le fichier .plume chiffré contient les notes et les versions rédigées. Ce mot de passe sera indispensable à la réouverture.</p>'+
+    '<label>Mot de passe, 12 caractères minimum<input type="password" id="pass" autocomplete="new-password"></label><label>Confirmation<input type="password" id="repeat" autocomplete="new-password"></label><p id="passerr"></p>',
+    'Télécharger',{check:()=>{
+      const v=$('#pass').value
+      if(v.length<12||v!==$('#repeat').value){$('#passerr').textContent='Utilisez deux fois le même mot de passe de 12 caractères au moins.';return false}return true
+    }}))return
+  const pass=$('#pass').value
+  dlg.querySelectorAll('input').forEach(el=>{el.value=''})
+  spinner('Chiffrement du dossier…')
+  const blob=await chiffrer(etat,pass)
+  saveBlob(blob,'Dossier-'+new Date().toISOString().slice(0,10)+'.plume')
+  change=false;done();message('Téléchargement lancé. Conservez le fichier et son mot de passe séparément.')
+}
+function validateFile(s){
+  const validId=id=>/^r[0-9]{1,9}$/.test(id)
+  if(![1,2].includes(s.version)||!Array.isArray(s.rows)||!s.identity||!Number.isInteger(s.seq)||
+      !Array.isArray(s.blocks)||s.blocks.length!==config.sources.length||s.blocks.some(b=>typeof b!=='string')||
+      Object.keys(s.draft).some(k=>!Object.hasOwn(rubriques,k)||typeof s.draft[k].text!=='string'||!Array.isArray(s.draft[k].warnings))||
+      s.rows.some(r=>!validId(r.id)||!['ignore','revoir',...Object.keys(rubriques)].includes(r.section)||typeof r.text!=='string'||
+                     typeof r.quote!=='string'||!Number.isInteger(r.source)||r.source<0||r.source>5))
+    throw Error('Format du dossier incompatible.')
+}
+async function load(file){
+  if(!file||file.size>15000000)throw Error('Choisissez un fichier .plume de moins de 15 Mo.')
+  if(!await modal('Ouvrir un dossier','<p>Cette opération remplacera le dossier dans cet onglet après déchiffrement.</p><label>Mot de passe<input id="pass" type="password" autocomplete="off"></label>','Ouvrir'))return
+  const pass=$('#pass').value
+  dlg.querySelectorAll('input').forEach(el=>{el.value=''})
+  spinner('Ouverture du dossier…')
+  const contenu=await ouvrir(await file.arrayBuffer(),pass)
+  validateFile(contenu)
+  const ancien=contenu.version===1
+  if(ancien){
+    contenu.classified=null;contenu.version=2
+    contenu.rows=contenu.rows.filter(r=>!rubriques[r.section]?.anamnese&&r.source!==1)
+    contenu.archives={}
+    for(const id of Object.keys(contenu.draft))if(rubriques[id].anamnese){
+      contenu.archives[id]=contenu.draft[id].text;delete contenu.draft[id]
+    }
+  }
+  etat=contenu;actif=Math.max(0,etat.blocks.findIndex((b,i)=>i!==1&&b));annuler=[];filtre='tout';change=ancien;ai=false
+  if(!isDirty()){proteger();isolerBrouillons()}
+  done();display(isDirty()?0:pending()||withContent().some(id=>!etat.draft[id])?1:2,true)
+  message(ancien?'Ancien dossier. Vérifiez le bloc Anamnèse et relancez le classement. Les anciennes rédactions sont en lecture seule.':'Dossier ouvert en mode local.',ancien)
+}
+async function nouveau(demo){
+  if((change||etat.classified||etat.blocks.some(Boolean))&&!await modal('Changer de dossier','<p>Les données présentes dans cet onglet seront remplacées. Sauvegardez-les d’abord si vous souhaitez les retrouver.</p>','Remplacer',{danger:true}))return
+  dlg.innerHTML='';etat=vide();actif=0;annuler=[];filtre='tout';change=false
+  if(demo){
+    ai=false
+    etat.identity={name:'Camille',age:'7 ans',school:'CE1'}
+    etat.blocks[0]='Lors de la passation, les consignes sont comprises.\nLa marche sur la ligne est précise.\nSur le plan, 2 erreurs ?\nLe crayon est tenu de la main droite.\nL’enfant attrape la balle 3 fois sur 5.'
+    etat.blocks[1]='Les parents rapportent que le sommeil est régulier.\nÀ la maison, les parents indiquent que Camille s’habille sans aide.'
+    etat.blocks[2]='L’équilibre unipodal est maintenu 6 secondes.'
+    etat.blocks[3]='L’enfant reproduit les rythmes avec les mains.'
+    change=true
+  }
+  display(0,true)
+}
+async function action(a,k){
+  const r=etat.rows.find(x=>x.id===k),d=etat.draft[k]
+  switch(a){
+    case 'nav':
+      if(+k===0)return display(0,true)
+      if(!etat.classified||isDirty()){
+        if(!etat.blocks.some(b=>b.trim()))return message('Saisissez quelques notes ou essayez un exemple.')
+        return tri()
+      }
+      if(+k===2){proteger();isolerBrouillons()}
+      if(+k===2&&(pending()||!withContent().length||withContent().some(id=>!etat.draft[id]))){
+        display(1,true);return message('Vérifiez le classement puis utilisez « Valider et rédiger ».')
+      }
+      display(+k,true);break
+    case 'new':stopMic();return nouveau(false)
+    case 'demo':stopMic();return nouveau(true)
+    case 'options':stopMic();return options()
+    case 'save':return save()
+    case 'open':stopMic();$('#loadfile').click();break
+    case 'import':stopMic();fichierPour=k==='parents'?1:actif;$('#txtfile').click();break
+    case 'tab':if(+k===1)return;actif=+k;display(0);$('#notes').focus();break
+    case 'dictate':return dictate(k==='parents')
+    case 'sort':return tri()
+    case 'retry':return tri(true)
+    case 'filter':filtre=k;display(1,true);break
+    case 'ignore':move(r,'ignore');break
+    case 'accept':move(r,r.suggested);break
+    case 'source':return source(r)
+    case 'split':return scinder(r)
+    case 'add':return add()
+    case 'undo':if(annuler.length){etat.rows=JSON.parse(annuler.pop());changed();rerender()}break
+    case 'draft':return draft()
+    case 'regen':return regen(k)
+    case 'restore':
+      etat.draft[k]=d.prev;etat.draft[k].checked=false;changed();rerender('s-'+k);break
+    case 'clear':
+      etat.draft[k]=makeDraft(k,{text:'',mode:'manuel',phrases:[],warnings:[],prev:{...d,prev:null}})
+      changed();rerender('s-'+k);break
+    case 'validate':
+      if(stale(k)&&rubriques[k].anamnese)return message('Les sources ont changé. Revenez au classement.',true)
+      if(d.error&&!d.text.trim()&&!await modal('Omettre cette rubrique','<p>Aucun texte n’a été produit. Confirmer l’omission dans le document final ?</p>','Omettre'))return
+      if(stale(k)&&!await modal('Conserver après changement des notes','<p>Confirmez que votre version reste fidèle aux observations modifiées. Les anciennes références de phrases seront retirées.</p>','Conserver'))return
+      if(stale(k)){d.checked=false;d.edited=true}
+      d.checked=!d.checked;d.error='';d.fingerprint=fingerprint(k);changed();rerender();break
+    case 'word':return exporter(false)
+    case 'print':return exporter(true)
+  }
+}
+function fail(e){done();message(e.message||'Cette action n’a pas abouti.',true)}
+export function initialiser(configuration,dossier=null){
+  config=configuration
+  rubriques=Object.fromEntries(config.plan.flatMap(g=>g.items.map(r=>[r.id,r])))
+  etat=dossier||vide()
+  ai=config.ready
+}
+export {notes,review,bilan,validateFile,proteger,isolerBrouillons,permis}
+if(typeof document!=='undefined'){
+main=$('#main');dlg=$('#modal')
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]')
+  if(b&&!dlg.contains(b)&&!enCours)action(b.dataset.act,b.dataset.id).catch(fail)
+})
+document.addEventListener('input',e=>{
+  const t=e.target, {field,fact,draft}=t.dataset
+  if(t.matches('.grow'))autoSize(t)
+  if(t.id==='anamnese'){etat.blocks[1]=t.value;changed();stats()}
+  if(t.id==='notes'){etat.blocks[actif]=t.value;changed();stats()}
+  if(field){etat.identity[field]=t.value;changed()}
+  if(fact){
+    if(!t.dataset.saved){record();t.dataset.saved='1'}
+    const r=etat.rows.find(r=>r.id===fact);r.text=t.value;r.touched=true;changed()
+    const b=$('[data-act=undo]');if(b)b.disabled=false
+  }
+  if(draft){
+    const d=etat.draft[draft]
+    if(!t.dataset.saved){d.prev={...d,prev:null};t.dataset.saved='1'}
+    d.text=t.value;d.checked=false;d.edited=true;changed();countRead()
+    const b=t.closest('.paragraph').querySelector('.validate')
+    b.classList.remove('checked');b.querySelector('span').textContent=stale(draft)?'Conserver ma version':'Marquer relu'
+    const refs=t.closest('.paragraph').querySelector('details')
+    if(refs)refs.innerHTML='<summary>Sources · texte modifié</summary><ul>'+facts(draft).map(f=>'<li>'+h(f.text)+'</li>').join('')+'</ul>'
+    const under=t.closest('.paragraph').querySelector('.under')
+    if(!under.querySelector('[data-act=restore]'))b.insertAdjacentHTML('beforebegin',btn('restore','Restaurer','undo','text',draft))
+    if(d.warnings.length&&!t.closest('.paragraph').querySelector('.notice'))t.insertAdjacentHTML('beforebegin','<div class="notice">'+d.warnings.map(x=>h(x)).join('<br>')+'</div>')
+  }
+})
+document.addEventListener('change',async e=>{
+  const t=e.target
+  if(t.dataset.move)return move(etat.rows.find(r=>r.id===t.dataset.move),t.value)
+  if(t.type!=='file'||!t.files[0])return
+  const f=t.files[0];t.value=''
+  try{
+    if(t.id==='loadfile')return await load(f)
+    if(!f.name.toLowerCase().endsWith('.txt')||f.size>300000)throw Error('Sélectionnez un texte brut .txt de moins de 300 Ko.')
+    etat.blocks[fichierPour]+=(etat.blocks[fichierPour]?'\n':'')+await f.text();changed();display(0)
+  }catch(e){fail(e)}
+})
+window.addEventListener('beforeunload',e=>{if(change||enCours){e.preventDefault();e.returnValue=''}})
+window.addEventListener('resize',resize)
+try{
+  initialiser(await (await fetch('/api/config')).json())
+  display(0)
+}catch{main.textContent='Plume ne peut pas joindre son serveur local. Rouvrez l’application avec le lanceur.'}
+
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "source": 0,
+    "section": "posture",
+    "note": "assis au sol appui paume G",
+    "reference": "Au sol, l’enfant prend appui sur la paume gauche en position assise.",
+    "attendus": [
+      "sol",
+      "appui",
+      "gau"
+    ]
+  },
+  {
+    "source": 0,
+    "section": "posture",
+    "note": "position assise plus stable avec aide derrière bassin",
+    "reference": "L’assise est plus stable avec une aide derrière le bassin.",
+    "attendus": [
+      "stable",
+      "bassin"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "entretien",
+    "note": "pendant l’entretien va spontanément sur le tapis",
+    "reference": "Pendant l’entretien, l’enfant s’installe spontanément sur le tapis.",
+    "attendus": [
+      "entretien",
+      "spontan",
+      "tapis"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "proprete",
+    "note": "continence diurne en cours",
+    "reference": "L’acquisition de la continence diurne est en cours.",
+    "attendus": [
+      "continenc",
+      "diurn",
+      "cours"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "jeumaison",
+    "note": "à la maison aime jouer au train",
+    "reference": "À la maison, l’enfant aime jouer au train.",
+    "attendus": [
+      "maison",
+      "train"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "emotions",
+    "note": "parents signalent des colères lors des transitions",
+    "reference": "Les parents décrivent des colères au moment des transitions.",
+    "attendus": [
+      "parent",
+      "colere",
+      "transition"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "sommeil",
+    "note": "nuits complètes depuis 6 mois d’après la mère",
+    "reference": "Sa mère rapporte que les nuits sont complètes depuis 6 mois.",
+    "attendus": [
+      "mere",
+      "nuit",
+      "6",
+      "mois"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "dynamique",
+    "note": "quadrupédie coordonnée",
+    "reference": "Le déplacement en quadrupédie est coordonné.",
+    "attendus": [
+      "quadruped",
+      "coordonn"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "dynamique",
+    "note": "ramper asymétrique flexion jambe D",
+    "reference": "Le ramper est asymétrique, avec une flexion de la jambe droite.",
+    "attendus": [
+      "ramp",
+      "asymetr",
+      "jambe",
+      "droit"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "passation",
+    "note": "en séance préfère rester debout à table",
+    "reference": "En séance, l’enfant préfère rester debout à table.",
+    "attendus": [
+      "debout",
+      "table"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "oculo",
+    "note": "tour de 7 cubes",
+    "reference": "L’enfant réalise une tour de 7 cubes.",
+    "attendus": [
+      "tour",
+      "7",
+      "cube"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "oculo",
+    "note": "enfilage de perles précis",
+    "reference": "L’enfilage des perles est précis.",
+    "attendus": [
+      "enfil",
+      "perl",
+      "precis"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "oculo",
+    "note": "encastrements réussis en forçant",
+    "reference": "L’enfant réussit les encastrements en forçant.",
+    "attendus": [
+      "encastre",
+      "for"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "jeu",
+    "note": "cache cache initié par enfant",
+    "reference": "L’enfant prend l’initiative du jeu de cache-cache.",
+    "attendus": [
+      "initi",
+      "cache"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "regulation",
+    "note": "apaisement en séance au transvasement de graines",
+    "reference": "En séance, l’enfant s’apaise lors du transvasement de graines.",
+    "attendus": [
+      "apais",
+      "transvas",
+      "grain"
+    ]
+  },
+  {
+    "source": 4,
+    "section": "revoir",
+    "note": "Équilibre unipodal réussi",
+    "reference": "",
+    "attendus": []
+  }
+]

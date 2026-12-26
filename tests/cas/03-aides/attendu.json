@@ -1,0 +1,209 @@
+[
+  {
+    "source": 0,
+    "section": "ballon",
+    "note": "attrape sac lesté 4/6",
+    "reference": "L’enfant attrape le sac lesté 4/6 fois.",
+    "attendus": [
+      "sac",
+      "4/6"
+    ]
+  },
+  {
+    "source": 0,
+    "section": "statique",
+    "note": "équilibre sur pointes non obtenu",
+    "reference": "L’équilibre sur la pointe des pieds n’est pas obtenu.",
+    "attendus": [
+      "pointe",
+      "obtenu"
+    ]
+  },
+  {
+    "source": 0,
+    "section": "revoir",
+    "note": "marche sur les talons à tester",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 0,
+    "section": "dynamique",
+    "note": "sauts pieds joints réception stable",
+    "reference": "Lors des sauts pieds joints, la réception est stable.",
+    "attendus": [
+      "saut",
+      "pied",
+      "stable"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "developpement",
+    "note": "marche autonome vers 19 mois selon parents",
+    "reference": "Les parents situent la marche autonome vers 19 mois.",
+    "attendus": [
+      "parent",
+      "marche",
+      "19",
+      "mois"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "langage",
+    "note": "premiers mots vers 2 ans selon père",
+    "reference": "Le père situe les premiers mots vers 2 ans.",
+    "attendus": [
+      "pere",
+      "mot",
+      "2"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "proprete",
+    "note": "propreté de nuit en cours",
+    "reference": "L’acquisition de la propreté nocturne est en cours.",
+    "attendus": [
+      "proprete",
+      "cours"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "entretien",
+    "note": "durant l’entretien me montre les jouets",
+    "reference": "Durant l’entretien, l’enfant me montre les jouets.",
+    "attendus": [
+      "entretien",
+      "montre",
+      "jouet"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "soins",
+    "note": "suivi orthophonique en cours",
+    "reference": "Un suivi orthophonique est en cours.",
+    "attendus": [
+      "orthophon",
+      "cours"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "imitation",
+    "note": "imitation bras possible si 1 seul bras",
+    "reference": "L’imitation est possible lorsqu’un seul bras est sollicité.",
+    "attendus": [
+      "imit",
+      "bras",
+      "seul"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "action",
+    "note": "marionnettes peu de syncinésies bucco faciales",
+    "reference": "Lors des marionnettes, les syncinésies bucco-faciales sont peu nombreuses.",
+    "attendus": [
+      "syncin",
+      "peu",
+      "bucco"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "soutien",
+    "note": "poussées tronc consigne non comprise",
+    "reference": "La consigne de résistance aux poussées sur le tronc n’est pas comprise.",
+    "attendus": [
+      "consigne",
+      "poussee"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "corps",
+    "note": "parties du corps dos non nommé",
+    "reference": "L’enfant ne nomme pas le dos.",
+    "attendus": [
+      "nomm",
+      "dos"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "passation",
+    "note": "consignes comprises avec aide gestuelle",
+    "reference": "Les consignes sont comprises avec une aide gestuelle.",
+    "attendus": [
+      "consigne",
+      "gest"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "oculo",
+    "note": "cubes sur lacet avec minutie",
+    "reference": "L’enfant enfile les cubes sur le lacet avec minutie.",
+    "attendus": [
+      "cube",
+      "lacet",
+      "minuti"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "temps",
+    "note": "temps social non testé",
+    "reference": "Les repères de temps social n’ont pas été testés.",
+    "attendus": [
+      "temps",
+      "test"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "jeu",
+    "note": "jeu libre partage ses constructions avec l’adulte",
+    "reference": "Lors du jeu libre, l’enfant partage ses constructions avec l’adulte.",
+    "attendus": [
+      "partag",
+      "construction",
+      "adulte"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "graphisme",
+    "note": "copie triangle difficile malgré démonstration",
+    "reference": "La copie du triangle reste difficile malgré la démonstration.",
+    "attendus": [
+      "triangle",
+      "diffic",
+      "demonstr"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "bucco",
+    "note": "gonfle les joues sur demande",
+    "reference": "L’enfant gonfle les joues sur demande.",
+    "attendus": [
+      "gonfl",
+      "joue"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "espace",
+    "note": "repères spatiaux sous non compris",
+    "reference": "Le repère spatial « sous » n’est pas compris.",
+    "attendus": [
+      "sous",
+      "compri"
+    ]
+  }
+]

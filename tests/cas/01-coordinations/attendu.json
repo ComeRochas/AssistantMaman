@@ -1,0 +1,213 @@
+[
+  {
+    "source": 0,
+    "section": "statique",
+    "note": "unipodal pied D stable 8 s",
+    "reference": "Sur le pied droit, l’équilibre unipodal est maintenu 8 secondes.",
+    "attendus": [
+      "droit",
+      "8"
+    ]
+  },
+  {
+    "source": 0,
+    "section": "passation",
+    "note": "passation coopère mais surveille mes prises de notes",
+    "reference": "Au cours de la passation, l’enfant coopère et reste attentif à ce que je note.",
+    "attendus": [
+      "cooper",
+      "not"
+    ]
+  },
+  {
+    "source": 0,
+    "section": "dynamique",
+    "note": "marche ligne avt et arrière précise",
+    "reference": "La marche sur la ligne est précise, en avant comme en arrière.",
+    "attendus": [
+      "ligne",
+      "avant",
+      "arriere"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "ecole",
+    "note": "enseignante relève difficultés organisation en classe",
+    "reference": "L’enseignante relève des difficultés d’organisation en classe.",
+    "attendus": [
+      "enseign",
+      "organis",
+      "diffic"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "loisirs",
+    "note": "atelier peinture apprécié",
+    "reference": "L’enfant apprécie l’atelier de peinture.",
+    "attendus": [
+      "peinture",
+      "apprec"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "jeumaison",
+    "note": "à la maison aime les jeux de construction",
+    "reference": "À la maison, l’enfant apprécie les jeux de construction.",
+    "attendus": [
+      "maison",
+      "construction"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "sommeil",
+    "note": "parents disent endormt rapide après rituel",
+    "reference": "Les parents décrivent un endormissement rapide après le rituel du soir.",
+    "attendus": [
+      "parent",
+      "endor",
+      "rapide",
+      "rituel"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "action",
+    "note": "marionnettes syncinésies imitation côté opposé",
+    "reference": "Lors des marionnettes, je note des syncinésies d’imitation du côté opposé.",
+    "attendus": [
+      "marionn",
+      "syncin",
+      "imit"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "corps",
+    "note": "nomme peu de parties du corps",
+    "reference": "L’enfant nomme peu de parties du corps.",
+    "attendus": [
+      "nomm",
+      "peu",
+      "corps"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "imitation",
+    "note": "imitation gestes bras en miroir ok",
+    "reference": "L’enfant reproduit les gestes des bras en miroir.",
+    "attendus": [
+      "bras",
+      "miroir"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "fond",
+    "note": "ballant poignets limité",
+    "reference": "Le ballant des poignets est limité.",
+    "attendus": [
+      "ballant",
+      "poignet",
+      "limit"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "gnosies",
+    "note": "doigt touché identifié sans erreur",
+    "reference": "L’enfant identifie sans erreur le doigt touché.",
+    "attendus": [
+      "doigt",
+      "sans",
+      "erreur"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "dexterite",
+    "note": "opposition pouce autres doigts laborieuse",
+    "reference": "L’enchaînement des oppositions du pouce aux autres doigts est laborieux.",
+    "attendus": [
+      "pouce",
+      "doigt",
+      "labor"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "graphisme",
+    "note": "MG maintient parfois la feuille",
+    "reference": "La main gauche maintient parfois la feuille.",
+    "attendus": [
+      "gau",
+      "parfois",
+      "feuille"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "oculo",
+    "note": "perles sur lacet visée précise",
+    "reference": "La visée est précise lors de l’enfilage des perles sur le lacet.",
+    "attendus": [
+      "perl",
+      "lacet",
+      "precis"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "ballon",
+    "note": "réception ballon avec aide du buste",
+    "reference": "L’enfant s’aide du buste pour réceptionner le ballon.",
+    "attendus": [
+      "ballon",
+      "buste"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "rythme",
+    "note": "frappes régulières au métronome",
+    "reference": "Les frappes sont régulières au métronome.",
+    "attendus": [
+      "frapp",
+      "regulier",
+      "metronome"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "ballon",
+    "note": "lancer sac lesté MD fluide",
+    "reference": "Le lancer du sac lesté s’effectue de la main droite avec fluidité.",
+    "attendus": [
+      "sac",
+      "droit",
+      "fluid"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "orientation",
+    "note": "D/G sur soi acquis",
+    "reference": "L’enfant distingue la droite et la gauche sur soi.",
+    "attendus": [
+      "droit",
+      "gauche",
+      "soi"
+    ]
+  },
+  {
+    "source": 4,
+    "section": "revoir",
+    "note": "Prénom se détend facilement / difficilement",
+    "reference": "",
+    "attendus": []
+  }
+]

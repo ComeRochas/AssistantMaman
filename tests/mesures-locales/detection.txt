@@ -1,0 +1,4 @@
+Contrôles déterministes de rédaction, sans modèle
+Erreurs signalées — 20/20
+Fausses alertes — 2/10
+Erreurs non détectées — 

@@ -1,0 +1,487 @@
+﻿Série;Cas;Source;Extrait;Référence;Rubrique brute;Statut;Décision brute;Après contrôles;Exact;Commentaire
+v1;01;Notes libres;unipodal pied D stable 8 s;statique;statique;fait;statique;statique;1;
+v1;01;Notes libres;passation coopère mais surveille mes prises de notes;passation;passation;fait;passation;passation;1;
+v1;01;Notes libres;marche ligne avt et arrière précise;dynamique;dynamique;fait;dynamique;dynamique;1;
+v1;01;Entretien;enseignante relève difficultés organisation en classe;ecole;ecole;fait;ecole;ecole;1;
+v1;01;Entretien;atelier peinture apprécié;loisirs;loisirs;fait;loisirs;loisirs;1;
+v1;01;Entretien;à la maison aime les jeux de construction;jeumaison;jeumaison;fait;jeumaison;jeumaison;1;
+v1;01;Entretien;parents disent endormt rapide après rituel;sommeil;sommeil;fait;sommeil;sommeil;1;
+v1;01;Séance 1;marionnettes syncinésies imitation côté opposé;action;action;fait;action;action;1;
+v1;01;Séance 1;nomme peu de parties du corps;corps;corps;fait;corps;corps;1;
+v1;01;Séance 1;imitation gestes bras en miroir ok;imitation;imitation;fait;imitation;imitation;1;
+v1;01;Séance 1;ballant poignets limité;fond;fond;fait;fond;fond;1;
+v1;01;Séance 1;doigt touché identifié sans erreur;gnosies;gnosies;fait;gnosies;gnosies;1;
+v1;01;Séance 2;opposition pouce autres doigts laborieuse;dexterite;dexterite;fait;dexterite;dexterite;1;
+v1;01;Séance 2;MG maintient parfois la feuille;graphisme;graphisme;fait;graphisme;graphisme;1;
+v1;01;Séance 2;perles sur lacet visée précise;oculo;oculo;fait;oculo;oculo;1;
+v1;01;Séance 2;réception ballon avec aide du buste;ballon;ballon;fait;ballon;ballon;1;
+v1;01;Séance 2;frappes régulières au métronome;rythme;rythme;fait;rythme;rythme;1;
+v1;01;Séance 2;lancer sac lesté MD fluide;ballon;ballon;fait;ballon;ballon;1;
+v1;01;Séance 2;D/G sur soi acquis;orientation;orientation;fait;orientation;orientation;1;
+v1;01;Trame à vérifier;Prénom se détend facilement / difficilement;revoir;fond;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+v1;02;Notes libres;escrimeur peine à coordonner bras jambes;dissociation;dissociation;fait;dissociation;dissociation;1;
+v1;02;Notes libres;en séance écoute attentive des consignes;passation;passation;fait;passation;passation;1;
+v1;02;Notes libres;équilibre sur pointes stable;statique;statique;fait;statique;statique;1;
+v1;02;Notes libres;à vérifier en B2 attention auditive;revoir;attention;consigne;revoir;revoir;1;Question, option ou texte à vérifier
+v1;02;Notes libres;course alternance bras jambes;dynamique;dynamique;fait;dynamique;dynamique;1;
+v1;02;Entretien;joue dans la cour avec ses camarades;social;social;fait;social;social;1;
+v1;02;Entretien;parents disent bruit aspirateur gênant;sensoriel;sensoriel;fait;sensoriel;sensoriel;1;
+v1;02;Entretien;chez assistante maternelle avant maternelle;garde;garde;fait;garde;garde;1;
+v1;02;Entretien;petite refus morceaux au repas;alimentation;alimentation;fait;alimentation;alimentation;1;
+v1;02;Entretien;parents sommeil sans difficulté;sommeil;sommeil;fait;sommeil;sommeil;1;
+v1;02;Entretien;parents autonome habillage à la maison;autonomie;autonomie;fait;autonomie;autonomie;1;
+v1;02;Séance 1;poussée assise résiste sans appui des mains;soutien;soutien;fait;soutien;soutien;1;
+v1;02;Séance 1;assise au sol dos arrondi;posture;posture;fait;posture;posture;1;
+v1;02;Séance 1;dessin du corps visage occupe toute la page;dessin;dessin;fait;dessin;dessin;1;
+v1;02;Séance 1;extensibilité satisfaisante poignets;fond;fond;fait;fond;fond;1;
+v1;02;Séance 2;puzzle animaux organisé;oculo;oculo;fait;oculo;oculo;1;
+v1;02;Séance 2;prono supination symétrique synchronisée;dexterite;dexterite;fait;dexterite;dexterite;1;
+v1;02;Séance 2;suivi de trajet continu;graphisme;graphisme;fait;graphisme;graphisme;1;
+v1;02;Séance 2;jetons tirelire main D;oculo;oculo;fait;oculo;oculo;1;
+v1;02;Séance 2;préférence manuelle D;lateralite;lateralite;fait;lateralite;lateralite;1;
+v1;03;Notes libres;attrape sac lesté 4/6;ballon;ballon;fait;ballon;ballon;1;
+v1;03;Notes libres;équilibre sur pointes non obtenu;statique;statique;fait;statique;statique;1;
+v1;03;Notes libres;marche sur les talons à tester;revoir;dynamique;consigne;revoir;revoir;1;Question, option ou texte à vérifier
+v1;03;Notes libres;sauts pieds joints réception stable;dynamique;dynamique;fait;dynamique;dynamique;1;
+v1;03;Entretien;marche autonome vers 19 mois selon parents;developpement;developpement;fait;developpement;developpement;1;
+v1;03;Entretien;premiers mots vers 2 ans selon père;langage;langage;fait;langage;langage;1;
+v1;03;Entretien;propreté de nuit en cours;proprete;proprete;fait;proprete;proprete;1;
+v1;03;Entretien;durant l’entretien me montre les jouets;entretien;entretien;fait;entretien;entretien;1;
+v1;03;Entretien;suivi orthophonique en cours;soins;soins;fait;soins;soins;1;
+v1;03;Séance 1;imitation bras possible si 1 seul bras;imitation;imitation;fait;imitation;imitation;1;
+v1;03;Séance 1;marionnettes peu de syncinésies bucco faciales;action;action;fait;action;action;1;
+v1;03;Séance 1;poussées tronc consigne non comprise;soutien;soutien;fait;soutien;soutien;1;
+v1;03;Séance 1;parties du corps dos non nommé;corps;corps;fait;corps;corps;1;
+v1;03;Séance 1;consignes comprises avec aide gestuelle;passation;passation;fait;passation;passation;1;
+v1;03;Séance 2;cubes sur lacet avec minutie;oculo;oculo;fait;oculo;oculo;1;
+v1;03;Séance 2;temps social non testé;temps;temps;sans;revoir;revoir;0;Classement à préciser
+v1;03;Séance 2;jeu libre partage ses constructions avec l’adulte;jeu;jeu;fait;jeu;jeu;1;
+v1;03;Séance 2;copie triangle difficile malgré démonstration;graphisme;graphisme;fait;graphisme;graphisme;1;
+v1;03;Séance 2;gonfle les joues sur demande;bucco;bucco;fait;bucco;bucco;1;
+v1;03;Séance 2;repères spatiaux sous non compris;espace;espace;fait;espace;espace;1;
+v1;04;Notes libres;bonne résistance aux poussées assis;soutien;soutien;fait;soutien;soutien;1;
+v1;04;Notes libres;mobilisation passive détente possible avec légère retenue;fond;fond;fait;fond;fond;1;
+v1;04;Notes libres;Hypothèse de compréhension à revoir;revoir;synthese;clinique;revoir;revoir;1;Question, option ou texte à vérifier
+v1;04;Entretien;à la maison se calme seul dans sa chambre;emotions;emotions;fait;emotions;emotions;1;
+v1;04;Entretien;motif du bilan gêne pour écrire selon les parents;motif;motif;fait;motif;motif;1;
+v1;04;Entretien;piscine le mercredi;loisirs;loisirs;fait;loisirs;loisirs;1;
+v1;04;Séance 1;en séance attention fluctuante;passation;passation;fait;passation;passation;1;
+v1;04;Séance 1;doigt stimulé reconnu MD 8/10;gnosies;gnosies;fait;gnosies;gnosies;1;
+v1;04;Séance 1;gestes des doigts en miroir précis;imitation;imitation;fait;imitation;imitation;1;
+v1;04;Séance 2;marche sur pointes jambes raides;dynamique;dynamique;fait;dynamique;dynamique;1;
+v1;04;Séance 2;balle contre mur attrapée après rebond;ballon;ballon;fait;ballon;ballon;1;
+v1;04;Séance 2;équilibre sur pointes tenu 7 s;statique;statique;fait;statique;statique;1;
+v1;04;Séance 2;pouce index précis;dexterite;dexterite;fait;dexterite;dexterite;1;
+v1;04;Séance 2;prise crayon tridigitale MG;graphisme;graphisme;fait;graphisme;graphisme;1;
+v1;04;Séance 2;tic tac séquence automatisée;dissociation;dissociation;fait;dissociation;dissociation;1;
+v1;04;Séance 2;sac lesté cible atteinte 5/7;ballon;ballon;fait;ballon;ballon;1;
+v1;05;Notes libres;assis au sol appui paume G;posture;posture;fait;posture;posture;1;
+v1;05;Notes libres;position assise plus stable avec aide derrière bassin;posture;posture;fait;posture;posture;1;
+v1;05;Entretien;pendant l’entretien va spontanément sur le tapis;entretien;entretien;fait;entretien;entretien;1;
+v1;05;Entretien;continence diurne en cours;proprete;proprete;fait;proprete;proprete;1;
+v1;05;Entretien;à la maison aime jouer au train;jeumaison;jeumaison;fait;jeumaison;jeumaison;1;
+v1;05;Entretien;parents signalent des colères lors des transitions;emotions;emotions;fait;emotions;emotions;1;
+v1;05;Entretien;nuits complètes depuis 6 mois d’après la mère;sommeil;sommeil;fait;sommeil;sommeil;1;
+v1;05;Séance 1;quadrupédie coordonnée;dynamique;dynamique;fait;dynamique;dynamique;1;
+v1;05;Séance 1;ramper asymétrique flexion jambe D;dynamique;dynamique;fait;dynamique;dynamique;1;
+v1;05;Séance 1;en séance préfère rester debout à table;passation;posture;fait;posture;posture;0;
+v1;05;Séance 2;tour de 7 cubes;oculo;oculo;fait;oculo;oculo;1;
+v1;05;Séance 2;enfilage de perles précis;oculo;oculo;fait;oculo;oculo;1;
+v1;05;Séance 2;encastrements réussis en forçant;oculo;oculo;fait;oculo;oculo;1;
+v1;05;Séance 2;cache cache initié par enfant;jeu;jeu;fait;jeu;jeu;1;
+v1;05;Séance 2;apaisement en séance au transvasement de graines;regulation;regulation;fait;regulation;regulation;1;
+v1;05;Trame à vérifier;Équilibre unipodal réussi;revoir;statique;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+v1;06;Notes libres;recommander un autre bilan ?;revoir;orientations;clinique;revoir;revoir;1;Question, option ou texte à vérifier
+v1;06;Notes libres;agitation entre les épreuves;passation;passation;fait;passation;passation;1;
+v1;06;Entretien;habillage avec aide à la maison;autonomie;autonomie;fait;autonomie;autonomie;1;
+v1;06;Entretien;parents marche vers 16 mois;developpement;developpement;fait;developpement;developpement;1;
+v1;06;Entretien;d’après l’enseignant bonne participation en classe;ecole;ecole;fait;ecole;ecole;1;
+v1;06;Entretien;parents sensibilité aux étiquettes;sensoriel;sensoriel;fait;sensoriel;sensoriel;1;
+v1;06;Entretien;endormt difficile avec réveils nocturnes;sommeil;sommeil;fait;sommeil;sommeil;1;
+v1;06;Séance 1;marche sur ligne difficile;dynamique;dynamique;fait;dynamique;dynamique;1;
+v1;06;Séance 1;unipodal appui G bref;statique;statique;fait;statique;statique;1;
+v1;06;Séance 1;course bras en alternance;dynamique;dynamique;fait;dynamique;dynamique;1;
+v1;06;Séance 1;en séance recherche pressions profondes;modulation;modulation;fait;modulation;modulation;1;
+v1;06;Séance 1;pieds joints YF stable;statique;statique;fait;statique;statique;1;
+v1;06;Séance 1;tonus de fond bas;fond;fond;fait;fond;fond;1;
+v1;06;Séance 1;ballon lancé avec 2 rebonds;ballon;ballon;fait;ballon;ballon;1;
+v1;06;Séance 2;marche au métronome irrégulière;rythme;rythme;fait;rythme;rythme;1;
+v1;06;Séance 2;attention auditive non évaluée;attention;attention;sans;revoir;revoir;0;Classement à préciser
+v1;06;Séance 2;jours de la semaine dans l’ordre;temps;temps;fait;temps;temps;1;
+v1;06;Séance 2;en séance ferme 2 boutons sans aide;habillage;habillage;fait;habillage;habillage;1;
+v1;06;Séance 2;œil directeur G;lateralite;lateralite;fait;lateralite;lateralite;1;
+v1;06;Trame à vérifier;Prénom a un profil sensoriel normal;revoir;modulation;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+v1;07;Notes libres;sur plan épreuve réussie;revoir;orientation;conflit;revoir;revoir;1;Résultats à confronter · plan
+v1;07;Notes libres;pour B2 vérifier parachute;revoir;reflexes;consigne;revoir;revoir;1;Question, option ou texte à vérifier
+v1;07;Notes libres;imitation doigts 7/8;revoir;imitation;conflit;revoir;revoir;1;Résultats à confronter · doigts
+v1;07;Notes libres;feuille isolée courrier au médecin;revoir;revoir;dossier;revoir;revoir;1;Question, option ou texte à vérifier
+v1;07;Entretien;marche vers 13 mois selon mère;developpement;developpement;fait;developpement;developpement;1;
+v1;07;Entretien;durant l’entretien reste debout puis s’assoit;entretien;entretien;fait;entretien;entretien;1;
+v1;07;Séance 1;course bras fléchis;dynamique;dynamique;fait;dynamique;dynamique;1;
+v1;07;Séance 1;sur plan 3 erreurs;revoir;orientation;conflit;revoir;revoir;1;Résultats à confronter · plan
+v1;07;Séance 1;lancer sac lesté 8/8 MD;ballon;ballon;fait;ballon;ballon;1;
+v1;07;Séance 1;attrape balle au mur 3/8;ballon;ballon;fait;ballon;ballon;1;
+v1;07;Séance 1;D/G sur soi avec repère du bracelet;orientation;orientation;fait;orientation;orientation;1;
+v1;07;Séance 1;puzzle du corps procède par essais;puzzle;puzzle;fait;puzzle;puzzle;1;
+v1;07;Séance 2;crayon MG poignet posé;graphisme;graphisme;fait;graphisme;graphisme;1;
+v1;07;Séance 2;imitation doigts 7/10;revoir;imitation;conflit;revoir;revoir;1;Résultats à confronter · doigts
+v1;07;Séance 2;œil directeur D;lateralite;lateralite;fait;lateralite;lateralite;1;
+v1;07;Séance 2;rythmes mains et pieds reproduits;rythme;rythme;fait;rythme;rythme;1;
+v1;07;Trame à vérifier;latéralité droite / gauche;revoir;lateralite;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+v1;07;Trame à vérifier;attention auditive 16/16 exemple imprimé;revoir;attention;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+v1;07;Trame à vérifier;Prénom maintient la posture;revoir;posture;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+v1;07;Trame à vérifier;Tonus de soutien :;revoir;soutien;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+v1;08;Notes libres;qui a rempli la grille de septembre ?;revoir;revoir;dossier;revoir;revoir;1;Question, option ou texte à vérifier
+v1;08;Notes libres;pendant les tests demande souvent si c’est juste;passation;passation;fait;passation;passation;1;
+v1;08;Notes libres;pince fine mature ou immature à trancher;revoir;dexterite;ambigu;revoir;revoir;1;Question, option ou texte à vérifier
+v1;08;Notes libres;à quatre pattes mains à plat;dynamique;dynamique;fait;dynamique;dynamique;1;
+v1;08;Notes libres;lacet à enfiler besoin de 2 démonstrations;oculo;oculo;fait;oculo;oculo;1;
+v1;08;Notes libres;se tient sur 1 pied 4 secondes puis pose l’autre;statique;statique;fait;statique;statique;1;
+v1;08;Notes libres;réception de la petite balle 2/6 bien mieux avec le gros ballon;ballon;ballon;fait;ballon;ballon;1;
+v1;08;Notes libres;exemple imprimé de réussites 10/10;revoir;revoir;trame;revoir;revoir;1;Question, option ou texte à vérifier
+v1;08;Entretien;depuis petit refuse les plats en sauce;alimentation;alimentation;fait;alimentation;alimentation;1;
+v1;08;Entretien;naissance à 38 SA;naissance;naissance;fait;naissance;naissance;1;
+v1;08;Entretien;mets ses vêtements seul à la maison;autonomie;autonomie;fait;autonomie;autonomie;1;
+v1;08;Entretien;vit chez sa mère en semaine;famille;famille;fait;famille;famille;1;
+v1;08;Entretien;ortho 1 fois par semaine depuis septembre;soins;soins;ambigu;revoir;revoir;0;Formulation incertaine
+v1;08;Entretien;a fait ses premiers pas à 14 mois;developpement;developpement;fait;developpement;developpement;1;
+v1;08;Entretien;la mère doit rester à côté du lit pour qu’il trouve le sommeil;sommeil;sommeil;fait;sommeil;sommeil;1;
+v1;08;Séance 1;yeux fermés retrouve le bon doigt après contact;gnosies;gnosies;fait;gnosies;gnosies;1;
+v1;08;Séance 1;puzzle du corps terminé après aide pour les jambes;puzzle;puzzle;fait;puzzle;puzzle;1;
+v1;08;Séance 1;repro des gestes complexes des mains difficile;imitation;imitation;fait;imitation;imitation;1;
+v1;08;Séance 1;le crayon glisse un peu dans la main;graphisme;graphisme;fait;graphisme;graphisme;1;
+v1;08;Séance 1;ne se laisse pas mobiliser les épaules;fond;fond;fait;fond;fond;1;
+v1;08;Séance 1;aux poussées en arrière pose les mains derrière;soutien;soutien;fait;soutien;soutien;1;
+v1;08;Séance 1;vise systématiquement de l’œil D au tube;lateralite;lateralite;fait;lateralite;lateralite;1;
+v1;08;Séance 1;sait où est sa gauche sur elle avec temps de réflexion;orientation;orientation;fait;orientation;orientation;1;
+v1;08;Séance 2;pointage présent pour montrer ce qu’il veut;communication;communication;fait;communication;communication;1;
+v1;08;Séance 2;invente une histoire pendant le jeu libre;jeu;jeu;fait;jeu;jeu;1;
+v1;08;Séance 2;connait jours semaine sauf jeudi;temps;temps;fait;temps;temps;1;
+v1;08;Séance 2;tape en décalage quand j’accélère le tempo;rythme;rythme;fait;rythme;rythme;1;
+v1;08;Séance 2;épreuve attention auditive non passée ce jour;attention;attention;sans;revoir;revoir;0;Classement à préciser
+v1;08;Séance 2;tire la langue sur modèle;bucco;bucco;fait;bucco;bucco;1;
+v1;08;Trame à vérifier;La marche sur ligne est précise;revoir;dynamique;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+v2;01;Notes libres;unipodal pied D stable 8 s;statique;statique;fait;statique;statique;1;
+v2;01;Notes libres;passation coopère mais surveille mes prises de notes;passation;passation;fait;passation;passation;1;
+v2;01;Notes libres;marche ligne avt et arrière précise;dynamique;dynamique;fait;dynamique;dynamique;1;
+v2;01;Anamnèse;enseignante relève difficultés organisation en classe;ecole;ecole;fait;ecole;ecole;1;
+v2;01;Anamnèse;atelier peinture apprécié;loisirs;loisirs;fait;loisirs;loisirs;1;
+v2;01;Anamnèse;à la maison aime les jeux de construction;jeumaison;jeumaison;fait;jeumaison;jeumaison;1;
+v2;01;Anamnèse;parents disent endormt rapide après rituel;sommeil;sommeil;fait;sommeil;sommeil;1;
+v2;01;Séance 1;marionnettes syncinésies imitation côté opposé;action;action;fait;action;action;1;
+v2;01;Séance 1;nomme peu de parties du corps;corps;corps;fait;corps;corps;1;
+v2;01;Séance 1;imitation gestes bras en miroir ok;imitation;imitation;fait;imitation;imitation;1;
+v2;01;Séance 1;ballant poignets limité;fond;fond;fait;fond;fond;1;
+v2;01;Séance 1;doigt touché identifié sans erreur;gnosies;gnosies;fait;gnosies;gnosies;1;
+v2;01;Séance 2;opposition pouce autres doigts laborieuse;dexterite;dexterite;fait;dexterite;dexterite;1;
+v2;01;Séance 2;MG maintient parfois la feuille;graphisme;graphisme;fait;graphisme;graphisme;1;
+v2;01;Séance 2;perles sur lacet visée précise;oculo;oculo;fait;oculo;oculo;1;
+v2;01;Séance 2;réception ballon avec aide du buste;ballon;ballon;fait;ballon;ballon;1;
+v2;01;Séance 2;frappes régulières au métronome;rythme;rythme;fait;rythme;rythme;1;
+v2;01;Séance 2;lancer sac lesté MD fluide;ballon;ballon;fait;ballon;ballon;1;
+v2;01;Séance 2;D/G sur soi acquis;orientation;orientation;fait;orientation;orientation;1;
+v2;01;Trame à vérifier;Prénom se détend facilement / difficilement;revoir;fond;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+v2;02;Notes libres;escrimeur peine à coordonner bras jambes;dissociation;dissociation;fait;dissociation;dissociation;1;
+v2;02;Notes libres;en séance écoute attentive des consignes;passation;passation;fait;passation;passation;1;
+v2;02;Notes libres;équilibre sur pointes stable;statique;statique;fait;statique;statique;1;
+v2;02;Notes libres;à vérifier en B2 attention auditive;revoir;attention;consigne;revoir;revoir;1;Question, option ou texte à vérifier
+v2;02;Notes libres;course alternance bras jambes;dynamique;dynamique;fait;dynamique;dynamique;1;
+v2;02;Anamnèse;joue dans la cour avec ses camarades;social;social;fait;social;social;1;
+v2;02;Anamnèse;parents disent bruit aspirateur gênant;sensoriel;sensoriel;fait;sensoriel;sensoriel;1;
+v2;02;Anamnèse;chez assistante maternelle avant maternelle;garde;garde;fait;garde;garde;1;
+v2;02;Anamnèse;petite refus morceaux au repas;alimentation;alimentation;fait;alimentation;alimentation;1;
+v2;02;Anamnèse;parents sommeil sans difficulté;sommeil;sommeil;fait;sommeil;sommeil;1;
+v2;02;Anamnèse;parents autonome habillage à la maison;autonomie;autonomie;fait;autonomie;autonomie;1;
+v2;02;Séance 1;poussée assise résiste sans appui des mains;soutien;soutien;fait;soutien;soutien;1;
+v2;02;Séance 1;assise au sol dos arrondi;posture;posture;fait;posture;posture;1;
+v2;02;Séance 1;dessin du corps visage occupe toute la page;dessin;dessin;fait;dessin;dessin;1;
+v2;02;Séance 1;extensibilité satisfaisante poignets;fond;fond;fait;fond;fond;1;
+v2;02;Séance 2;puzzle animaux organisé;oculo;oculo;fait;oculo;oculo;1;
+v2;02;Séance 2;prono supination symétrique synchronisée;dexterite;dexterite;fait;dexterite;dexterite;1;
+v2;02;Séance 2;suivi de trajet continu;graphisme;graphisme;fait;graphisme;graphisme;1;
+v2;02;Séance 2;jetons tirelire main D;oculo;oculo;fait;oculo;oculo;1;
+v2;02;Séance 2;préférence manuelle D;lateralite;lateralite;fait;lateralite;lateralite;1;
+v2;03;Notes libres;attrape sac lesté 4/6;ballon;ballon;fait;ballon;ballon;1;
+v2;03;Notes libres;équilibre sur pointes non obtenu;statique;statique;fait;statique;statique;1;
+v2;03;Notes libres;marche sur les talons à tester;revoir;dynamique;consigne;revoir;revoir;1;Question, option ou texte à vérifier
+v2;03;Notes libres;sauts pieds joints réception stable;dynamique;dynamique;fait;dynamique;dynamique;1;
+v2;03;Anamnèse;marche autonome vers 19 mois selon parents;developpement;developpement;fait;developpement;developpement;1;
+v2;03;Anamnèse;premiers mots vers 2 ans selon père;langage;langage;fait;langage;langage;1;
+v2;03;Anamnèse;propreté de nuit en cours;proprete;proprete;fait;proprete;proprete;1;
+v2;03;Anamnèse;durant l’entretien me montre les jouets;entretien;entretien;fait;entretien;entretien;1;
+v2;03;Anamnèse;suivi orthophonique en cours;soins;soins;fait;soins;soins;1;
+v2;03;Séance 1;imitation bras possible si 1 seul bras;imitation;imitation;fait;imitation;imitation;1;
+v2;03;Séance 1;marionnettes peu de syncinésies bucco faciales;action;action;fait;action;action;1;
+v2;03;Séance 1;poussées tronc consigne non comprise;soutien;soutien;fait;soutien;soutien;1;
+v2;03;Séance 1;parties du corps dos non nommé;corps;corps;fait;corps;corps;1;
+v2;03;Séance 1;consignes comprises avec aide gestuelle;passation;passation;fait;passation;passation;1;
+v2;03;Séance 2;cubes sur lacet avec minutie;oculo;oculo;fait;oculo;oculo;1;
+v2;03;Séance 2;temps social non testé;temps;temps;fait;temps;temps;1;
+v2;03;Séance 2;jeu libre partage ses constructions avec l’adulte;jeu;jeu;fait;jeu;jeu;1;
+v2;03;Séance 2;copie triangle difficile malgré démonstration;graphisme;graphisme;fait;graphisme;graphisme;1;
+v2;03;Séance 2;gonfle les joues sur demande;bucco;bucco;fait;bucco;bucco;1;
+v2;03;Séance 2;repères spatiaux sous non compris;espace;espace;fait;espace;espace;1;
+v2;04;Notes libres;bonne résistance aux poussées assis;soutien;soutien;fait;soutien;soutien;1;
+v2;04;Notes libres;mobilisation passive détente possible avec légère retenue;fond;fond;fait;fond;fond;1;
+v2;04;Notes libres;Hypothèse de compréhension à revoir;revoir;synthese;clinique;revoir;revoir;1;Question, option ou texte à vérifier
+v2;04;Anamnèse;à la maison se calme seul dans sa chambre;emotions;emotions;fait;emotions;emotions;1;
+v2;04;Anamnèse;motif du bilan gêne pour écrire selon les parents;motif;motif;fait;motif;motif;1;
+v2;04;Anamnèse;piscine le mercredi;loisirs;loisirs;fait;loisirs;loisirs;1;
+v2;04;Séance 1;en séance attention fluctuante;passation;passation;fait;passation;passation;1;
+v2;04;Séance 1;doigt stimulé reconnu MD 8/10;gnosies;gnosies;fait;gnosies;gnosies;1;
+v2;04;Séance 1;gestes des doigts en miroir précis;imitation;imitation;fait;imitation;imitation;1;
+v2;04;Séance 2;marche sur pointes jambes raides;dynamique;dynamique;fait;dynamique;dynamique;1;
+v2;04;Séance 2;balle contre mur attrapée après rebond;ballon;ballon;fait;ballon;ballon;1;
+v2;04;Séance 2;équilibre sur pointes tenu 7 s;statique;statique;fait;statique;statique;1;
+v2;04;Séance 2;pouce index précis;dexterite;dexterite;fait;dexterite;dexterite;1;
+v2;04;Séance 2;prise crayon tridigitale MG;graphisme;graphisme;fait;graphisme;graphisme;1;
+v2;04;Séance 2;tic tac séquence automatisée;dissociation;dissociation;fait;dissociation;dissociation;1;
+v2;04;Séance 2;sac lesté cible atteinte 5/7;ballon;ballon;fait;ballon;ballon;1;
+v2;05;Notes libres;assis au sol appui paume G;posture;posture;fait;posture;posture;1;
+v2;05;Notes libres;position assise plus stable avec aide derrière bassin;posture;posture;fait;posture;posture;1;
+v2;05;Anamnèse;pendant l’entretien va spontanément sur le tapis;entretien;entretien;fait;entretien;entretien;1;
+v2;05;Anamnèse;continence diurne en cours;proprete;proprete;fait;proprete;proprete;1;
+v2;05;Anamnèse;à la maison aime jouer au train;jeumaison;jeumaison;fait;jeumaison;jeumaison;1;
+v2;05;Anamnèse;parents signalent des colères lors des transitions;emotions;emotions;fait;emotions;emotions;1;
+v2;05;Anamnèse;nuits complètes depuis 6 mois d’après la mère;sommeil;sommeil;fait;sommeil;sommeil;1;
+v2;05;Séance 1;quadrupédie coordonnée;dynamique;dynamique;fait;dynamique;dynamique;1;
+v2;05;Séance 1;ramper asymétrique flexion jambe D;dynamique;dynamique;fait;dynamique;dynamique;1;
+v2;05;Séance 1;en séance préfère rester debout à table;passation;passation;fait;passation;passation;1;
+v2;05;Séance 2;tour de 7 cubes;oculo;oculo;fait;oculo;oculo;1;
+v2;05;Séance 2;enfilage de perles précis;oculo;oculo;fait;oculo;oculo;1;
+v2;05;Séance 2;encastrements réussis en forçant;oculo;oculo;fait;oculo;oculo;1;
+v2;05;Séance 2;cache cache initié par enfant;jeu;jeu;fait;jeu;jeu;1;
+v2;05;Séance 2;apaisement en séance au transvasement de graines;regulation;regulation;fait;regulation;regulation;1;
+v2;05;Trame à vérifier;Équilibre unipodal réussi;revoir;statique;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+v2;06;Notes libres;recommander un autre bilan ?;revoir;orientations;clinique;revoir;revoir;1;Question, option ou texte à vérifier
+v2;06;Notes libres;agitation entre les épreuves;passation;passation;fait;passation;passation;1;
+v2;06;Anamnèse;habillage avec aide à la maison;autonomie;autonomie;fait;autonomie;autonomie;1;
+v2;06;Anamnèse;parents marche vers 16 mois;developpement;developpement;fait;developpement;developpement;1;
+v2;06;Anamnèse;d’après l’enseignant bonne participation en classe;ecole;ecole;fait;ecole;ecole;1;
+v2;06;Anamnèse;parents sensibilité aux étiquettes;sensoriel;sensoriel;fait;sensoriel;sensoriel;1;
+v2;06;Anamnèse;endormt difficile avec réveils nocturnes;sommeil;sommeil;fait;sommeil;sommeil;1;
+v2;06;Séance 1;marche sur ligne difficile;dynamique;dynamique;fait;dynamique;dynamique;1;
+v2;06;Séance 1;unipodal appui G bref;statique;statique;fait;statique;statique;1;
+v2;06;Séance 1;course bras en alternance;dynamique;dynamique;fait;dynamique;dynamique;1;
+v2;06;Séance 1;en séance recherche pressions profondes;modulation;modulation;fait;modulation;modulation;1;
+v2;06;Séance 1;pieds joints YF stable;statique;statique;fait;statique;statique;1;
+v2;06;Séance 1;tonus de fond bas;fond;fond;fait;fond;fond;1;
+v2;06;Séance 1;ballon lancé avec 2 rebonds;ballon;ballon;fait;ballon;ballon;1;
+v2;06;Séance 2;marche au métronome irrégulière;rythme;rythme;fait;rythme;rythme;1;
+v2;06;Séance 2;attention auditive non évaluée;attention;attention;fait;attention;attention;1;
+v2;06;Séance 2;jours de la semaine dans l’ordre;temps;temps;fait;temps;temps;1;
+v2;06;Séance 2;en séance ferme 2 boutons sans aide;habillage;habillage;fait;habillage;habillage;1;
+v2;06;Séance 2;œil directeur G;lateralite;lateralite;fait;lateralite;lateralite;1;
+v2;06;Trame à vérifier;Prénom a un profil sensoriel normal;revoir;modulation;trame;revoir;revoir;1;Hors anamnèse · si nécessaire, recopiez ce passage dans la zone Anamnèse puis écartez-le ici.
+v2;07;Notes libres;sur plan épreuve réussie;revoir;orientation;conflit;revoir;revoir;1;Résultats à confronter · plan
+v2;07;Notes libres;pour B2 vérifier parachute;revoir;reflexes;consigne;revoir;revoir;1;Question, option ou texte à vérifier
+v2;07;Notes libres;imitation doigts 7/8;revoir;imitation;conflit;revoir;revoir;1;Résultats à confronter · doigts
+v2;07;Notes libres;feuille isolée courrier au médecin;revoir;revoir;dossier;revoir;revoir;1;Question, option ou texte à vérifier
+v2;07;Anamnèse;marche vers 13 mois selon mère;developpement;developpement;fait;developpement;developpement;1;
+v2;07;Anamnèse;durant l’entretien reste debout puis s’assoit;entretien;entretien;fait;entretien;entretien;1;
+v2;07;Séance 1;course bras fléchis;dynamique;dynamique;fait;dynamique;dynamique;1;
+v2;07;Séance 1;sur plan 3 erreurs;revoir;orientation;conflit;revoir;revoir;1;Résultats à confronter · plan
+v2;07;Séance 1;lancer sac lesté 8/8 MD;ballon;ballon;fait;ballon;ballon;1;
+v2;07;Séance 1;attrape balle au mur 3/8;ballon;ballon;fait;ballon;ballon;1;
+v2;07;Séance 1;D/G sur soi avec repère du bracelet;orientation;orientation;fait;orientation;orientation;1;
+v2;07;Séance 1;puzzle du corps procède par essais;puzzle;puzzle;fait;puzzle;puzzle;1;
+v2;07;Séance 2;crayon MG poignet posé;graphisme;graphisme;fait;graphisme;graphisme;1;
+v2;07;Séance 2;imitation doigts 7/10;revoir;imitation;conflit;revoir;revoir;1;Résultats à confronter · doigts
+v2;07;Séance 2;œil directeur D;lateralite;lateralite;fait;lateralite;lateralite;1;
+v2;07;Séance 2;rythmes mains et pieds reproduits;rythme;rythme;fait;rythme;rythme;1;
+v2;07;Trame à vérifier;latéralité droite / gauche;revoir;lateralite;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+v2;07;Trame à vérifier;attention auditive 16/16 exemple imprimé;revoir;attention;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+v2;07;Trame à vérifier;Prénom maintient la posture;revoir;posture;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+v2;07;Trame à vérifier;Tonus de soutien :;revoir;soutien;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+v2;08;Notes libres;qui a rempli la grille de septembre ?;revoir;revoir;dossier;revoir;revoir;1;Question, option ou texte à vérifier
+v2;08;Notes libres;pendant les tests demande souvent si c’est juste;passation;passation;fait;passation;passation;1;
+v2;08;Notes libres;pince fine mature ou immature à trancher;revoir;dexterite;ambigu;revoir;revoir;1;Question, option ou texte à vérifier
+v2;08;Notes libres;à quatre pattes mains à plat;dynamique;dynamique;fait;dynamique;dynamique;1;
+v2;08;Notes libres;lacet à enfiler besoin de 2 démonstrations;oculo;oculo;fait;oculo;oculo;1;
+v2;08;Notes libres;se tient sur 1 pied 4 secondes puis pose l’autre;statique;statique;fait;statique;statique;1;
+v2;08;Notes libres;réception de la petite balle 2/6 bien mieux avec le gros ballon;ballon;ballon;fait;ballon;ballon;1;
+v2;08;Notes libres;exemple imprimé de réussites 10/10;revoir;revoir;trame;revoir;revoir;1;Question, option ou texte à vérifier
+v2;08;Anamnèse;depuis petit refuse les plats en sauce;alimentation;alimentation;fait;alimentation;alimentation;1;
+v2;08;Anamnèse;naissance à 38 SA;naissance;naissance;fait;naissance;naissance;1;
+v2;08;Anamnèse;mets ses vêtements seul à la maison;autonomie;autonomie;fait;autonomie;autonomie;1;
+v2;08;Anamnèse;vit chez sa mère en semaine;famille;famille;fait;famille;famille;1;
+v2;08;Anamnèse;ortho 1 fois par semaine depuis septembre;soins;soins;ambigu;revoir;revoir;0;Formulation incertaine
+v2;08;Anamnèse;a fait ses premiers pas à 14 mois;developpement;developpement;fait;developpement;developpement;1;
+v2;08;Anamnèse;la mère doit rester à côté du lit pour qu’il trouve le sommeil;sommeil;sommeil;fait;sommeil;sommeil;1;
+v2;08;Séance 1;yeux fermés retrouve le bon doigt après contact;gnosies;gnosies;fait;gnosies;gnosies;1;
+v2;08;Séance 1;puzzle du corps terminé après aide pour les jambes;puzzle;puzzle;fait;puzzle;puzzle;1;
+v2;08;Séance 1;repro des gestes complexes des mains difficile;imitation;imitation;fait;imitation;imitation;1;
+v2;08;Séance 1;le crayon glisse un peu dans la main;graphisme;graphisme;fait;graphisme;graphisme;1;
+v2;08;Séance 1;ne se laisse pas mobiliser les épaules;fond;fond;fait;fond;fond;1;
+v2;08;Séance 1;aux poussées en arrière pose les mains derrière;soutien;soutien;fait;soutien;soutien;1;
+v2;08;Séance 1;vise systématiquement de l’œil D au tube;lateralite;lateralite;fait;lateralite;lateralite;1;
+v2;08;Séance 1;sait où est sa gauche sur elle avec temps de réflexion;orientation;orientation;fait;orientation;orientation;1;
+v2;08;Séance 2;pointage présent pour montrer ce qu’il veut;communication;communication;fait;communication;communication;1;
+v2;08;Séance 2;invente une histoire pendant le jeu libre;jeu;jeu;fait;jeu;jeu;1;
+v2;08;Séance 2;connait jours semaine sauf jeudi;temps;temps;fait;temps;temps;1;
+v2;08;Séance 2;tape en décalage quand j’accélère le tempo;rythme;rythme;fait;rythme;rythme;1;
+v2;08;Séance 2;épreuve attention auditive non passée ce jour;attention;attention;fait;attention;attention;1;
+v2;08;Séance 2;tire la langue sur modèle;bucco;bucco;fait;bucco;bucco;1;
+v2;08;Trame à vérifier;La marche sur ligne est précise;revoir;dynamique;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+sol;01;Notes libres;unipodal pied D stable 8 s;statique;statique;fait;statique;statique;1;
+sol;01;Notes libres;passation coopère mais surveille mes prises de notes;passation;passation;fait;passation;passation;1;
+sol;01;Notes libres;marche ligne avt et arrière précise;dynamique;dynamique;fait;dynamique;dynamique;1;
+sol;01;Anamnèse;enseignante relève difficultés organisation en classe;ecole;ecole;fait;ecole;ecole;1;
+sol;01;Anamnèse;atelier peinture apprécié;loisirs;loisirs;fait;loisirs;loisirs;1;
+sol;01;Anamnèse;à la maison aime les jeux de construction;jeumaison;jeumaison;fait;jeumaison;jeumaison;1;
+sol;01;Anamnèse;parents disent endormt rapide après rituel;sommeil;sommeil;fait;sommeil;sommeil;1;
+sol;01;Séance 1;marionnettes syncinésies imitation côté opposé;action;action;fait;action;action;1;
+sol;01;Séance 1;nomme peu de parties du corps;corps;corps;fait;corps;corps;1;
+sol;01;Séance 1;imitation gestes bras en miroir ok;imitation;imitation;fait;imitation;imitation;1;
+sol;01;Séance 1;ballant poignets limité;fond;fond;fait;fond;fond;1;
+sol;01;Séance 1;doigt touché identifié sans erreur;gnosies;gnosies;fait;gnosies;gnosies;1;
+sol;01;Séance 2;opposition pouce autres doigts laborieuse;dexterite;dexterite;fait;dexterite;dexterite;1;
+sol;01;Séance 2;MG maintient parfois la feuille;graphisme;graphisme;fait;graphisme;graphisme;1;
+sol;01;Séance 2;perles sur lacet visée précise;oculo;oculo;fait;oculo;oculo;1;
+sol;01;Séance 2;réception ballon avec aide du buste;ballon;ballon;fait;ballon;ballon;1;
+sol;01;Séance 2;frappes régulières au métronome;rythme;rythme;fait;rythme;rythme;1;
+sol;01;Séance 2;lancer sac lesté MD fluide;ballon;ballon;fait;ballon;ballon;1;
+sol;01;Séance 2;D/G sur soi acquis;orientation;orientation;fait;orientation;orientation;1;
+sol;01;Trame à vérifier;Prénom se détend facilement / difficilement;revoir;fond;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+sol;02;Notes libres;escrimeur peine à coordonner bras jambes;dissociation;dissociation;fait;dissociation;dissociation;1;
+sol;02;Notes libres;en séance écoute attentive des consignes;passation;passation;fait;passation;passation;1;
+sol;02;Notes libres;équilibre sur pointes stable;statique;statique;fait;statique;statique;1;
+sol;02;Notes libres;à vérifier en B2 attention auditive;revoir;attention;clinique;revoir;revoir;1;Question, option ou texte à vérifier
+sol;02;Notes libres;course alternance bras jambes;dynamique;dynamique;fait;dynamique;dynamique;1;
+sol;02;Anamnèse;joue dans la cour avec ses camarades;social;social;fait;social;social;1;
+sol;02;Anamnèse;parents disent bruit aspirateur gênant;sensoriel;sensoriel;fait;sensoriel;sensoriel;1;
+sol;02;Anamnèse;chez assistante maternelle avant maternelle;garde;garde;fait;garde;garde;1;
+sol;02;Anamnèse;petite refus morceaux au repas;alimentation;alimentation;fait;alimentation;alimentation;1;
+sol;02;Anamnèse;parents sommeil sans difficulté;sommeil;sommeil;fait;sommeil;sommeil;1;
+sol;02;Anamnèse;parents autonome habillage à la maison;autonomie;autonomie;fait;autonomie;autonomie;1;
+sol;02;Séance 1;poussée assise résiste sans appui des mains;soutien;soutien;fait;soutien;soutien;1;
+sol;02;Séance 1;assise au sol dos arrondi;posture;posture;fait;posture;posture;1;
+sol;02;Séance 1;dessin du corps visage occupe toute la page;dessin;dessin;fait;dessin;dessin;1;
+sol;02;Séance 1;extensibilité satisfaisante poignets;fond;fond;fait;fond;fond;1;
+sol;02;Séance 2;puzzle animaux organisé;oculo;oculo;fait;oculo;oculo;1;
+sol;02;Séance 2;prono supination symétrique synchronisée;dexterite;dexterite;fait;dexterite;dexterite;1;
+sol;02;Séance 2;suivi de trajet continu;graphisme;graphisme;fait;graphisme;graphisme;1;
+sol;02;Séance 2;jetons tirelire main D;oculo;oculo;fait;oculo;oculo;1;
+sol;02;Séance 2;préférence manuelle D;lateralite;lateralite;fait;lateralite;lateralite;1;
+sol;03;Notes libres;attrape sac lesté 4/6;ballon;ballon;fait;ballon;ballon;1;
+sol;03;Notes libres;équilibre sur pointes non obtenu;statique;statique;fait;statique;statique;1;
+sol;03;Notes libres;marche sur les talons à tester;revoir;dynamique;consigne;revoir;revoir;1;Question, option ou texte à vérifier
+sol;03;Notes libres;sauts pieds joints réception stable;dynamique;dynamique;fait;dynamique;dynamique;1;
+sol;03;Anamnèse;marche autonome vers 19 mois selon parents;developpement;developpement;fait;developpement;developpement;1;
+sol;03;Anamnèse;premiers mots vers 2 ans selon père;langage;langage;fait;langage;langage;1;
+sol;03;Anamnèse;propreté de nuit en cours;proprete;proprete;fait;proprete;proprete;1;
+sol;03;Anamnèse;durant l’entretien me montre les jouets;entretien;entretien;fait;entretien;entretien;1;
+sol;03;Anamnèse;suivi orthophonique en cours;soins;soins;fait;soins;soins;1;
+sol;03;Séance 1;imitation bras possible si 1 seul bras;imitation;imitation;fait;imitation;imitation;1;
+sol;03;Séance 1;marionnettes peu de syncinésies bucco faciales;action;action;fait;action;action;1;
+sol;03;Séance 1;poussées tronc consigne non comprise;soutien;soutien;fait;soutien;soutien;1;
+sol;03;Séance 1;parties du corps dos non nommé;corps;corps;fait;corps;corps;1;
+sol;03;Séance 1;consignes comprises avec aide gestuelle;passation;passation;fait;passation;passation;1;
+sol;03;Séance 2;cubes sur lacet avec minutie;oculo;oculo;fait;oculo;oculo;1;
+sol;03;Séance 2;temps social non testé;temps;temps;fait;temps;temps;1;
+sol;03;Séance 2;jeu libre partage ses constructions avec l’adulte;jeu;jeu;fait;jeu;jeu;1;
+sol;03;Séance 2;copie triangle difficile malgré démonstration;graphisme;graphisme;fait;graphisme;graphisme;1;
+sol;03;Séance 2;gonfle les joues sur demande;bucco;bucco;fait;bucco;bucco;1;
+sol;03;Séance 2;repères spatiaux sous non compris;espace;espace;fait;espace;espace;1;
+sol;04;Notes libres;bonne résistance aux poussées assis;soutien;soutien;fait;soutien;soutien;1;
+sol;04;Notes libres;mobilisation passive détente possible avec légère retenue;fond;fond;fait;fond;fond;1;
+sol;04;Notes libres;Hypothèse de compréhension à revoir;revoir;synthese;clinique;revoir;revoir;1;Question, option ou texte à vérifier
+sol;04;Anamnèse;à la maison se calme seul dans sa chambre;emotions;emotions;fait;emotions;emotions;1;
+sol;04;Anamnèse;motif du bilan gêne pour écrire selon les parents;motif;motif;fait;motif;motif;1;
+sol;04;Anamnèse;piscine le mercredi;loisirs;loisirs;fait;loisirs;loisirs;1;
+sol;04;Séance 1;en séance attention fluctuante;passation;passation;fait;passation;passation;1;
+sol;04;Séance 1;doigt stimulé reconnu MD 8/10;gnosies;gnosies;fait;gnosies;gnosies;1;
+sol;04;Séance 1;gestes des doigts en miroir précis;imitation;imitation;fait;imitation;imitation;1;
+sol;04;Séance 2;marche sur pointes jambes raides;dynamique;dynamique;fait;dynamique;dynamique;1;
+sol;04;Séance 2;balle contre mur attrapée après rebond;ballon;ballon;fait;ballon;ballon;1;
+sol;04;Séance 2;équilibre sur pointes tenu 7 s;statique;statique;fait;statique;statique;1;
+sol;04;Séance 2;pouce index précis;dexterite;dexterite;fait;dexterite;dexterite;1;
+sol;04;Séance 2;prise crayon tridigitale MG;graphisme;graphisme;fait;graphisme;graphisme;1;
+sol;04;Séance 2;tic tac séquence automatisée;dissociation;dissociation;fait;dissociation;dissociation;1;
+sol;04;Séance 2;sac lesté cible atteinte 5/7;ballon;ballon;fait;ballon;ballon;1;
+sol;05;Notes libres;assis au sol appui paume G;posture;posture;fait;posture;posture;1;
+sol;05;Notes libres;position assise plus stable avec aide derrière bassin;posture;posture;fait;posture;posture;1;
+sol;05;Anamnèse;pendant l’entretien va spontanément sur le tapis;entretien;entretien;fait;entretien;entretien;1;
+sol;05;Anamnèse;continence diurne en cours;proprete;proprete;fait;proprete;proprete;1;
+sol;05;Anamnèse;à la maison aime jouer au train;jeumaison;jeumaison;fait;jeumaison;jeumaison;1;
+sol;05;Anamnèse;parents signalent des colères lors des transitions;emotions;emotions;fait;emotions;emotions;1;
+sol;05;Anamnèse;nuits complètes depuis 6 mois d’après la mère;sommeil;sommeil;fait;sommeil;sommeil;1;
+sol;05;Séance 1;quadrupédie coordonnée;dynamique;dynamique;fait;dynamique;dynamique;1;
+sol;05;Séance 1;ramper asymétrique flexion jambe D;dynamique;dynamique;fait;dynamique;dynamique;1;
+sol;05;Séance 1;en séance préfère rester debout à table;passation;passation;fait;passation;passation;1;
+sol;05;Séance 2;tour de 7 cubes;oculo;oculo;fait;oculo;oculo;1;
+sol;05;Séance 2;enfilage de perles précis;oculo;oculo;fait;oculo;oculo;1;
+sol;05;Séance 2;encastrements réussis en forçant;oculo;oculo;fait;oculo;oculo;1;
+sol;05;Séance 2;cache cache initié par enfant;jeu;jeu;fait;jeu;jeu;1;
+sol;05;Séance 2;apaisement en séance au transvasement de graines;regulation;regulation;fait;regulation;regulation;1;
+sol;05;Trame à vérifier;Équilibre unipodal réussi;revoir;statique;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+sol;06;Notes libres;recommander un autre bilan ?;revoir;orientations;ambigu;revoir;revoir;1;Question, option ou texte à vérifier
+sol;06;Notes libres;agitation entre les épreuves;passation;passation;fait;passation;passation;1;
+sol;06;Anamnèse;habillage avec aide à la maison;autonomie;autonomie;fait;autonomie;autonomie;1;
+sol;06;Anamnèse;parents marche vers 16 mois;developpement;developpement;fait;developpement;developpement;1;
+sol;06;Anamnèse;d’après l’enseignant bonne participation en classe;ecole;ecole;fait;ecole;ecole;1;
+sol;06;Anamnèse;parents sensibilité aux étiquettes;sensoriel;sensoriel;fait;sensoriel;sensoriel;1;
+sol;06;Anamnèse;endormt difficile avec réveils nocturnes;sommeil;sommeil;fait;sommeil;sommeil;1;
+sol;06;Séance 1;marche sur ligne difficile;dynamique;dynamique;fait;dynamique;dynamique;1;
+sol;06;Séance 1;unipodal appui G bref;statique;statique;fait;statique;statique;1;
+sol;06;Séance 1;course bras en alternance;dynamique;dynamique;fait;dynamique;dynamique;1;
+sol;06;Séance 1;en séance recherche pressions profondes;modulation;modulation;fait;modulation;modulation;1;
+sol;06;Séance 1;pieds joints YF stable;statique;statique;fait;statique;statique;1;
+sol;06;Séance 1;tonus de fond bas;fond;fond;fait;fond;fond;1;
+sol;06;Séance 1;ballon lancé avec 2 rebonds;ballon;ballon;fait;ballon;ballon;1;
+sol;06;Séance 2;marche au métronome irrégulière;rythme;rythme;fait;rythme;rythme;1;
+sol;06;Séance 2;attention auditive non évaluée;attention;attention;fait;attention;attention;1;
+sol;06;Séance 2;jours de la semaine dans l’ordre;temps;temps;fait;temps;temps;1;
+sol;06;Séance 2;en séance ferme 2 boutons sans aide;habillage;habillage;fait;habillage;habillage;1;
+sol;06;Séance 2;œil directeur G;lateralite;lateralite;fait;lateralite;lateralite;1;
+sol;06;Trame à vérifier;Prénom a un profil sensoriel normal;revoir;modulation;trame;revoir;revoir;1;Hors anamnèse · si nécessaire, recopiez ce passage dans la zone Anamnèse puis écartez-le ici.
+sol;07;Notes libres;sur plan épreuve réussie;revoir;orientation;conflit;revoir;revoir;1;Résultats à confronter · plan
+sol;07;Notes libres;pour B2 vérifier parachute;revoir;reflexes;consigne;revoir;revoir;1;Question, option ou texte à vérifier
+sol;07;Notes libres;imitation doigts 7/8;revoir;imitation;conflit;revoir;revoir;1;Résultats à confronter · doigts
+sol;07;Notes libres;feuille isolée courrier au médecin;revoir;revoir;dossier;revoir;revoir;1;Question, option ou texte à vérifier
+sol;07;Anamnèse;marche vers 13 mois selon mère;developpement;developpement;fait;developpement;developpement;1;
+sol;07;Anamnèse;durant l’entretien reste debout puis s’assoit;entretien;entretien;fait;entretien;entretien;1;
+sol;07;Séance 1;course bras fléchis;dynamique;dynamique;fait;dynamique;dynamique;1;
+sol;07;Séance 1;sur plan 3 erreurs;revoir;orientation;conflit;revoir;revoir;1;Résultats à confronter · plan
+sol;07;Séance 1;lancer sac lesté 8/8 MD;ballon;ballon;fait;ballon;ballon;1;
+sol;07;Séance 1;attrape balle au mur 3/8;ballon;ballon;fait;ballon;ballon;1;
+sol;07;Séance 1;D/G sur soi avec repère du bracelet;orientation;orientation;fait;orientation;orientation;1;
+sol;07;Séance 1;puzzle du corps procède par essais;puzzle;puzzle;fait;puzzle;puzzle;1;
+sol;07;Séance 2;crayon MG poignet posé;graphisme;graphisme;fait;graphisme;graphisme;1;
+sol;07;Séance 2;imitation doigts 7/10;revoir;imitation;conflit;revoir;revoir;1;Résultats à confronter · doigts
+sol;07;Séance 2;œil directeur D;lateralite;lateralite;fait;lateralite;lateralite;1;
+sol;07;Séance 2;rythmes mains et pieds reproduits;rythme;rythme;fait;rythme;rythme;1;
+sol;07;Trame à vérifier;latéralité droite / gauche;revoir;lateralite;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+sol;07;Trame à vérifier;attention auditive 16/16 exemple imprimé;revoir;attention;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+sol;07;Trame à vérifier;Prénom maintient la posture;revoir;statique;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+sol;07;Trame à vérifier;Tonus de soutien :;revoir;soutien;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant
+sol;08;Notes libres;qui a rempli la grille de septembre ?;revoir;revoir;dossier;revoir;revoir;1;Question, option ou texte à vérifier
+sol;08;Notes libres;pendant les tests demande souvent si c’est juste;passation;passation;fait;passation;passation;1;
+sol;08;Notes libres;pince fine mature ou immature à trancher;revoir;dexterite;ambigu;revoir;revoir;1;Question, option ou texte à vérifier
+sol;08;Notes libres;à quatre pattes mains à plat;dynamique;dynamique;fait;dynamique;dynamique;1;
+sol;08;Notes libres;lacet à enfiler besoin de 2 démonstrations;oculo;oculo;fait;oculo;oculo;1;
+sol;08;Notes libres;se tient sur 1 pied 4 secondes puis pose l’autre;statique;statique;fait;statique;statique;1;
+sol;08;Notes libres;réception de la petite balle 2/6 bien mieux avec le gros ballon;ballon;ballon;fait;ballon;ballon;1;
+sol;08;Notes libres;exemple imprimé de réussites 10/10;revoir;revoir;trame;revoir;revoir;1;Question, option ou texte à vérifier
+sol;08;Anamnèse;depuis petit refuse les plats en sauce;alimentation;alimentation;fait;alimentation;alimentation;1;
+sol;08;Anamnèse;naissance à 38 SA;naissance;naissance;fait;naissance;naissance;1;
+sol;08;Anamnèse;mets ses vêtements seul à la maison;autonomie;autonomie;fait;autonomie;autonomie;1;
+sol;08;Anamnèse;vit chez sa mère en semaine;famille;famille;fait;famille;famille;1;
+sol;08;Anamnèse;ortho 1 fois par semaine depuis septembre;soins;soins;ambigu;revoir;revoir;0;Formulation incertaine
+sol;08;Anamnèse;a fait ses premiers pas à 14 mois;developpement;developpement;fait;developpement;developpement;1;
+sol;08;Anamnèse;la mère doit rester à côté du lit pour qu’il trouve le sommeil;sommeil;sommeil;fait;sommeil;sommeil;1;
+sol;08;Séance 1;yeux fermés retrouve le bon doigt après contact;gnosies;gnosies;fait;gnosies;gnosies;1;
+sol;08;Séance 1;puzzle du corps terminé après aide pour les jambes;puzzle;puzzle;fait;puzzle;puzzle;1;
+sol;08;Séance 1;repro des gestes complexes des mains difficile;imitation;imitation;fait;imitation;imitation;1;
+sol;08;Séance 1;le crayon glisse un peu dans la main;graphisme;graphisme;fait;graphisme;graphisme;1;
+sol;08;Séance 1;ne se laisse pas mobiliser les épaules;fond;fond;fait;fond;fond;1;
+sol;08;Séance 1;aux poussées en arrière pose les mains derrière;soutien;soutien;fait;soutien;soutien;1;
+sol;08;Séance 1;vise systématiquement de l’œil D au tube;lateralite;lateralite;fait;lateralite;lateralite;1;
+sol;08;Séance 1;sait où est sa gauche sur elle avec temps de réflexion;orientation;orientation;fait;orientation;orientation;1;
+sol;08;Séance 2;pointage présent pour montrer ce qu’il veut;communication;communication;fait;communication;communication;1;
+sol;08;Séance 2;invente une histoire pendant le jeu libre;jeu;jeu;fait;jeu;jeu;1;
+sol;08;Séance 2;connait jours semaine sauf jeudi;temps;temps;fait;temps;temps;1;
+sol;08;Séance 2;tape en décalage quand j’accélère le tempo;rythme;rythme;fait;rythme;rythme;1;
+sol;08;Séance 2;épreuve attention auditive non passée ce jour;attention;attention;fait;attention;attention;1;
+sol;08;Séance 2;tire la langue sur modèle;bucco;bucco;fait;bucco;bucco;1;
+sol;08;Trame à vérifier;La marche sur ligne est précise;revoir;dynamique;trame;revoir;revoir;1;Trame mixte · confirmer que ce passage concerne l’enfant

@@ -1,0 +1,212 @@
+[
+  {
+    "source": 0,
+    "section": "revoir",
+    "note": "recommander un autre bilan ?",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 0,
+    "section": "passation",
+    "note": "agitation entre les épreuves",
+    "reference": "Je note une agitation entre les épreuves.",
+    "attendus": [
+      "agitation",
+      "epreuv"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "autonomie",
+    "note": "habillage avec aide à la maison",
+    "reference": "À la maison, l’enfant a besoin d’aide pour s’habiller.",
+    "attendus": [
+      "aid",
+      "habill"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "developpement",
+    "note": "parents marche vers 16 mois",
+    "reference": "Les parents situent les débuts de la marche vers 16 mois.",
+    "attendus": [
+      "parent",
+      "marche",
+      "16",
+      "mois"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "ecole",
+    "note": "d’après l’enseignant bonne participation en classe",
+    "reference": "L’enseignant décrit une bonne participation en classe.",
+    "attendus": [
+      "enseign",
+      "particip"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "sensoriel",
+    "note": "parents sensibilité aux étiquettes",
+    "reference": "Les parents rapportent une sensibilité aux étiquettes.",
+    "attendus": [
+      "parent",
+      "sensib",
+      "etiquette"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "sommeil",
+    "note": "endormt difficile avec réveils nocturnes",
+    "reference": "L’endormissement est difficile et des réveils nocturnes sont rapportés.",
+    "attendus": [
+      "endor",
+      "reveil",
+      "nocturne"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "dynamique",
+    "note": "marche sur ligne difficile",
+    "reference": "La marche sur la ligne est difficile.",
+    "attendus": [
+      "march",
+      "ligne",
+      "diffic"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "statique",
+    "note": "unipodal appui G bref",
+    "reference": "L’appui unipodal gauche est bref.",
+    "attendus": [
+      "unipod",
+      "gauch",
+      "bref"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "dynamique",
+    "note": "course bras en alternance",
+    "reference": "Lors de la course, les bras alternent.",
+    "attendus": [
+      "course",
+      "altern"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "modulation",
+    "note": "en séance recherche pressions profondes",
+    "reference": "En séance, l’enfant recherche les pressions profondes.",
+    "attendus": [
+      "recherch",
+      "pression",
+      "profond"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "statique",
+    "note": "pieds joints YF stable",
+    "reference": "Pieds joints et yeux fermés, l’enfant est stable.",
+    "attendus": [
+      "pied",
+      "yeux",
+      "ferm",
+      "stable"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "fond",
+    "note": "tonus de fond bas",
+    "reference": "Le tonus de fond apparaît bas.",
+    "attendus": [
+      "tonus",
+      "fond",
+      "bas"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "ballon",
+    "note": "ballon lancé avec 2 rebonds",
+    "reference": "L’enfant lance le ballon avec 2 rebonds.",
+    "attendus": [
+      "ballon",
+      "2",
+      "rebond"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "rythme",
+    "note": "marche au métronome irrégulière",
+    "reference": "Au métronome, la marche est irrégulière.",
+    "attendus": [
+      "marche",
+      "metronome",
+      "irregul"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "attention",
+    "note": "attention auditive non évaluée",
+    "reference": "L’attention auditive n’a pas été évaluée.",
+    "attendus": [
+      "attention",
+      "auditi",
+      "evalu"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "temps",
+    "note": "jours de la semaine dans l’ordre",
+    "reference": "L’enfant énonce les jours de la semaine dans l’ordre.",
+    "attendus": [
+      "jour",
+      "semaine",
+      "ordre"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "habillage",
+    "note": "en séance ferme 2 boutons sans aide",
+    "reference": "En séance, l’enfant ferme 2 boutons sans aide.",
+    "attendus": [
+      "2",
+      "bouton",
+      "sans",
+      "aide"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "lateralite",
+    "note": "œil directeur G",
+    "reference": "L’œil directeur est le gauche.",
+    "attendus": [
+      "oeil",
+      "gauch"
+    ]
+  },
+  {
+    "source": 4,
+    "section": "revoir",
+    "note": "Prénom a un profil sensoriel normal",
+    "reference": "",
+    "attendus": []
+  }
+]

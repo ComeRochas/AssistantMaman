@@ -1,0 +1,182 @@
+[
+  {
+    "source": 0,
+    "section": "revoir",
+    "note": "sur plan épreuve réussie",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 0,
+    "section": "revoir",
+    "note": "pour B2 vérifier parachute",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 0,
+    "section": "revoir",
+    "note": "imitation doigts 7/8",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 0,
+    "section": "revoir",
+    "note": "feuille isolée courrier au médecin",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 1,
+    "section": "developpement",
+    "note": "marche vers 13 mois selon mère",
+    "reference": "La mère situe la marche vers 13 mois.",
+    "attendus": [
+      "mere",
+      "marche",
+      "13",
+      "mois"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "entretien",
+    "note": "durant l’entretien reste debout puis s’assoit",
+    "reference": "Durant l’entretien, l’enfant reste debout puis s’assoit.",
+    "attendus": [
+      "entretien",
+      "debout",
+      "assoit"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "dynamique",
+    "note": "course bras fléchis",
+    "reference": "Lors de la course, les bras restent fléchis.",
+    "attendus": [
+      "course",
+      "bras",
+      "flechi"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "revoir",
+    "note": "sur plan 3 erreurs",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 2,
+    "section": "ballon",
+    "note": "lancer sac lesté 8/8 MD",
+    "reference": "De la main droite, l’enfant réussit 8/8 lancers du sac lesté.",
+    "attendus": [
+      "droit",
+      "8/8",
+      "sac"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "ballon",
+    "note": "attrape balle au mur 3/8",
+    "reference": "L’enfant attrape la balle au mur dans 3/8 essais.",
+    "attendus": [
+      "balle",
+      "mur",
+      "3/8"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "orientation",
+    "note": "D/G sur soi avec repère du bracelet",
+    "reference": "L’enfant s’aide de son bracelet pour repérer la droite et la gauche sur soi.",
+    "attendus": [
+      "bracelet",
+      "droit",
+      "gauche"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "puzzle",
+    "note": "puzzle du corps procède par essais",
+    "reference": "L’enfant procède par essais pour réaliser le puzzle du corps.",
+    "attendus": [
+      "puzzle",
+      "corps",
+      "essai"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "graphisme",
+    "note": "crayon MG poignet posé",
+    "reference": "Le crayon est tenu de la main gauche, le poignet posé.",
+    "attendus": [
+      "crayon",
+      "gauch",
+      "poignet"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "revoir",
+    "note": "imitation doigts 7/10",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 3,
+    "section": "lateralite",
+    "note": "œil directeur D",
+    "reference": "L’œil directeur est le droit.",
+    "attendus": [
+      "oeil",
+      "droit"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "rythme",
+    "note": "rythmes mains et pieds reproduits",
+    "reference": "L’enfant reproduit les rythmes avec les mains et les pieds.",
+    "attendus": [
+      "rythm",
+      "main",
+      "pied"
+    ]
+  },
+  {
+    "source": 4,
+    "section": "revoir",
+    "note": "latéralité droite / gauche",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 4,
+    "section": "revoir",
+    "note": "attention auditive 16/16 exemple imprimé",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 4,
+    "section": "revoir",
+    "note": "Prénom maintient la posture",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 4,
+    "section": "revoir",
+    "note": "Tonus de soutien :",
+    "reference": "",
+    "attendus": []
+  }
+]

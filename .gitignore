@@ -1,20 +1,17 @@
-# Ne jamais versionner la clé API
 .env
-
-# Fichiers générés
-Bilan_Genere.docx
-Bilan_*.docx
-bilan_brut.json
-bilan_structure.json
-context_redige.json
-
-# Python
+.env.*
+!.env.example
 __pycache__/
 *.pyc
-*.pyo
-.Python
-
-# macOS
 .DS_Store
-
-.devcontainer/
+*.plume
+*.docx
+*.doc
+*.pdf
+*.zip
+*.heic
+*.HEIC
+*.png
+*.jpg
+resultats/
+dist/

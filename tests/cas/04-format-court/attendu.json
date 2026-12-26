@@ -1,0 +1,169 @@
+[
+  {
+    "source": 0,
+    "section": "soutien",
+    "note": "bonne résistance aux poussées assis",
+    "reference": "En position assise, la résistance aux poussées est bonne.",
+    "attendus": [
+      "resist",
+      "poussee"
+    ]
+  },
+  {
+    "source": 0,
+    "section": "fond",
+    "note": "mobilisation passive détente possible avec légère retenue",
+    "reference": "Lors des mobilisations passives, la détente est possible avec une légère retenue.",
+    "attendus": [
+      "passiv",
+      "detente",
+      "retenue"
+    ]
+  },
+  {
+    "source": 0,
+    "section": "revoir",
+    "note": "Hypothèse de compréhension à revoir",
+    "reference": "",
+    "attendus": []
+  },
+  {
+    "source": 1,
+    "section": "emotions",
+    "note": "à la maison se calme seul dans sa chambre",
+    "reference": "À la maison, l’enfant retrouve son calme seul dans sa chambre.",
+    "attendus": [
+      "calme",
+      "seul",
+      "chambre"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "motif",
+    "note": "motif du bilan gêne pour écrire selon les parents",
+    "reference": "Les parents demandent un bilan en raison d’une gêne à l’écriture.",
+    "attendus": [
+      "parent",
+      "gen",
+      "ecri"
+    ]
+  },
+  {
+    "source": 1,
+    "section": "loisirs",
+    "note": "piscine le mercredi",
+    "reference": "L’enfant va à la piscine le mercredi.",
+    "attendus": [
+      "piscine",
+      "mercredi"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "passation",
+    "note": "en séance attention fluctuante",
+    "reference": "En séance, l’attention de l’enfant fluctue.",
+    "attendus": [
+      "attention",
+      "fluctu"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "gnosies",
+    "note": "doigt stimulé reconnu MD 8/10",
+    "reference": "À la main droite, l’enfant identifie le doigt stimulé dans 8/10 essais.",
+    "attendus": [
+      "doigt",
+      "droit",
+      "8/10"
+    ]
+  },
+  {
+    "source": 2,
+    "section": "imitation",
+    "note": "gestes des doigts en miroir précis",
+    "reference": "Les gestes des doigts sont reproduits avec précision en miroir.",
+    "attendus": [
+      "doigt",
+      "miroir",
+      "precis"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "dynamique",
+    "note": "marche sur pointes jambes raides",
+    "reference": "La marche sur pointes s’effectue les jambes raides.",
+    "attendus": [
+      "marche",
+      "point",
+      "raid"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "ballon",
+    "note": "balle contre mur attrapée après rebond",
+    "reference": "L’enfant attrape la balle après son rebond contre le mur.",
+    "attendus": [
+      "balle",
+      "mur",
+      "rebond"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "statique",
+    "note": "équilibre sur pointes tenu 7 s",
+    "reference": "L’équilibre sur pointes est maintenu 7 secondes.",
+    "attendus": [
+      "point",
+      "7"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "dexterite",
+    "note": "pouce index précis",
+    "reference": "Le contact pouce-index est précis.",
+    "attendus": [
+      "pouce",
+      "index",
+      "precis"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "graphisme",
+    "note": "prise crayon tridigitale MG",
+    "reference": "L’enfant tient le crayon de la main gauche en prise tridigitale.",
+    "attendus": [
+      "crayon",
+      "gau",
+      "tridigit"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "dissociation",
+    "note": "tic tac séquence automatisée",
+    "reference": "L’enfant automatise la séquence du tic-tac.",
+    "attendus": [
+      "tic",
+      "automat"
+    ]
+  },
+  {
+    "source": 3,
+    "section": "ballon",
+    "note": "sac lesté cible atteinte 5/7",
+    "reference": "Au lancer du sac lesté, la cible est atteinte 5/7 fois.",
+    "attendus": [
+      "sac",
+      "cible",
+      "5/7"
+    ]
+  }
+]

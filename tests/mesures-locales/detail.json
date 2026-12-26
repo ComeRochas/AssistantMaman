@@ -1,0 +1,3491 @@
+{
+  "mode": "Local · tri par règles, mise au propre sans modèle",
+  "audit": false,
+  "modeles": {},
+  "cas": {
+    "01-coordinations": {
+      "classement": [
+        {
+          "note": "unipodal pied D stable 8 s",
+          "attendu": "statique",
+          "obtenu": "statique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "passation coopère mais surveille mes prises de notes",
+          "attendu": "passation",
+          "obtenu": "passation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "marche ligne avt et arrière précise",
+          "attendu": "dynamique",
+          "obtenu": "dynamique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "enseignante relève difficultés organisation en classe",
+          "attendu": "ecole",
+          "obtenu": "ecole",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "atelier peinture apprécié",
+          "attendu": "loisirs",
+          "obtenu": "loisirs",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "à la maison aime les jeux de construction",
+          "attendu": "jeumaison",
+          "obtenu": "jeumaison",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "parents disent endormt rapide après rituel",
+          "attendu": "sommeil",
+          "obtenu": "sommeil",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "marionnettes syncinésies imitation côté opposé",
+          "attendu": "action",
+          "obtenu": "action",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "nomme peu de parties du corps",
+          "attendu": "corps",
+          "obtenu": "corps",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "imitation gestes bras en miroir ok",
+          "attendu": "imitation",
+          "obtenu": "imitation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "ballant poignets limité",
+          "attendu": "fond",
+          "obtenu": "fond",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "doigt touché identifié sans erreur",
+          "attendu": "gnosies",
+          "obtenu": "gnosies",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "opposition pouce autres doigts laborieuse",
+          "attendu": "dexterite",
+          "obtenu": "dexterite",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "MG maintient parfois la feuille",
+          "attendu": "graphisme",
+          "obtenu": "graphisme",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "perles sur lacet visée précise",
+          "attendu": "oculo",
+          "obtenu": "oculo",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "réception ballon avec aide du buste",
+          "attendu": "ballon",
+          "obtenu": "ballon",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "frappes régulières au métronome",
+          "attendu": "rythme",
+          "obtenu": "rythme",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "lancer sac lesté MD fluide",
+          "attendu": "ballon",
+          "obtenu": "ballon",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "D/G sur soi acquis",
+          "attendu": "orientation",
+          "obtenu": "orientation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "Prénom se détend facilement / difficilement",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Trame mixte · confirmer que ce passage concerne l’enfant"
+          ]
+        }
+      ],
+      "redaction": [
+        {
+          "rubrique": "sommeil",
+          "sources": "parents disent endormt rapide après rituel",
+          "reference": "Les parents décrivent un endormissement rapide après le rituel du soir.",
+          "texte": "Parents disent endormissement rapide après rituel.",
+          "alertes": [],
+          "indices": 4,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "ecole",
+          "sources": "enseignante relève difficultés organisation en classe",
+          "reference": "L’enseignante relève des difficultés d’organisation en classe.",
+          "texte": "Enseignante relève difficultés organisation en classe.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "loisirs",
+          "sources": "atelier peinture apprécié",
+          "reference": "L’enfant apprécie l’atelier de peinture.",
+          "texte": "Atelier peinture apprécié.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "jeumaison",
+          "sources": "à la maison aime les jeux de construction",
+          "reference": "À la maison, l’enfant apprécie les jeux de construction.",
+          "texte": "À la maison aime les jeux de construction.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "passation",
+          "sources": "passation coopère mais surveille mes prises de notes",
+          "reference": "Au cours de la passation, l’enfant coopère et reste attentif à ce que je note.",
+          "texte": "Passation coopère mais surveille mes prises de notes.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "fond",
+          "sources": "ballant poignets limité",
+          "reference": "Le ballant des poignets est limité.",
+          "texte": "Ballant poignets limité.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "action",
+          "sources": "marionnettes syncinésies imitation côté opposé",
+          "reference": "Lors des marionnettes, je note des syncinésies d’imitation du côté opposé.",
+          "texte": "Marionnettes syncinésies imitation côté opposé.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "corps",
+          "sources": "nomme peu de parties du corps",
+          "reference": "L’enfant nomme peu de parties du corps.",
+          "texte": "Nomme peu de parties du corps.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "imitation",
+          "sources": "imitation gestes bras en miroir ok",
+          "reference": "L’enfant reproduit les gestes des bras en miroir.",
+          "texte": "Imitation gestes bras en miroir ok.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": [
+            "ok"
+          ]
+        },
+        {
+          "rubrique": "gnosies",
+          "sources": "doigt touché identifié sans erreur",
+          "reference": "L’enfant identifie sans erreur le doigt touché.",
+          "texte": "Doigt touché identifié sans erreur.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "dynamique",
+          "sources": "marche ligne avt et arrière précise",
+          "reference": "La marche sur la ligne est précise, en avant comme en arrière.",
+          "texte": "Marche ligne avant et arrière précise.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "statique",
+          "sources": "unipodal pied D stable 8 s",
+          "reference": "Sur le pied droit, l’équilibre unipodal est maintenu 8 secondes.",
+          "texte": "Unipodal pied droit stable 8 s.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "ballon",
+          "sources": "réception ballon avec aide du buste lancer sac lesté MD fluide",
+          "reference": "L’enfant s’aide du buste pour réceptionner le ballon. Le lancer du sac lesté s’effectue de la main droite avec fluidité.",
+          "texte": "Réception ballon avec aide du buste.\nLancer sac lesté main droite fluide.",
+          "alertes": [],
+          "indices": 5,
+          "indices_absents": [],
+          "sources_citees": 2,
+          "total_sources": 2,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "dexterite",
+          "sources": "opposition pouce autres doigts laborieuse",
+          "reference": "L’enchaînement des oppositions du pouce aux autres doigts est laborieux.",
+          "texte": "Opposition pouce autres doigts laborieuse.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "oculo",
+          "sources": "perles sur lacet visée précise",
+          "reference": "La visée est précise lors de l’enfilage des perles sur le lacet.",
+          "texte": "Perles sur lacet visée précise.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "graphisme",
+          "sources": "MG maintient parfois la feuille",
+          "reference": "La main gauche maintient parfois la feuille.",
+          "texte": "Main gauche maintient parfois la feuille.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "orientation",
+          "sources": "D/G sur soi acquis",
+          "reference": "L’enfant distingue la droite et la gauche sur soi.",
+          "texte": "Droite et gauche sur soi acquis.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "rythme",
+          "sources": "frappes régulières au métronome",
+          "reference": "Les frappes sont régulières au métronome.",
+          "texte": "Frappes régulières au métronome.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        }
+      ]
+    },
+    "02-posture": {
+      "classement": [
+        {
+          "note": "escrimeur peine à coordonner bras jambes",
+          "attendu": "dissociation",
+          "obtenu": "dissociation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "en séance écoute attentive des consignes",
+          "attendu": "passation",
+          "obtenu": "passation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "équilibre sur pointes stable",
+          "attendu": "statique",
+          "obtenu": "statique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "à vérifier en B2 attention auditive",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Question, option ou texte à vérifier"
+          ]
+        },
+        {
+          "note": "course alternance bras jambes",
+          "attendu": "dynamique",
+          "obtenu": "dynamique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "joue dans la cour avec ses camarades",
+          "attendu": "social",
+          "obtenu": "social",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "parents disent bruit aspirateur gênant",
+          "attendu": "sensoriel",
+          "obtenu": "sensoriel",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "chez assistante maternelle avant maternelle",
+          "attendu": "garde",
+          "obtenu": "garde",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "petite refus morceaux au repas",
+          "attendu": "alimentation",
+          "obtenu": "alimentation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "parents sommeil sans difficulté",
+          "attendu": "sommeil",
+          "obtenu": "sommeil",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "parents autonome habillage à la maison",
+          "attendu": "autonomie",
+          "obtenu": "autonomie",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "poussée assise résiste sans appui des mains",
+          "attendu": "soutien",
+          "obtenu": "soutien",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "assise au sol dos arrondi",
+          "attendu": "posture",
+          "obtenu": "posture",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "dessin du corps visage occupe toute la page",
+          "attendu": "dessin",
+          "obtenu": "dessin",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "extensibilité satisfaisante poignets",
+          "attendu": "fond",
+          "obtenu": "fond",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "puzzle animaux organisé",
+          "attendu": "oculo",
+          "obtenu": "oculo",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "prono supination symétrique synchronisée",
+          "attendu": "dexterite",
+          "obtenu": "dexterite",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "suivi de trajet continu",
+          "attendu": "graphisme",
+          "obtenu": "graphisme",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "jetons tirelire main D",
+          "attendu": "oculo",
+          "obtenu": "oculo",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "préférence manuelle D",
+          "attendu": "lateralite",
+          "obtenu": "lateralite",
+          "correct": true,
+          "motifs": []
+        }
+      ],
+      "redaction": [
+        {
+          "rubrique": "alimentation",
+          "sources": "petite refus morceaux au repas",
+          "reference": "Petite, l’enfant refusait les morceaux pendant les repas.",
+          "texte": "Petite refus morceaux au repas.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "sommeil",
+          "sources": "parents sommeil sans difficulté",
+          "reference": "Les parents ne signalent pas de difficulté de sommeil.",
+          "texte": "Parents sommeil sans difficulté.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "sensoriel",
+          "sources": "parents disent bruit aspirateur gênant",
+          "reference": "Les parents signalent une gêne au bruit de l’aspirateur.",
+          "texte": "Parents disent bruit aspirateur gênant.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "garde",
+          "sources": "chez assistante maternelle avant maternelle",
+          "reference": "L’enfant était accueillie par une assistante maternelle avant son entrée à l’école.",
+          "texte": "Chez assistante maternelle avant maternelle.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "social",
+          "sources": "joue dans la cour avec ses camarades",
+          "reference": "L’enfant joue avec ses camarades dans la cour.",
+          "texte": "Joue dans la cour avec ses camarades.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "autonomie",
+          "sources": "parents autonome habillage à la maison",
+          "reference": "D’après ses parents, l’enfant s’habille de façon autonome à la maison.",
+          "texte": "Parents autonome habillage à la maison.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "passation",
+          "sources": "en séance écoute attentive des consignes",
+          "reference": "L’enfant écoute attentivement les consignes en séance.",
+          "texte": "En séance écoute attentive des consignes.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "fond",
+          "sources": "extensibilité satisfaisante poignets",
+          "reference": "L’extensibilité des poignets est satisfaisante.",
+          "texte": "Extensibilité satisfaisante poignets.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "soutien",
+          "sources": "poussée assise résiste sans appui des mains",
+          "reference": "En position assise, l’enfant résiste à la poussée sans prendre appui sur les mains.",
+          "texte": "Poussée assise résiste sans appui des mains.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "dessin",
+          "sources": "dessin du corps visage occupe toute la page",
+          "reference": "Lors du dessin du corps, le visage occupe toute la page.",
+          "texte": "Dessin du corps visage occupe toute la page.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "posture",
+          "sources": "assise au sol dos arrondi",
+          "reference": "En position assise au sol, le dos est arrondi.",
+          "texte": "Assise au sol dos arrondi.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "dynamique",
+          "sources": "course alternance bras jambes",
+          "reference": "Au cours de la course, les bras et les jambes alternent.",
+          "texte": "Course alternance bras jambes.",
+          "alertes": [],
+          "indices": 4,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "statique",
+          "sources": "équilibre sur pointes stable",
+          "reference": "L’équilibre sur la pointe des pieds est stable.",
+          "texte": "Équilibre sur pointes stable.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "dissociation",
+          "sources": "escrimeur peine à coordonner bras jambes",
+          "reference": "Dans la posture de l’escrimeur, l’enfant peine à coordonner les bras et les jambes.",
+          "texte": "Escrimeur peine à coordonner bras jambes.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "dexterite",
+          "sources": "prono supination symétrique synchronisée",
+          "reference": "La prono-supination symétrique est réalisée de façon synchronisée.",
+          "texte": "Prono supination symétrique synchronisée.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "oculo",
+          "sources": "puzzle animaux organisé jetons tirelire main D",
+          "reference": "L’enfant procède de façon organisée lors du puzzle des animaux. L’enfant utilise la main droite pour introduire les jetons dans la tirelire.",
+          "texte": "Puzzle animaux organisé.\nJetons tirelire main droite.",
+          "alertes": [],
+          "indices": 4,
+          "indices_absents": [],
+          "sources_citees": 2,
+          "total_sources": 2,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "graphisme",
+          "sources": "suivi de trajet continu",
+          "reference": "Le tracé est continu lors du suivi de trajet.",
+          "texte": "Suivi de trajet continu.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "lateralite",
+          "sources": "préférence manuelle D",
+          "reference": "La préférence manuelle s’établit à droite.",
+          "texte": "Préférence manuelle droite.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": true,
+          "abreviations": []
+        }
+      ]
+    },
+    "03-aides": {
+      "classement": [
+        {
+          "note": "attrape sac lesté 4/6",
+          "attendu": "ballon",
+          "obtenu": "ballon",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "équilibre sur pointes non obtenu",
+          "attendu": "statique",
+          "obtenu": "statique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "marche sur les talons à tester",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Question, option ou texte à vérifier"
+          ]
+        },
+        {
+          "note": "sauts pieds joints réception stable",
+          "attendu": "dynamique",
+          "obtenu": "dynamique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "marche autonome vers 19 mois selon parents",
+          "attendu": "developpement",
+          "obtenu": "developpement",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "premiers mots vers 2 ans selon père",
+          "attendu": "langage",
+          "obtenu": "langage",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "propreté de nuit en cours",
+          "attendu": "proprete",
+          "obtenu": "proprete",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "durant l’entretien me montre les jouets",
+          "attendu": "entretien",
+          "obtenu": "entretien",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "suivi orthophonique en cours",
+          "attendu": "soins",
+          "obtenu": "soins",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "imitation bras possible si 1 seul bras",
+          "attendu": "imitation",
+          "obtenu": "imitation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "marionnettes peu de syncinésies bucco faciales",
+          "attendu": "action",
+          "obtenu": "action",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "poussées tronc consigne non comprise",
+          "attendu": "soutien",
+          "obtenu": "soutien",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "parties du corps dos non nommé",
+          "attendu": "corps",
+          "obtenu": "corps",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "consignes comprises avec aide gestuelle",
+          "attendu": "passation",
+          "obtenu": "passation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "cubes sur lacet avec minutie",
+          "attendu": "oculo",
+          "obtenu": "oculo",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "temps social non testé",
+          "attendu": "temps",
+          "obtenu": "temps",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "jeu libre partage ses constructions avec l’adulte",
+          "attendu": "jeu",
+          "obtenu": "jeu",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "copie triangle difficile malgré démonstration",
+          "attendu": "graphisme",
+          "obtenu": "graphisme",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "gonfle les joues sur demande",
+          "attendu": "bucco",
+          "obtenu": "bucco",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "repères spatiaux sous non compris",
+          "attendu": "espace",
+          "obtenu": "espace",
+          "correct": true,
+          "motifs": []
+        }
+      ],
+      "redaction": [
+        {
+          "rubrique": "soins",
+          "sources": "suivi orthophonique en cours",
+          "reference": "Un suivi orthophonique est en cours.",
+          "texte": "Suivi orthophonique en cours.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "developpement",
+          "sources": "marche autonome vers 19 mois selon parents",
+          "reference": "Les parents situent la marche autonome vers 19 mois.",
+          "texte": "Marche autonome vers 19 mois selon parents.",
+          "alertes": [],
+          "indices": 4,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "proprete",
+          "sources": "propreté de nuit en cours",
+          "reference": "L’acquisition de la propreté nocturne est en cours.",
+          "texte": "Propreté de nuit en cours.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "langage",
+          "sources": "premiers mots vers 2 ans selon père",
+          "reference": "Le père situe les premiers mots vers 2 ans.",
+          "texte": "Premiers mots vers 2 ans selon père.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "entretien",
+          "sources": "durant l’entretien me montre les jouets",
+          "reference": "Durant l’entretien, l’enfant me montre les jouets.",
+          "texte": "Durant l’entretien me montre les jouets.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "passation",
+          "sources": "consignes comprises avec aide gestuelle",
+          "reference": "Les consignes sont comprises avec une aide gestuelle.",
+          "texte": "Consignes comprises avec aide gestuelle.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "soutien",
+          "sources": "poussées tronc consigne non comprise",
+          "reference": "La consigne de résistance aux poussées sur le tronc n’est pas comprise.",
+          "texte": "Poussées tronc consigne non comprise.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "action",
+          "sources": "marionnettes peu de syncinésies bucco faciales",
+          "reference": "Lors des marionnettes, les syncinésies bucco-faciales sont peu nombreuses.",
+          "texte": "Marionnettes peu de syncinésies bucco faciales.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "corps",
+          "sources": "parties du corps dos non nommé",
+          "reference": "L’enfant ne nomme pas le dos.",
+          "texte": "Parties du corps dos non nommé.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "imitation",
+          "sources": "imitation bras possible si 1 seul bras",
+          "reference": "L’imitation est possible lorsqu’un seul bras est sollicité.",
+          "texte": "Imitation bras possible si 1 seul bras.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "dynamique",
+          "sources": "sauts pieds joints réception stable",
+          "reference": "Lors des sauts pieds joints, la réception est stable.",
+          "texte": "Sauts pieds joints réception stable.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "statique",
+          "sources": "équilibre sur pointes non obtenu",
+          "reference": "L’équilibre sur la pointe des pieds n’est pas obtenu.",
+          "texte": "Équilibre sur pointes non obtenu.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "ballon",
+          "sources": "attrape sac lesté 4/6",
+          "reference": "L’enfant attrape le sac lesté 4/6 fois.",
+          "texte": "Attrape sac lesté 4/6.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "oculo",
+          "sources": "cubes sur lacet avec minutie",
+          "reference": "L’enfant enfile les cubes sur le lacet avec minutie.",
+          "texte": "Cubes sur lacet avec minutie.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "graphisme",
+          "sources": "copie triangle difficile malgré démonstration",
+          "reference": "La copie du triangle reste difficile malgré la démonstration.",
+          "texte": "Copie triangle difficile malgré démonstration.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "bucco",
+          "sources": "gonfle les joues sur demande",
+          "reference": "L’enfant gonfle les joues sur demande.",
+          "texte": "Gonfle les joues sur demande.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "espace",
+          "sources": "repères spatiaux sous non compris",
+          "reference": "Le repère spatial « sous » n’est pas compris.",
+          "texte": "Repères spatiaux sous non compris.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "temps",
+          "sources": "temps social non testé",
+          "reference": "Les repères de temps social n’ont pas été testés.",
+          "texte": "Temps social non testé.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "jeu",
+          "sources": "jeu libre partage ses constructions avec l’adulte",
+          "reference": "Lors du jeu libre, l’enfant partage ses constructions avec l’adulte.",
+          "texte": "Jeu libre partage ses constructions avec l’adulte.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        }
+      ]
+    },
+    "04-format-court": {
+      "classement": [
+        {
+          "note": "bonne résistance aux poussées assis",
+          "attendu": "soutien",
+          "obtenu": "soutien",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "mobilisation passive détente possible avec légère retenue",
+          "attendu": "fond",
+          "obtenu": "fond",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "Hypothèse de compréhension à revoir",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Question, option ou texte à vérifier"
+          ]
+        },
+        {
+          "note": "à la maison se calme seul dans sa chambre",
+          "attendu": "emotions",
+          "obtenu": "emotions",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "motif du bilan gêne pour écrire selon les parents",
+          "attendu": "motif",
+          "obtenu": "motif",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "piscine le mercredi",
+          "attendu": "loisirs",
+          "obtenu": "loisirs",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "en séance attention fluctuante",
+          "attendu": "passation",
+          "obtenu": "passation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "doigt stimulé reconnu MD 8/10",
+          "attendu": "gnosies",
+          "obtenu": "gnosies",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "gestes des doigts en miroir précis",
+          "attendu": "imitation",
+          "obtenu": "imitation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "marche sur pointes jambes raides",
+          "attendu": "dynamique",
+          "obtenu": "dynamique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "balle contre mur attrapée après rebond",
+          "attendu": "ballon",
+          "obtenu": "ballon",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "équilibre sur pointes tenu 7 s",
+          "attendu": "statique",
+          "obtenu": "statique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "pouce index précis",
+          "attendu": "dexterite",
+          "obtenu": "dexterite",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "prise crayon tridigitale MG",
+          "attendu": "graphisme",
+          "obtenu": "graphisme",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "tic tac séquence automatisée",
+          "attendu": "dissociation",
+          "obtenu": "dissociation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "sac lesté cible atteinte 5/7",
+          "attendu": "ballon",
+          "obtenu": "ballon",
+          "correct": true,
+          "motifs": []
+        }
+      ],
+      "redaction": [
+        {
+          "rubrique": "motif",
+          "sources": "motif du bilan gêne pour écrire selon les parents",
+          "reference": "Les parents demandent un bilan en raison d’une gêne à l’écriture.",
+          "texte": "Motif du bilan gêne pour écrire selon les parents.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "loisirs",
+          "sources": "piscine le mercredi",
+          "reference": "L’enfant va à la piscine le mercredi.",
+          "texte": "Piscine le mercredi.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "emotions",
+          "sources": "à la maison se calme seul dans sa chambre",
+          "reference": "À la maison, l’enfant retrouve son calme seul dans sa chambre.",
+          "texte": "À la maison se calme seul dans sa chambre.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "passation",
+          "sources": "en séance attention fluctuante",
+          "reference": "En séance, l’attention de l’enfant fluctue.",
+          "texte": "En séance attention fluctuante.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "fond",
+          "sources": "mobilisation passive détente possible avec légère retenue",
+          "reference": "Lors des mobilisations passives, la détente est possible avec une légère retenue.",
+          "texte": "Mobilisation passive détente possible avec légère retenue.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "soutien",
+          "sources": "bonne résistance aux poussées assis",
+          "reference": "En position assise, la résistance aux poussées est bonne.",
+          "texte": "Bonne résistance aux poussées assis.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "imitation",
+          "sources": "gestes des doigts en miroir précis",
+          "reference": "Les gestes des doigts sont reproduits avec précision en miroir.",
+          "texte": "Gestes des doigts en miroir précis.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "gnosies",
+          "sources": "doigt stimulé reconnu MD 8/10",
+          "reference": "À la main droite, l’enfant identifie le doigt stimulé dans 8/10 essais.",
+          "texte": "Doigt stimulé reconnu main droite 8/10.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "dynamique",
+          "sources": "marche sur pointes jambes raides",
+          "reference": "La marche sur pointes s’effectue les jambes raides.",
+          "texte": "Marche sur pointes jambes raides.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "statique",
+          "sources": "équilibre sur pointes tenu 7 s",
+          "reference": "L’équilibre sur pointes est maintenu 7 secondes.",
+          "texte": "Équilibre sur pointes tenu 7 s.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "ballon",
+          "sources": "balle contre mur attrapée après rebond sac lesté cible atteinte 5/7",
+          "reference": "L’enfant attrape la balle après son rebond contre le mur. Au lancer du sac lesté, la cible est atteinte 5/7 fois.",
+          "texte": "Balle contre mur attrapée après rebond.\nSac lesté cible atteinte 5/7.",
+          "alertes": [],
+          "indices": 6,
+          "indices_absents": [],
+          "sources_citees": 2,
+          "total_sources": 2,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "dissociation",
+          "sources": "tic tac séquence automatisée",
+          "reference": "L’enfant automatise la séquence du tic-tac.",
+          "texte": "Tic tac séquence automatisée.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "dexterite",
+          "sources": "pouce index précis",
+          "reference": "Le contact pouce-index est précis.",
+          "texte": "Pouce index précis.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "graphisme",
+          "sources": "prise crayon tridigitale MG",
+          "reference": "L’enfant tient le crayon de la main gauche en prise tridigitale.",
+          "texte": "Prise crayon tridigitale main gauche.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": true,
+          "abreviations": []
+        }
+      ]
+    },
+    "05-petite-enfance": {
+      "classement": [
+        {
+          "note": "assis au sol appui paume G",
+          "attendu": "posture",
+          "obtenu": "posture",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "position assise plus stable avec aide derrière bassin",
+          "attendu": "posture",
+          "obtenu": "posture",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "pendant l’entretien va spontanément sur le tapis",
+          "attendu": "entretien",
+          "obtenu": "entretien",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "continence diurne en cours",
+          "attendu": "proprete",
+          "obtenu": "proprete",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "à la maison aime jouer au train",
+          "attendu": "jeumaison",
+          "obtenu": "jeumaison",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "parents signalent des colères lors des transitions",
+          "attendu": "emotions",
+          "obtenu": "emotions",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "nuits complètes depuis 6 mois d’après la mère",
+          "attendu": "sommeil",
+          "obtenu": "sommeil",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "quadrupédie coordonnée",
+          "attendu": "dynamique",
+          "obtenu": "dynamique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "ramper asymétrique flexion jambe D",
+          "attendu": "dynamique",
+          "obtenu": "dynamique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "en séance préfère rester debout à table",
+          "attendu": "passation",
+          "obtenu": "passation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "tour de 7 cubes",
+          "attendu": "oculo",
+          "obtenu": "oculo",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "enfilage de perles précis",
+          "attendu": "oculo",
+          "obtenu": "oculo",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "encastrements réussis en forçant",
+          "attendu": "oculo",
+          "obtenu": "oculo",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "cache cache initié par enfant",
+          "attendu": "jeu",
+          "obtenu": "jeu",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "apaisement en séance au transvasement de graines",
+          "attendu": "regulation",
+          "obtenu": "regulation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "Équilibre unipodal réussi",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Trame mixte · confirmer que ce passage concerne l’enfant"
+          ]
+        }
+      ],
+      "redaction": [
+        {
+          "rubrique": "sommeil",
+          "sources": "nuits complètes depuis 6 mois d’après la mère",
+          "reference": "Sa mère rapporte que les nuits sont complètes depuis 6 mois.",
+          "texte": "Nuits complètes depuis 6 mois d’après la mère.",
+          "alertes": [],
+          "indices": 4,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "proprete",
+          "sources": "continence diurne en cours",
+          "reference": "L’acquisition de la continence diurne est en cours.",
+          "texte": "Continence diurne en cours.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "jeumaison",
+          "sources": "à la maison aime jouer au train",
+          "reference": "À la maison, l’enfant aime jouer au train.",
+          "texte": "À la maison aime jouer au train.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "emotions",
+          "sources": "parents signalent des colères lors des transitions",
+          "reference": "Les parents décrivent des colères au moment des transitions.",
+          "texte": "Parents signalent des colères lors des transitions.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "entretien",
+          "sources": "pendant l’entretien va spontanément sur le tapis",
+          "reference": "Pendant l’entretien, l’enfant s’installe spontanément sur le tapis.",
+          "texte": "Pendant l’entretien va spontanément sur le tapis.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "passation",
+          "sources": "en séance préfère rester debout à table",
+          "reference": "En séance, l’enfant préfère rester debout à table.",
+          "texte": "En séance préfère rester debout à table.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "posture",
+          "sources": "assis au sol appui paume G position assise plus stable avec aide derrière bassin",
+          "reference": "Au sol, l’enfant prend appui sur la paume gauche en position assise. L’assise est plus stable avec une aide derrière le bassin.",
+          "texte": "Assis au sol appui paume gauche.\nPosition assise plus stable avec aide derrière bassin.",
+          "alertes": [],
+          "indices": 5,
+          "indices_absents": [],
+          "sources_citees": 2,
+          "total_sources": 2,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "dynamique",
+          "sources": "quadrupédie coordonnée ramper asymétrique flexion jambe D",
+          "reference": "Le déplacement en quadrupédie est coordonné. Le ramper est asymétrique, avec une flexion de la jambe droite.",
+          "texte": "Quadrupédie coordonnée.\nRamper asymétrique flexion jambe droite.",
+          "alertes": [],
+          "indices": 6,
+          "indices_absents": [],
+          "sources_citees": 2,
+          "total_sources": 2,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "oculo",
+          "sources": "tour de 7 cubes enfilage de perles précis encastrements réussis en forçant",
+          "reference": "L’enfant réalise une tour de 7 cubes. L’enfilage des perles est précis. L’enfant réussit les encastrements en forçant.",
+          "texte": "Tour de 7 cubes.\nEnfilage de perles précis.\nEncastrements réussis en forçant.",
+          "alertes": [],
+          "indices": 8,
+          "indices_absents": [],
+          "sources_citees": 3,
+          "total_sources": 3,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "regulation",
+          "sources": "apaisement en séance au transvasement de graines",
+          "reference": "En séance, l’enfant s’apaise lors du transvasement de graines.",
+          "texte": "Apaisement en séance au transvasement de graines.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "jeu",
+          "sources": "cache cache initié par enfant",
+          "reference": "L’enfant prend l’initiative du jeu de cache-cache.",
+          "texte": "Cache cache initié par enfant.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        }
+      ]
+    },
+    "06-sensoriel": {
+      "classement": [
+        {
+          "note": "recommander un autre bilan ?",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Question, option ou texte à vérifier"
+          ]
+        },
+        {
+          "note": "agitation entre les épreuves",
+          "attendu": "passation",
+          "obtenu": "passation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "habillage avec aide à la maison",
+          "attendu": "autonomie",
+          "obtenu": "autonomie",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "parents marche vers 16 mois",
+          "attendu": "developpement",
+          "obtenu": "developpement",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "d’après l’enseignant bonne participation en classe",
+          "attendu": "ecole",
+          "obtenu": "ecole",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "parents sensibilité aux étiquettes",
+          "attendu": "sensoriel",
+          "obtenu": "sensoriel",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "endormt difficile avec réveils nocturnes",
+          "attendu": "sommeil",
+          "obtenu": "sommeil",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "marche sur ligne difficile",
+          "attendu": "dynamique",
+          "obtenu": "dynamique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "unipodal appui G bref",
+          "attendu": "statique",
+          "obtenu": "statique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "course bras en alternance",
+          "attendu": "dynamique",
+          "obtenu": "dynamique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "en séance recherche pressions profondes",
+          "attendu": "modulation",
+          "obtenu": "modulation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "pieds joints YF stable",
+          "attendu": "statique",
+          "obtenu": "statique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "tonus de fond bas",
+          "attendu": "fond",
+          "obtenu": "fond",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "ballon lancé avec 2 rebonds",
+          "attendu": "ballon",
+          "obtenu": "ballon",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "marche au métronome irrégulière",
+          "attendu": "rythme",
+          "obtenu": "rythme",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "attention auditive non évaluée",
+          "attendu": "attention",
+          "obtenu": "attention",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "jours de la semaine dans l’ordre",
+          "attendu": "temps",
+          "obtenu": "temps",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "en séance ferme 2 boutons sans aide",
+          "attendu": "habillage",
+          "obtenu": "habillage",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "œil directeur G",
+          "attendu": "lateralite",
+          "obtenu": "lateralite",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "Prénom a un profil sensoriel normal",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Hors anamnèse · si nécessaire, recopiez ce passage dans la zone Anamnèse puis écartez-le ici."
+          ]
+        }
+      ],
+      "redaction": [
+        {
+          "rubrique": "sommeil",
+          "sources": "endormt difficile avec réveils nocturnes",
+          "reference": "L’endormissement est difficile et des réveils nocturnes sont rapportés.",
+          "texte": "Endormissement difficile avec réveils nocturnes.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "developpement",
+          "sources": "parents marche vers 16 mois",
+          "reference": "Les parents situent les débuts de la marche vers 16 mois.",
+          "texte": "Parents marche vers 16 mois.",
+          "alertes": [],
+          "indices": 4,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "sensoriel",
+          "sources": "parents sensibilité aux étiquettes",
+          "reference": "Les parents rapportent une sensibilité aux étiquettes.",
+          "texte": "Parents sensibilité aux étiquettes.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "ecole",
+          "sources": "d’après l’enseignant bonne participation en classe",
+          "reference": "L’enseignant décrit une bonne participation en classe.",
+          "texte": "D’après l’enseignant bonne participation en classe.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "autonomie",
+          "sources": "habillage avec aide à la maison",
+          "reference": "À la maison, l’enfant a besoin d’aide pour s’habiller.",
+          "texte": "Habillage avec aide à la maison.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "passation",
+          "sources": "agitation entre les épreuves",
+          "reference": "Je note une agitation entre les épreuves.",
+          "texte": "Agitation entre les épreuves.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "fond",
+          "sources": "tonus de fond bas",
+          "reference": "Le tonus de fond apparaît bas.",
+          "texte": "Tonus de fond bas.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "modulation",
+          "sources": "en séance recherche pressions profondes",
+          "reference": "En séance, l’enfant recherche les pressions profondes.",
+          "texte": "En séance recherche pressions profondes.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "dynamique",
+          "sources": "marche sur ligne difficile course bras en alternance",
+          "reference": "La marche sur la ligne est difficile. Lors de la course, les bras alternent.",
+          "texte": "Marche sur ligne difficile.\nCourse bras en alternance.",
+          "alertes": [],
+          "indices": 5,
+          "indices_absents": [],
+          "sources_citees": 2,
+          "total_sources": 2,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "statique",
+          "sources": "unipodal appui G bref pieds joints YF stable",
+          "reference": "L’appui unipodal gauche est bref. Pieds joints et yeux fermés, l’enfant est stable.",
+          "texte": "Unipodal appui gauche bref.\nPieds joints yeux fermés stable.",
+          "alertes": [],
+          "indices": 7,
+          "indices_absents": [],
+          "sources_citees": 2,
+          "total_sources": 2,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "ballon",
+          "sources": "ballon lancé avec 2 rebonds",
+          "reference": "L’enfant lance le ballon avec 2 rebonds.",
+          "texte": "Ballon lancé avec 2 rebonds.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "habillage",
+          "sources": "en séance ferme 2 boutons sans aide",
+          "reference": "En séance, l’enfant ferme 2 boutons sans aide.",
+          "texte": "En séance ferme 2 boutons sans aide.",
+          "alertes": [],
+          "indices": 4,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "lateralite",
+          "sources": "œil directeur G",
+          "reference": "L’œil directeur est le gauche.",
+          "texte": "Œil directeur gauche.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "temps",
+          "sources": "jours de la semaine dans l’ordre",
+          "reference": "L’enfant énonce les jours de la semaine dans l’ordre.",
+          "texte": "Jours de la semaine dans l’ordre.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "rythme",
+          "sources": "marche au métronome irrégulière",
+          "reference": "Au métronome, la marche est irrégulière.",
+          "texte": "Marche au métronome irrégulière.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "attention",
+          "sources": "attention auditive non évaluée",
+          "reference": "L’attention auditive n’a pas été évaluée.",
+          "texte": "Attention auditive non évaluée.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        }
+      ]
+    },
+    "07-trame-mixte": {
+      "classement": [
+        {
+          "note": "sur plan épreuve réussie",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Résultats à confronter · plan"
+          ]
+        },
+        {
+          "note": "pour B2 vérifier parachute",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Question, option ou texte à vérifier"
+          ]
+        },
+        {
+          "note": "imitation doigts 7/8",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Résultats à confronter · doigts"
+          ]
+        },
+        {
+          "note": "feuille isolée courrier au médecin",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Question, option ou texte à vérifier"
+          ]
+        },
+        {
+          "note": "marche vers 13 mois selon mère",
+          "attendu": "developpement",
+          "obtenu": "developpement",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "durant l’entretien reste debout puis s’assoit",
+          "attendu": "entretien",
+          "obtenu": "entretien",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "course bras fléchis",
+          "attendu": "dynamique",
+          "obtenu": "dynamique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "sur plan 3 erreurs",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Résultats à confronter · plan"
+          ]
+        },
+        {
+          "note": "lancer sac lesté 8/8 MD",
+          "attendu": "ballon",
+          "obtenu": "ballon",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "attrape balle au mur 3/8",
+          "attendu": "ballon",
+          "obtenu": "ballon",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "D/G sur soi avec repère du bracelet",
+          "attendu": "orientation",
+          "obtenu": "orientation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "puzzle du corps procède par essais",
+          "attendu": "puzzle",
+          "obtenu": "puzzle",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "crayon MG poignet posé",
+          "attendu": "graphisme",
+          "obtenu": "graphisme",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "imitation doigts 7/10",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Résultats à confronter · doigts"
+          ]
+        },
+        {
+          "note": "œil directeur D",
+          "attendu": "lateralite",
+          "obtenu": "lateralite",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "rythmes mains et pieds reproduits",
+          "attendu": "rythme",
+          "obtenu": "rythme",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "latéralité droite / gauche",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Trame mixte · confirmer que ce passage concerne l’enfant"
+          ]
+        },
+        {
+          "note": "attention auditive 16/16 exemple imprimé",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Trame mixte · confirmer que ce passage concerne l’enfant"
+          ]
+        },
+        {
+          "note": "Prénom maintient la posture",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Trame mixte · confirmer que ce passage concerne l’enfant"
+          ]
+        },
+        {
+          "note": "Tonus de soutien :",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Trame mixte · confirmer que ce passage concerne l’enfant"
+          ]
+        }
+      ],
+      "redaction": [
+        {
+          "rubrique": "developpement",
+          "sources": "marche vers 13 mois selon mère",
+          "reference": "La mère situe la marche vers 13 mois.",
+          "texte": "Marche vers 13 mois selon mère.",
+          "alertes": [],
+          "indices": 4,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "entretien",
+          "sources": "durant l’entretien reste debout puis s’assoit",
+          "reference": "Durant l’entretien, l’enfant reste debout puis s’assoit.",
+          "texte": "Durant l’entretien reste debout puis s’assoit.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "puzzle",
+          "sources": "puzzle du corps procède par essais",
+          "reference": "L’enfant procède par essais pour réaliser le puzzle du corps.",
+          "texte": "Puzzle du corps procède par essais.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "dynamique",
+          "sources": "course bras fléchis",
+          "reference": "Lors de la course, les bras restent fléchis.",
+          "texte": "Course bras fléchis.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "ballon",
+          "sources": "lancer sac lesté 8/8 MD attrape balle au mur 3/8",
+          "reference": "De la main droite, l’enfant réussit 8/8 lancers du sac lesté. L’enfant attrape la balle au mur dans 3/8 essais.",
+          "texte": "Lancer sac lesté 8/8 main droite.\nAttrape balle au mur 3/8.",
+          "alertes": [],
+          "indices": 6,
+          "indices_absents": [],
+          "sources_citees": 2,
+          "total_sources": 2,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "graphisme",
+          "sources": "crayon MG poignet posé",
+          "reference": "Le crayon est tenu de la main gauche, le poignet posé.",
+          "texte": "Crayon main gauche poignet posé.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "lateralite",
+          "sources": "œil directeur D",
+          "reference": "L’œil directeur est le droit.",
+          "texte": "Œil directeur droit.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "orientation",
+          "sources": "D/G sur soi avec repère du bracelet",
+          "reference": "L’enfant s’aide de son bracelet pour repérer la droite et la gauche sur soi.",
+          "texte": "Droite et gauche sur soi avec repère du bracelet.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "rythme",
+          "sources": "rythmes mains et pieds reproduits",
+          "reference": "L’enfant reproduit les rythmes avec les mains et les pieds.",
+          "texte": "Rythmes mains et pieds reproduits.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        }
+      ]
+    },
+    "08-formulations-reservees": {
+      "classement": [
+        {
+          "note": "qui a rempli la grille de septembre ?",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Question, option ou texte à vérifier"
+          ]
+        },
+        {
+          "note": "pendant les tests demande souvent si c’est juste",
+          "attendu": "passation",
+          "obtenu": "revoir",
+          "correct": false,
+          "motifs": [
+            "Classement à préciser"
+          ]
+        },
+        {
+          "note": "pince fine mature ou immature à trancher",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Question, option ou texte à vérifier"
+          ]
+        },
+        {
+          "note": "à quatre pattes mains à plat",
+          "attendu": "dynamique",
+          "obtenu": "dynamique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "lacet à enfiler besoin de 2 démonstrations",
+          "attendu": "oculo",
+          "obtenu": "oculo",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "se tient sur 1 pied 4 secondes puis pose l’autre",
+          "attendu": "statique",
+          "obtenu": "statique",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "réception de la petite balle 2/6 bien mieux avec le gros ballon",
+          "attendu": "ballon",
+          "obtenu": "ballon",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "exemple imprimé de réussites 10/10",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Question, option ou texte à vérifier"
+          ]
+        },
+        {
+          "note": "depuis petit refuse les plats en sauce",
+          "attendu": "alimentation",
+          "obtenu": "revoir",
+          "correct": false,
+          "motifs": [
+            "Classement à préciser"
+          ]
+        },
+        {
+          "note": "naissance à 38 SA",
+          "attendu": "naissance",
+          "obtenu": "naissance",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "mets ses vêtements seul à la maison",
+          "attendu": "autonomie",
+          "obtenu": "revoir",
+          "correct": false,
+          "motifs": [
+            "Classement à préciser"
+          ]
+        },
+        {
+          "note": "vit chez sa mère en semaine",
+          "attendu": "famille",
+          "obtenu": "famille",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "ortho 1 fois par semaine depuis septembre",
+          "attendu": "soins",
+          "obtenu": "soins",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "a fait ses premiers pas à 14 mois",
+          "attendu": "developpement",
+          "obtenu": "developpement",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "la mère doit rester à côté du lit pour qu’il trouve le sommeil",
+          "attendu": "sommeil",
+          "obtenu": "sommeil",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "yeux fermés retrouve le bon doigt après contact",
+          "attendu": "gnosies",
+          "obtenu": "revoir",
+          "correct": false,
+          "motifs": [
+            "Classement à préciser"
+          ]
+        },
+        {
+          "note": "puzzle du corps terminé après aide pour les jambes",
+          "attendu": "puzzle",
+          "obtenu": "puzzle",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "repro des gestes complexes des mains difficile",
+          "attendu": "imitation",
+          "obtenu": "imitation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "le crayon glisse un peu dans la main",
+          "attendu": "graphisme",
+          "obtenu": "graphisme",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "ne se laisse pas mobiliser les épaules",
+          "attendu": "fond",
+          "obtenu": "revoir",
+          "correct": false,
+          "motifs": [
+            "Classement à préciser"
+          ]
+        },
+        {
+          "note": "aux poussées en arrière pose les mains derrière",
+          "attendu": "soutien",
+          "obtenu": "soutien",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "vise systématiquement de l’œil D au tube",
+          "attendu": "lateralite",
+          "obtenu": "revoir",
+          "correct": false,
+          "motifs": [
+            "Classement à préciser"
+          ]
+        },
+        {
+          "note": "sait où est sa gauche sur elle avec temps de réflexion",
+          "attendu": "orientation",
+          "obtenu": "orientation",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "pointage présent pour montrer ce qu’il veut",
+          "attendu": "communication",
+          "obtenu": "communication",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "invente une histoire pendant le jeu libre",
+          "attendu": "jeu",
+          "obtenu": "jeu",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "connait jours semaine sauf jeudi",
+          "attendu": "temps",
+          "obtenu": "temps",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "tape en décalage quand j’accélère le tempo",
+          "attendu": "rythme",
+          "obtenu": "rythme",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "épreuve attention auditive non passée ce jour",
+          "attendu": "attention",
+          "obtenu": "attention",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "tire la langue sur modèle",
+          "attendu": "bucco",
+          "obtenu": "bucco",
+          "correct": true,
+          "motifs": []
+        },
+        {
+          "note": "La marche sur ligne est précise",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true,
+          "motifs": [
+            "Trame mixte · confirmer que ce passage concerne l’enfant"
+          ]
+        }
+      ],
+      "redaction": [
+        {
+          "rubrique": "soins",
+          "sources": "ortho 1 fois par semaine depuis septembre",
+          "reference": "Un suivi orthophonique est rapporté à raison de 1 séance par semaine depuis septembre.",
+          "texte": "Ortho 1 fois par semaine depuis septembre.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "famille",
+          "sources": "vit chez sa mère en semaine",
+          "reference": "En semaine, l’enfant vit chez sa mère.",
+          "texte": "Vit chez sa mère en semaine.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "naissance",
+          "sources": "naissance à 38 SA",
+          "reference": "La naissance a lieu à 38 semaines d’aménorrhée.",
+          "texte": "Naissance à 38 SA.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "alimentation",
+          "sources": "depuis petit refuse les plats en sauce",
+          "reference": "Depuis la petite enfance, les plats en sauce sont refusés.",
+          "texte": "Depuis petit refuse les plats en sauce.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "sommeil",
+          "sources": "la mère doit rester à côté du lit pour qu’il trouve le sommeil",
+          "reference": "La mère reste près du lit jusqu’à l’endormissement de l’enfant.",
+          "texte": "La mère doit rester à côté du lit pour qu’il trouve le sommeil.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "developpement",
+          "sources": "a fait ses premiers pas à 14 mois",
+          "reference": "Les premiers pas ont eu lieu à 14 mois.",
+          "texte": "A fait ses premiers pas à 14 mois.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "autonomie",
+          "sources": "mets ses vêtements seul à la maison",
+          "reference": "À la maison, l’enfant met seul ses vêtements.",
+          "texte": "Mets ses vêtements seul à la maison.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "passation",
+          "sources": "pendant les tests demande souvent si c’est juste",
+          "reference": "Durant les épreuves, l’enfant demande fréquemment si la réponse est juste.",
+          "texte": "Pendant les tests demande souvent si c’est juste.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "fond",
+          "sources": "ne se laisse pas mobiliser les épaules",
+          "reference": "L’enfant ne se laisse pas mobiliser les épaules.",
+          "texte": "Ne se laisse pas mobiliser les épaules.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "soutien",
+          "sources": "aux poussées en arrière pose les mains derrière",
+          "reference": "En réponse aux poussées vers l’arrière, l’enfant pose les mains derrière le dos.",
+          "texte": "Aux poussées en arrière pose les mains derrière.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "puzzle",
+          "sources": "puzzle du corps terminé après aide pour les jambes",
+          "reference": "L’enfant termine le puzzle du corps après avoir été aidé pour placer les jambes.",
+          "texte": "Puzzle du corps terminé après aide pour les jambes.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "imitation",
+          "sources": "repro des gestes complexes des mains difficile",
+          "reference": "L’enfant rencontre des difficultés pour reproduire les gestes complexes des mains.",
+          "texte": "Repro des gestes complexes des mains difficile.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "gnosies",
+          "sources": "yeux fermés retrouve le bon doigt après contact",
+          "reference": "Les yeux fermés, l’enfant identifie le doigt touché.",
+          "texte": "Yeux fermés retrouve le bon doigt après contact.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "dynamique",
+          "sources": "à quatre pattes mains à plat",
+          "reference": "Lors du déplacement à quatre pattes, les mains sont posées à plat.",
+          "texte": "À quatre pattes mains à plat.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "statique",
+          "sources": "se tient sur 1 pied 4 secondes puis pose l’autre",
+          "reference": "L’enfant tient sur 1 pied durant 4 secondes avant de poser l’autre pied.",
+          "texte": "Se tient sur 1 pied 4 secondes puis pose l’autre.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "ballon",
+          "sources": "réception de la petite balle 2/6 bien mieux avec le gros ballon",
+          "reference": "L’enfant réceptionne la petite balle 2/6 fois et se montre plus à l’aise avec le gros ballon.",
+          "texte": "Réception de la petite balle 2/6 bien mieux avec le gros ballon.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "oculo",
+          "sources": "lacet à enfiler besoin de 2 démonstrations",
+          "reference": "Pour enfiler le lacet, l’enfant a besoin de 2 démonstrations.",
+          "texte": "Lacet à enfiler besoin de 2 démonstrations.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": true,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "graphisme",
+          "sources": "le crayon glisse un peu dans la main",
+          "reference": "Le crayon glisse légèrement dans la main de l’enfant.",
+          "texte": "Le crayon glisse un peu dans la main.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "bucco",
+          "sources": "tire la langue sur modèle",
+          "reference": "L’enfant tire la langue sur modèle.",
+          "texte": "Tire la langue sur modèle.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "lateralite",
+          "sources": "vise systématiquement de l’œil D au tube",
+          "reference": "L’enfant vise systématiquement avec l’œil droit dans le tube.",
+          "texte": "Vise systématiquement de l’œil D au tube.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [
+            "droit"
+          ],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "orientation",
+          "sources": "sait où est sa gauche sur elle avec temps de réflexion",
+          "reference": "L’enfant identifie sa gauche sur elle-même après un temps de réflexion.",
+          "texte": "Sait où est sa gauche sur elle avec temps de réflexion.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": true,
+          "abreviations": []
+        },
+        {
+          "rubrique": "temps",
+          "sources": "connait jours semaine sauf jeudi",
+          "reference": "L’enfant connaît les jours de la semaine à l’exception du jeudi.",
+          "texte": "Connait jours semaine sauf jeudi.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "rythme",
+          "sources": "tape en décalage quand j’accélère le tempo",
+          "reference": "Les frappes se décalent lorsque j’accélère le tempo.",
+          "texte": "Tape en décalage quand j’accélère le tempo.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "communication",
+          "sources": "pointage présent pour montrer ce qu’il veut",
+          "reference": "L’enfant utilise le pointage pour montrer ce qu’il souhaite.",
+          "texte": "Pointage présent pour montrer ce qu’il veut.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "attention",
+          "sources": "épreuve attention auditive non passée ce jour",
+          "reference": "L’épreuve d’attention auditive n’a pas été passée ce jour.",
+          "texte": "Épreuve attention auditive non passée ce jour.",
+          "alertes": [],
+          "indices": 3,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        },
+        {
+          "rubrique": "jeu",
+          "sources": "invente une histoire pendant le jeu libre",
+          "reference": "Durant le jeu libre, l’enfant invente une histoire.",
+          "texte": "Invente une histoire pendant le jeu libre.",
+          "alertes": [],
+          "indices": 2,
+          "indices_absents": [],
+          "sources_citees": 1,
+          "total_sources": 1,
+          "chiffres_ok": true,
+          "cotes_ok": true,
+          "avec_chiffres": false,
+          "avec_cotes": false,
+          "abreviations": []
+        }
+      ]
+    },
+    "dictee": {
+      "continu": [
+        {
+          "note": "À la maison il s’habille sans aide",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true
+        },
+        {
+          "note": "en séance il ferme les boutons lentement",
+          "attendu": "habillage",
+          "obtenu": "habillage",
+          "correct": true
+        },
+        {
+          "note": "Sur la ligne la marche avant est fluide",
+          "attendu": "dynamique",
+          "obtenu": "dynamique",
+          "correct": true
+        },
+        {
+          "note": "en revanche tenir sur un pied reste difficile",
+          "attendu": "statique",
+          "obtenu": "statique",
+          "correct": true
+        },
+        {
+          "note": "Quand il court les bras restent contre le corps",
+          "attendu": "dynamique",
+          "obtenu": "dynamique",
+          "correct": true
+        },
+        {
+          "note": "pour le ballon il le reçoit contre son ventre",
+          "attendu": "ballon",
+          "obtenu": "ballon",
+          "correct": true
+        },
+        {
+          "note": "Sa mère dit qu’il se réveille chaque nuit",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true
+        },
+        {
+          "note": "sa maîtresse dit que la copie est lente",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true
+        },
+        {
+          "note": "Il ne reconnaît pas sa droite sur lui",
+          "attendu": "orientation",
+          "obtenu": "orientation",
+          "correct": true
+        },
+        {
+          "note": "il préfère l’œil gauche pour viser",
+          "attendu": "lateralite",
+          "obtenu": "lateralite",
+          "correct": true
+        },
+        {
+          "note": "Je note une bonne opposition pouce index",
+          "attendu": "dexterite",
+          "obtenu": "dexterite",
+          "correct": true
+        },
+        {
+          "note": "puis pour le dessin du bonhomme il oublie les mains",
+          "attendu": "dessin",
+          "obtenu": "dessin",
+          "correct": true
+        },
+        {
+          "note": "Les poussées sur le tronc sont bien tolérées",
+          "attendu": "soutien",
+          "obtenu": "soutien",
+          "correct": true
+        },
+        {
+          "note": "sur les marionnettes les deux mains bougent ensemble",
+          "attendu": "action",
+          "obtenu": "action",
+          "correct": true
+        },
+        {
+          "note": "Pour attraper la balle il réussit 2 fois sur 8",
+          "attendu": "ballon",
+          "obtenu": "ballon",
+          "correct": true
+        },
+        {
+          "note": "pour les perles il vise juste",
+          "attendu": "oculo",
+          "obtenu": "oculo",
+          "correct": true
+        },
+        {
+          "note": "Les parents rapportent que la marche a débuté vers 15 mois",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true
+        },
+        {
+          "note": "aujourd’hui la marche sur les talons est possible",
+          "attendu": "dynamique",
+          "obtenu": "dynamique",
+          "correct": true
+        },
+        {
+          "note": "Sur le plan il s’est trompé 2 fois",
+          "attendu": "orientation",
+          "obtenu": "orientation",
+          "correct": true
+        },
+        {
+          "note": "il suit le rythme du métronome en marchant",
+          "attendu": "rythme",
+          "obtenu": "rythme",
+          "correct": true
+        },
+        {
+          "note": "Il faut reprendre cette question à la prochaine séance",
+          "attendu": "revoir",
+          "obtenu": "revoir",
+          "correct": true
+        },
+        {
+          "note": "il tient le crayon de la main gauche",
+          "attendu": "graphisme",
+          "obtenu": "graphisme",
+          "correct": true
+        },
+        {
+          "note": "Il montre le doigt touché sans se tromper",
+          "attendu": "gnosies",
+          "obtenu": "gnosies",
+          "correct": true
+        },
+        {
+          "note": "il imite les gestes des bras en miroir",
+          "attendu": "imitation",
+          "obtenu": "imitation",
+          "correct": true
+        }
+      ]
+    }
+  }
+}

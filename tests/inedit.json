@@ -1,0 +1,242 @@
+[
+ {
+  "source": 0,
+  "section": "revoir",
+  "note": "copie jugée lente en classe selon son père"
+ },
+ {
+  "source": 0,
+  "section": "motif",
+  "note": "demande de bilan du médecin pour maladresses dans les jeux de cour"
+ },
+ {
+  "source": 0,
+  "section": "revoir",
+  "note": "préciser le score avec la collègue ?"
+ },
+ {
+  "source": 0,
+  "section": "revoir",
+  "note": "le médecin évoque peut-être un trouble de l’écriture ?"
+ },
+ {
+  "source": 0,
+  "section": "soins",
+  "note": "suivi en orthophonie tous les jeudis"
+ },
+ {
+  "source": 1,
+  "section": "famille",
+  "note": "en garde alternée chez ses deux parents"
+ },
+ {
+  "source": 1,
+  "section": "naissance",
+  "note": "naissance par césarienne à 38 semaines"
+ },
+ {
+  "source": 1,
+  "section": "alimentation",
+  "note": "petits morceaux acceptés au repas depuis peu"
+ },
+ {
+  "source": 1,
+  "section": "sommeil",
+  "note": "sieste le week-end uniquement"
+ },
+ {
+  "source": 1,
+  "section": "sante",
+  "note": "plusieurs otites cet hiver"
+ },
+ {
+  "source": 1,
+  "section": "garde",
+  "note": "nounou jusqu’à la rentrée"
+ },
+ {
+  "source": 1,
+  "section": "developpement",
+  "note": "à quatre pattes vers 11 mois"
+ },
+ {
+  "source": 1,
+  "section": "proprete",
+  "note": "propreté acquise le jour, couche la nuit"
+ },
+ {
+  "source": 1,
+  "section": "sensoriel",
+  "note": "pleure au bruit de l’aspirateur selon le père"
+ },
+ {
+  "source": 1,
+  "section": "ecole",
+  "note": "la maîtresse précise que les lignes ne sont pas suivies"
+ },
+ {
+  "source": 1,
+  "section": "social",
+  "note": "joue avec les mêmes camarades en récréation"
+ },
+ {
+  "source": 1,
+  "section": "autonomie",
+  "note": "parents disent besoin d’aide pour les boutons du manteau"
+ },
+ {
+  "source": 1,
+  "section": "langage",
+  "note": "premières phrases à 3 ans"
+ },
+ {
+  "source": 1,
+  "section": "jeumaison",
+  "note": "à la maison aime les jeux de construction"
+ },
+ {
+  "source": 1,
+  "section": "entretien",
+  "note": "au cours de l’entretien garde les yeux tournés vers moi"
+ },
+ {
+  "source": 2,
+  "section": "revoir",
+  "note": "sa famille raconte un endormissement long"
+ },
+ {
+  "source": 2,
+  "section": "posture",
+  "note": "assis au sol, appuis sur les mains en arrière"
+ },
+ {
+  "source": 2,
+  "section": "passation",
+  "note": "préfère être debout à la table durant les épreuves"
+ },
+ {
+  "source": 2,
+  "section": "fond",
+  "note": "ballant des poignets plus ample à gauche"
+ },
+ {
+  "source": 2,
+  "section": "soutien",
+  "note": "résiste aux poussées latérales"
+ },
+ {
+  "source": 2,
+  "section": "action",
+  "note": "à l’épreuve des marionnettes ouvre la bouche"
+ },
+ {
+  "source": 2,
+  "section": "ballon",
+  "note": "réception à deux mains après rebond 4/6"
+ },
+ {
+  "source": 2,
+  "section": "dynamique",
+  "note": "se déplace sur la pointe des pieds bras écartés"
+ },
+ {
+  "source": 2,
+  "section": "statique",
+  "note": "station sur les pointes maintenue 5 secondes"
+ },
+ {
+  "source": 2,
+  "section": "habillage",
+  "note": "en séance ferme la fermeture éclair après démonstration"
+ },
+ {
+  "source": 2,
+  "section": "graphisme",
+  "note": "main droite pour tracer, feuille tenue à gauche"
+ },
+ {
+  "source": 2,
+  "section": "oculo",
+  "note": "enfilage de perles en 43 secondes"
+ },
+ {
+  "source": 2,
+  "section": "imitation",
+  "note": "reproduit les gestes des doigts en miroir"
+ },
+ {
+  "source": 2,
+  "section": "gnosies",
+  "note": "identifie au toucher le doigt stimulé"
+ },
+ {
+  "source": 2,
+  "section": "dexterite",
+  "note": "opposition pouce annulaire lente"
+ },
+ {
+  "source": 2,
+  "section": "orientation",
+  "note": "distingue la droite de la gauche sur autrui"
+ },
+ {
+  "source": 2,
+  "section": "lateralite",
+  "note": "préférence oculaire gauche au viseur"
+ },
+ {
+  "source": 3,
+  "section": "revoir",
+  "note": "parents disent que le vélo est acquis depuis peu"
+ },
+ {
+  "source": 3,
+  "section": "temps",
+  "note": "repères temporels non évalués ce jour"
+ },
+ {
+  "source": 3,
+  "section": "attention",
+  "note": "épreuve d’inhibition non proposée"
+ },
+ {
+  "source": 3,
+  "section": "rythme",
+  "note": "marche en suivant le métronome"
+ },
+ {
+  "source": 3,
+  "section": "dessin",
+  "note": "bonhomme avec un tronc et deux bras sans main"
+ },
+ {
+  "source": 3,
+  "section": "puzzle",
+  "note": "inverse les jambes dans le puzzle du corps"
+ },
+ {
+  "source": 3,
+  "section": "jeu",
+  "note": "en jeu libre invente un scénario avec des figurines"
+ },
+ {
+  "source": 3,
+  "section": "bucco",
+  "note": "tire la langue sur imitation"
+ },
+ {
+  "source": 3,
+  "section": "revoir",
+  "note": "je propose un suivi chaque semaine"
+ },
+ {
+  "source": 4,
+  "section": "revoir",
+  "note": "réussite de la visée 7/8"
+ },
+ {
+  "source": 4,
+  "section": "revoir",
+  "note": "pince mature ou immature"
+ }
+]

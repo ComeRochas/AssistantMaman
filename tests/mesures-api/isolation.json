@@ -1,0 +1,163 @@
+{
+ "defi1": {
+  "blocs": [
+   "La mère signale des réveils à 04 h.",
+   "Père rapporte endormissement paisible.\nMarche acquise vers 17 mois.\nPendant l’entretien joue en silence près de sa mère.\nDemande de bilan pour maladresse.",
+   "Les parents rapportent une marche à 12 mois.\nMarche sur les talons possible.",
+   "En classe ne finit pas ses copies.\nRéception de balle 5/8.",
+   "Sommeil agité"
+  ],
+  "envoi_anamnese": [
+   {
+    "id": 1,
+    "origine": "Anamnèse",
+    "texte": "Père rapporte endormissement paisible."
+   },
+   {
+    "id": 2,
+    "origine": "Anamnèse",
+    "texte": "Marche acquise vers 17 mois."
+   },
+   {
+    "id": 3,
+    "origine": "Anamnèse",
+    "texte": "Pendant l’entretien joue en silence près de sa mère."
+   },
+   {
+    "id": 4,
+    "origine": "Anamnèse",
+    "texte": "Demande de bilan pour maladresse."
+   }
+  ],
+  "classement": [
+   {
+    "section": "revoir",
+    "extrait": "La mère signale des réveils à 04 h.",
+    "source": 0
+   },
+   {
+    "section": "sommeil",
+    "extrait": "Père rapporte endormissement paisible.",
+    "source": 1
+   },
+   {
+    "section": "developpement",
+    "extrait": "Marche acquise vers 17 mois.",
+    "source": 1
+   },
+   {
+    "section": "entretien",
+    "extrait": "Pendant l’entretien joue en silence près de sa mère.",
+    "source": 1
+   },
+   {
+    "section": "motif",
+    "extrait": "Demande de bilan pour maladresse.",
+    "source": 1
+   },
+   {
+    "section": "revoir",
+    "extrait": "Les parents rapportent une marche à 12 mois.",
+    "source": 2
+   },
+   {
+    "section": "dynamique",
+    "extrait": "Marche sur les talons possible.",
+    "source": 2
+   },
+   {
+    "section": "revoir",
+    "extrait": "En classe ne finit pas ses copies.",
+    "source": 3
+   },
+   {
+    "section": "ballon",
+    "extrait": "Réception de balle 5/8.",
+    "source": 3
+   },
+   {
+    "section": "revoir",
+    "extrait": "Sommeil agité",
+    "source": 4
+   }
+  ]
+ },
+ "defi2": {
+  "blocs": [
+   "La mère signale une marche à 21 mois.",
+   "Père rapporte endormissement paisible.\nMarche acquise vers 17 mois.\nPendant l’entretien joue en silence près de sa mère.\nDemande de bilan pour maladresse.",
+   "S’endort vers 22 h selon le père.\nMarche sur les talons possible.",
+   "Réception de balle 6/8.",
+   "Sommeil correct"
+  ],
+  "envoi_anamnese": [
+   {
+    "id": 1,
+    "origine": "Anamnèse",
+    "texte": "Père rapporte endormissement paisible."
+   },
+   {
+    "id": 2,
+    "origine": "Anamnèse",
+    "texte": "Marche acquise vers 17 mois."
+   },
+   {
+    "id": 3,
+    "origine": "Anamnèse",
+    "texte": "Pendant l’entretien joue en silence près de sa mère."
+   },
+   {
+    "id": 4,
+    "origine": "Anamnèse",
+    "texte": "Demande de bilan pour maladresse."
+   }
+  ],
+  "classement": [
+   {
+    "section": "revoir",
+    "extrait": "La mère signale une marche à 21 mois.",
+    "source": 0
+   },
+   {
+    "section": "sommeil",
+    "extrait": "Père rapporte endormissement paisible.",
+    "source": 1
+   },
+   {
+    "section": "developpement",
+    "extrait": "Marche acquise vers 17 mois.",
+    "source": 1
+   },
+   {
+    "section": "entretien",
+    "extrait": "Pendant l’entretien joue en silence près de sa mère.",
+    "source": 1
+   },
+   {
+    "section": "motif",
+    "extrait": "Demande de bilan pour maladresse.",
+    "source": 1
+   },
+   {
+    "section": "revoir",
+    "extrait": "S’endort vers 22 h selon le père.",
+    "source": 2
+   },
+   {
+    "section": "dynamique",
+    "extrait": "Marche sur les talons possible.",
+    "source": 2
+   },
+   {
+    "section": "ballon",
+    "extrait": "Réception de balle 6/8.",
+    "source": 3
+   },
+   {
+    "section": "revoir",
+    "extrait": "Sommeil correct",
+    "source": 4
+   }
+  ]
+ }
+}

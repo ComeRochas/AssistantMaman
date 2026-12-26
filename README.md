@@ -1,1 +1,83 @@
-une interface pour symplifier la rédaction de bilans psychomoteurs
+# Plume · Bilans psychomoteurs
+
+Application de préparation et de relecture de bilans psychomoteurs. Le dépôt contient le code et des exemples fictifs. Ne jamais déposer une clé, un bilan nominatif ou un dossier de consultation sur GitHub.
+
+## Choisir une version
+
+| Version | Ouverture | Capacités |
+| --- | --- | --- |
+| Démonstration | Double-clic sur **Essayer-Plume.html** après extraction | Classement local, mise au propre sommaire, correction, export Word et sauvegarde. Sans Python et sans IA. |
+| Ordinateur avec API | Lanceur Mac ou Windows | Même interface, rédaction par modèle et vérifications complémentaires en Python, clé de session facultative. |
+| Site privé | URL délivrée au propriétaire | Traitement dans l’onglet en mode local. Relais API activable avec un secret serveur et authentification. |
+
+## Règle de l’anamnèse
+
+Les 16 rubriques du groupe Anamnèse ne peuvent recevoir que les extraits du bloc correspondant. Les deux ensembles de notes sont classés par des requêtes indépendantes et renumérotées. Le schéma des séances exclut les 16 rubriques. En sens inverse, la demande, les soins et les constats de l’entretien peuvent être classés à partir du bloc Anamnèse. La source est conservée. Le modèle rédige une sous-partie à la fois. Il ne voit ni les autres paragraphes ni le reste du dossier.
+
+Un extrait venu d’une autre zone ne peut pas être déplacé dans l’anamnèse par le menu. Si une information a été saisie au mauvais endroit, la déplacer dans le premier bloc sur la page Notes. Une retouche manuelle du document reste possible et relève de la signataire. Les extraits d’anamnèse se corrigent dans leur bloc source. Si une source est modifiée ou supprimée, la rédaction antérieure correspondante est archivée hors document. À la réouverture d’un fichier de première génération, vérifier l’ancien entretien et reclasser les notes. Ne pas supprimer l’ancien fichier avant d’avoir vérifié la migration.
+
+## Démarrage de la version Python
+
+1. Décompresser l’archive et garder le dossier entier. Installer [Python 3.10 ou ultérieur](https://www.python.org/downloads/) avec la prise en charge TLS. Sur macOS, si l’installation Python en propose un, exécuter le programme « Install Certificates.command » en cas d’erreur de certificat. Ne jamais désactiver la vérification TLS.
+2. Utiliser **Ouvrir.command** sur Mac ou **Ouvrir.bat** sur Windows. Sinon, dans un terminal ouvert dans le dossier Plume, exécuter la commande de la plateforme ci-dessous. Ne pas ouvrir directement static/index.html.
+3. À la demande de clé, Entrée seule permet de tester le mode local si aucune clé n’est déjà configurée. Pour activer l’API, saisir la clé dans le terminal. Elle reste dans le processus pour cette session. Un navigateur récent est nécessaire. L’adresse locale complète est affichée dans le terminal. En cas de port occupé, un autre port est choisi automatiquement.
+4. Garder la fenêtre du terminal ouverte. À la fin, sauvegarder, vérifier le téléchargement, fermer l’onglet puis arrêter le serveur avec Ctrl+C.
+
+    python3 app.py --cle        # macOS et Linux
+    py -3 app.py --cle          # Windows
+
+Aucune installation pip ou npm pour l’application. Le bouton **Dicter** utilise la reconnaissance locale quand le navigateur et son module de français la permettent. Si elle est indisponible, une aide indique la dictée du système. La confidentialité de cette dernière dépend de ses propres réglages. Les fiches papier sont dictées ou retranscrites par la praticienne. Plume ne lit pas directement les photos, les fichiers Word ni les PDF. Import de texte brut UTF-8 uniquement.
+
+## Premier essai
+
+- **Notes.** Cliquer sur « Essayer un exemple ». Le mode local est activé pour ce dossier. La zone Anamnèse est indépendante des notes libres, de Séance 1 et de Séance 2. L’onglet Trame impose une validation de chaque extrait. Les zones d’identité sont séparées des observations. Remplir en particulier le prénom et le nom si on souhaite qu’ils soient masqués lorsqu’ils réapparaissent dans les notes.
+- **Classement.** Examiner les lignes à vérifier. La mention interrogative de l’exemple peut être écartée. Utiliser le menu pour déplacer une observation et le bouton en forme d’œil pour retrouver l’original. Pour une note composite, placer le curseur à la séparation dans la fenêtre « Scinder », puis attribuer les deux extraits. Les données écartées restent consultables et récupérables.
+- **Bilan.** « Valider et rédiger » remplit les nouvelles rubriques. La version locale développe quelques abréviations et conserve l’essentiel du texte brut. L’option OpenAI produit une proposition rédigée. Utiliser les réglages pour l’activer si une clé est présente. Pour un dossier commencé hors ligne, l’étape Classement permet de relancer le tri avec OpenAI. Pour un paragraphe déjà créé, « Reformuler » compare les deux versions avant remplacement.
+- **Compléter.** « Ajouter une rubrique » permet d’insérer du texte libre dans l’ordre prévu. Pour une nouvelle rédaction avec le modèle, ajouter les observations dans le classement. Les conclusions intermédiaires, hypothèses, réflexes, objectifs de soin, orientations et annexe sont réservés à la praticienne. Ils sont repris tels qu’elle les fournit. La liste des tests doit être confirmée pour chaque enfant.
+- **Relire.** Déplier les sources de chaque paragraphe. Après modification manuelle, la liste des observations du paragraphe remplace les anciennes correspondances phrase par phrase. Revenir au classement est possible. Si les faits changent, l’ancienne rédaction reste à comparer. Si la dernière observation est retirée, vider le paragraphe restant ou décider explicitement de le conserver. Un texte vide relu est omis à l’export.
+- **Exporter.** Chaque rubrique doit être marquée relue. Les alertes sont des points de vigilance. Une intervention manuelle reste nécessaire. Le fichier Word est modifiable et l’impression permet de créer un PDF via le navigateur. Vérifier les en-têtes ajoutés par le navigateur lors de l’impression. Vérifier l’identité, la liste des tests, les bilans antérieurs, le motif, la cohérence de la synthèse, le projet de soin éventuel et la signature avant transmission.
+- **Sauvegarder.** Cliquer régulièrement sur « Sauvegarder ». Un fichier .plume chiffré est téléchargé, avec les notes, les textes et la version précédente disponible. Un nouveau téléchargement crée une copie. Utiliser « Ouvrir » pour la reprendre avec le même mot de passe. Sans sauvegarde, une actualisation, une fermeture ou une panne peut entraîner la perte du travail. Le mot de passe n’est pas récupérable. Une réouverture revient en mode local.
+
+## Traitement et sécurité
+
+Le service Python écoute uniquement sur 127.0.0.1. Il ne dispose ni d’un système de comptes ni d’une base de données. Le code de l’application n’écrit pas de journal clinique. Le serveur vérifie l’origine et un jeton de session. Le navigateur conserve les textes en mémoire. La sauvegarde utilise Web Crypto, AES-GCM et PBKDF2-SHA256 avec un sel et un vecteur d’initialisation aléatoires. Le minimum de 12 caractères ne remplace pas une phrase de passe forte et distincte. Le fichier Word, l’impression et les fichiers de test sont en clair. Éviter les postes partagés et les dossiers synchronisés non autorisés. Le système, les extensions de navigateur, les services de dictée et les logiciels de traitement de texte ont leurs propres politiques.
+
+Pour essayer l’IA, utiliser des informations fictives. Avant tout dossier réel, examiner les obligations du cabinet, le traitement des données de santé de mineurs, les destinataires, les contrats, les transferts, l’hébergement et la conservation. Le caractère local de l’interface et le masquage ne suffisent pas à établir la conformité. Plume ne pose pas de diagnostic, n’étalonne pas d’épreuve et ne décide pas d’un soin.
+
+En mode OpenAI, le classement envoie les extraits de toutes les zones de notes, même les passages de trame et les textes destinés à être écartés. La rédaction transmet seulement les observations validées de la sous-partie et leurs origines. La seconde lecture, activée par défaut, reçoit également le texte généré. Les champs d’identité ne sont pas envoyés en tant que tels. Avant ces envois, la version Python ou le navigateur sur le site masque certaines correspondances avec les nom et prénom renseignés, termes complémentaires, courriels, numéros français et dates numériques complètes. Ce filtre ne détecte pas toutes les variantes, les noms de tiers, les lieux, les adresses ou les indices indirects. Vérifier le texte prévisualisé et retirer les identifiants avant de confirmer. Le paramètre store est désactivé. Les journaux de surveillance du fournisseur peuvent néanmoins contenir des données pendant 30 jours par défaut, avec des exceptions. Aucune certification de conformité n’est revendiquée.
+
+## Configuration et appels
+
+Les modèles par défaut sont modifiables dans les variables d’environnement ou dans une copie locale du fichier .env.example nommée .env. Préférer la saisie temporaire via le terminal. Une clé inscrite dans .env est en clair sur le disque. Ne jamais la versionner. Les variables déjà exportées ont priorité. Si un modèle n’est pas disponible sur le compte, choisir un modèle compatible avec Responses, les sorties structurées strictes et l’effort de raisonnement utilisé.
+
+| Fonction | Modèle | Choix |
+| --- | --- | --- |
+| Classement | gpt-6.3-astra | Comparer les contextes proches, attribuer des extraits et relever les incertitudes. Lots de 85 unités au plus, effort moyen. |
+| Rédaction | gpt-6.2-sol | Un appel par sous-partie renseignée et non réservée, effort faible. Deux sous-parties au plus en parallèle. |
+| Seconde lecture | gpt-6.2-sol | Appel distinct et facultatif sur les phrases et leurs sources. Les deux appels peuvent commettre la même erreur. |
+
+Le nombre d’appels est indiqué avant confirmation. Réessai unique sur certaines indisponibilités temporaires. Aucun remplacement silencieux d’un modèle indisponible. Pour réduire le coût, il est possible de sélectionner Sol pour le tri via PLUME_TRI et de comparer les scores. La seconde lecture peut également être désactivée. Les mesures des appels réalisés sur données fictives sont détaillées dans [le relevé](tests/mesures-api/RESULTATS.md).
+
+### Pourquoi une étape de classement séparée
+
+Dans la première version, certains champs obligatoires pouvaient recevoir une formulation en l’absence de constat. La rédaction se faisait à partir de valeurs reformulées. Une erreur d’extraction devenait alors difficile à identifier. Ici le modèle propose une rubrique et une citation. Le programme récupère le texte de la source. Une omission, une citation introuvable, une ambiguïté ou un conflit détecté entraîne une demande de vérification. Un lot ne voit pas les autres lots. Les règles globales sur les doublons et quelques contradictions ne couvrent pas tous les cas.
+
+Chaque phrase générée référence les observations autorisées. Les identifiants inconnus bloquent le paragraphe. Des règles signalent notamment les nombres modifiés, quelques différences de côté, de personne et d’unité, les négations et certaines interprétations. Une référence valide ne prouve pas qu’une phrase est exacte.
+
+## Construire le site
+
+    python3 web/construire.py dist/server
+    python3 web/construire.py . --offline
+
+La première commande assemble le Worker ES module dans dist/server/index.js. La seconde reconstruit Essayer-Plume.html. Les rôles, les exemples et les schémas viennent de Python. La version web exécute ses contrôles lexicaux dans le navigateur, avec des règles plus courtes pour la rédaction. Comparer les résultats avant de changer de version. Les relevés d’API proviennent de la version Python. Le site appelle uniquement le relais de même origine après aperçu et confirmation. Les données d’identité et les exports restent dans le navigateur. Les requêtes confirmées ne contiennent que les textes prétraités, leur origine, les paramètres de la tâche et, si nécessaire, les phrases à contrôler.
+
+Le Worker est prévu pour un site privé avec authentification ChatGPT. Le relais utilise l’identité fournie par la plateforme et le secret serveur OPENAI_API_KEY. Ne pas déployer sur un serveur qui relaie un en-tête d’identité fourni par l’appelant. Ne pas servir app.py sur Internet. GitHub Pages peut seulement servir la démonstration autonome sans IA. Les modifications de cette branche ne déploient pas automatiquement le site privé.
+
+## Tests et sources
+
+Consulter **tests/README.md** pour les commandes, les mesures et leurs dénominateurs. **docs/Plan.md** décrit le périmètre des rubriques. Les 49 profils de style et leurs exemples fictifs sont dans **style.py**.
+
+- [Catalogue des modèles OpenAI](https://developers.openai.com/api/docs/models) et [guide de sélection](https://developers.openai.com/api/docs/guides/model-selection)
+- [Sorties structurées](https://developers.openai.com/api/docs/guides/structured-outputs) et [traitement des données par l’API](https://developers.openai.com/api/docs/guides/your-data)
+- [Reconnaissance locale du navigateur](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/processLocally)
+- [Guide HAS et CNIL sur les usages de l’IA en contexte de soins](https://www.cnil.fr/sites/default/files/2026-11/guide_ia_en_contexte_de_soin.pdf)

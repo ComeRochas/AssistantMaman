@@ -1,0 +1,50 @@
+"""Construit le site ou la démonstration autonome, sans dépendance et sans secret."""
+from pathlib import Path
+import base64, json, re, sys, io, zipfile
+WEB=Path(__file__).resolve().parent
+BASE=WEB.parent
+sys.path.insert(0,str(BASE))
+from trame import PLAN, INDICES, RUBRIQUES, SOURCES, MANUEL
+from classement import CONSIGNES, DIRECTIVES, TRI, TRI_SEANCES, MOTIFS, HORS, PRIORITES, RISK, PROTEGE, PREFERENCE, NON_PASSE
+from redaction import STYLE, AUDIT, VERIF, ABREV
+from style import GUIDES, consigne
+from word import docx
+from vigilance import MOTIFS_SEMANTIQUES
+def js(v):
+    return json.dumps(v,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+def read(name):
+    return (BASE/name).read_text(encoding='utf-8')
+def assemble(target,offline=False):
+    target=Path(target)
+    target.mkdir(exist_ok=True,parents=True)
+    with zipfile.ZipFile(io.BytesIO(docx({},{"motif":"EXEMPLE"}))) as z:
+        pieces={name:z.read(name).decode() for name in z.namelist()}
+    pieces["word/document.xml"]=re.sub('<w:body>.*?<w:sectPr>','<w:body>PLUMEBODY<w:sectPr>',pieces["word/document.xml"],flags=re.S)
+    plan=dict(plan=PLAN,sources=SOURCES,web=True,offline=offline,ready=False,models=dict(sort="gpt-6.3-astra",write="gpt-6.2-sol",audit="gpt-6.2-sol"))
+    rules=dict(vigilance=MOTIFS_SEMANTIQUES,indices={k:v.pattern for k,v in INDICES.items()},priorites=PRIORITES,
+               motifs=MOTIFS,hors=HORS,abrev=ABREV,risk=RISK.pattern,protege=PROTEGE.pattern,
+               pref=PREFERENCE.pattern,absent=NON_PASSE.pattern,word=pieces)
+    ui=read('static/plume.js')
+    ui=ui[:ui.index('async function post(')]+ui[ui.index('function modal('):]
+    ui=ui.replace("initialiser(await (await fetch('/api/config')).json())","initialiser(await demarrer())")
+    ui=ui.replace("Plume ne peut pas joindre son serveur local. Rouvrez l’application avec le lanceur.","Ouverture impossible. Vérifiez la connexion puis rechargez cette page.")
+    if offline:ui=ui.replace("Essais sur cas fictifs uniquement. Sauvegardez le dossier avant de fermer la page.","Mode hors ligne. Pour activer l’IA, ouvrez Plume par le lanceur.")
+    script="const WEBPLAN="+js(plan)+", WEBREGLES="+js(rules)+", HORS_LIGNE="+js(offline)+"\n"
+    for src in [read('static/lib.js'),read('static/etat.js'),read('web/navigateur.js'),ui]:
+        script+='\n'+re.sub(r'^(?:import .*|export \{.*\}|export )', '', src,flags=re.M)+'\n'
+    html=read('static/index.html')
+    html=html.replace('<link rel="stylesheet" href="/plume.css">','<style>'+read('static/plume.css')+'</style>')
+    html=html.replace('<script type="module" src="/plume.js"></script>','<script type="module">'+script+'</script>' if offline else '<script type="module" src="/plume.js"></script>')
+    for name in ["plume.svg","carnet.svg"]:
+        data='data:image/svg+xml;base64,'+base64.b64encode((BASE/'static'/name).read_bytes()).decode()
+        html=html.replace('/'+name,data)
+        script=script.replace('/'+name,data)
+    if offline:
+        (target/'Essayer-Plume.html').write_text(html,encoding="utf-8")
+        return
+    ia=dict(sort=[CONSIGNES+DIRECTIVES[False],CONSIGNES+DIRECTIVES[True]],schemas=[TRI_SEANCES,TRI],
+            write={k:STYLE+consigne(k) for k in GUIDES},audit=AUDIT,verif=VERIF,plan=plan)
+    worker='const HTML='+js(html)+', SCRIPT='+js(script)+', IA='+js(ia)+'\n'+read('web/serveur.js')
+    (target/'index.js').write_text(worker,encoding="utf-8")
+if __name__=="__main__":
+    assemble(sys.argv[1] if len(sys.argv)>1 else str(BASE/'dist/server'),'--offline' in sys.argv)
