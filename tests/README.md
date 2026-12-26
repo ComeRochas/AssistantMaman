@@ -1,3 +1,9 @@
+## Version 3
+
+La commande `node --test tests/*.test.js` inclut les cas de reprise des titres, la séparation entre les sources, les options ambiguës, les trames, la pagination, les offsets du fichier PDF et l’absence de signature du brouillon. Reconstruire la démonstration après intervention sur le code web avec `python3 web/construire.py . --offline`.
+
+Les relevés historiques sous mesures-api correspondent au moteur V2. Aucun bilan réel ni résultat individuel sur dossier réel n’est inclus dans le dépôt. Les cas de test de reprise sont fictifs.
+
 # Mesurer le classement et la rédaction séparément
 
 ## Contenu

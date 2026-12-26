@@ -7,7 +7,7 @@ sys.path.insert(0,str(BASE))
 from trame import PLAN, INDICES, RUBRIQUES, SOURCES, MANUEL
 from classement import CONSIGNES, DIRECTIVES, TRI, TRI_SEANCES, MOTIFS, HORS, PRIORITES, RISK, PROTEGE, PREFERENCE, NON_PASSE
 from redaction import STYLE, AUDIT, VERIF, ABREV
-from style import GUIDES, consigne
+from style import GUIDES, consigne, REVISION
 from word import docx
 from vigilance import MOTIFS_SEMANTIQUES
 def js(v):
@@ -30,7 +30,7 @@ def assemble(target,offline=False):
     ui=ui.replace("Plume ne peut pas joindre son serveur local. Rouvrez l’application avec le lanceur.","Ouverture impossible. Vérifiez la connexion puis rechargez cette page.")
     if offline:ui=ui.replace("Essais sur cas fictifs uniquement. Sauvegardez le dossier avant de fermer la page.","Mode hors ligne. Pour activer l’IA, ouvrez Plume par le lanceur.")
     script="const WEBPLAN="+js(plan)+", WEBREGLES="+js(rules)+", HORS_LIGNE="+js(offline)+"\n"
-    for src in [read('static/lib.js'),read('static/etat.js'),read('web/navigateur.js'),ui]:
+    for src in [read('static/lib.js'),read('static/etat.js'),read('static/polices.js'),read('static/reprise.js'),read('static/pdf.js'),read('web/navigateur.js'),ui]:
         script+='\n'+re.sub(r'^(?:import .*|export \{.*\}|export )', '', src,flags=re.M)+'\n'
     html=read('static/index.html')
     html=html.replace('<link rel="stylesheet" href="/plume.css">','<style>'+read('static/plume.css')+'</style>')
@@ -43,7 +43,7 @@ def assemble(target,offline=False):
         (target/'Essayer-Plume.html').write_text(html,encoding="utf-8")
         return
     ia=dict(sort=[CONSIGNES+DIRECTIVES[False],CONSIGNES+DIRECTIVES[True]],schemas=[TRI_SEANCES,TRI],
-            write={k:STYLE+consigne(k) for k in GUIDES},audit=AUDIT,verif=VERIF,plan=plan)
+            revision=REVISION,write={k:STYLE+consigne(k) for k in GUIDES},audit=AUDIT,verif=VERIF,plan=plan)
     worker='const HTML='+js(html)+', SCRIPT='+js(script)+', IA='+js(ia)+'\n'+read('web/serveur.js')
     (target/'index.js').write_text(worker,encoding="utf-8")
 if __name__=="__main__":

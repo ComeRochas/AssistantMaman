@@ -1,4 +1,19 @@
-PLUME 2  •  Bilans psychomoteurs
+PLUME 3  •  Bilans psychomoteurs
+
+UTILISATION SUR LE SITE PRIVÉ
+
+Utilisez le lien personnel du site et le compte autorisé. Aucune clé à
+saisir. Vérifiez le mode en haut de la page. « OpenAI activé » indique
+que le site a reçu sa configuration. La disponibilité des crédits
+se vérifie à part. L’exemple et les dossiers rouverts démarrent en mode local.
+
+Après avoir collé un texte avec titres, cliquez sur Classer mes notes
+et gardez « Reprendre les titres du document » coché. Vérifiez le classement.
+« Conserver le texte » garde les formulations et ne coûte rien.
+« Réviser avec l’IA » demande une révision légère sur le site configuré.
+Les paragraphes déjà créés restent disponibles. Utilisez Reformuler pour
+en reprendre un seul. Exporter en PDF donne un brouillon non signé tant
+que toutes les rubriques ne sont pas marquées relues.
 
 ESSAI SANS INSTALLATION
 
@@ -26,7 +41,7 @@ Placez les notes de l’entretien parental dans Anamnèse. Mettez les
 observations de séance dans les zones du dessous. Seul le premier bloc
 peut servir à la rédaction automatique de l’anamnèse.
 Pour reprendre votre travail, sauvegardez un fichier .plume avant de fermer
-l’onglet. Le mot de passe n’est pas récupérable. Les documents Word sont
+l’onglet. Le mot de passe n’est pas récupérable. Les documents Word et PDF sont
 en clair. Vérifiez les sources, les chiffres et les réponses à la relecture.
 
 Utilisez des données fictives en attendant la validation du cadre de

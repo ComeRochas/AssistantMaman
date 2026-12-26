@@ -192,3 +192,7 @@ dialog .topline .icon{border:none}
 #interimA{color:var(--mute);font-style:italic}
 textarea[readonly].grow{background:#f7faf8}
 @media(max-width:600px){.noteStack .pad,.parents .topline{padding:12px 15px}.parents .topline{padding-bottom:0}.hint{margin-inline:15px}.noteStack .inputtools{padding:7px}.parents .origin{font-size:12px}.noteStack .inputtools span[id^=counter]{font-size:12px}.tabs{gap:0}.observations .tabs button{padding-inline:7px}}
+.dock .wrap{flex-wrap:wrap;row-gap:6px;padding:8px 0}
+.dock button{flex-shrink:0}
+.document .archives{margin:18px 0;line-height:1.55}
+@media (max-width:740px){.dock .wrap{gap:5px}.dock .wrap button{padding:9px;font-size:13px}.dock .wrap button[data-act=print]{display:none}.dock .wrap #relus,.dock .wrap .tiny{font-size:12px}.dock .wrap .tiny{display:none}main:has(.dock){padding-bottom:144px}}

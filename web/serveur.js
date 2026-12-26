@@ -24,7 +24,7 @@ function preparerRequete(p){
     input={rubrique:items[section].label,notes:donnees}
     if(task==='write'){
       schema=obj({phrases:list(obj({texte:{type:'string'},ids:list({type:'string',enum:ids})}))})
-      instructions=IA.write[section]
+      instructions=p.reprise===true?IA.revision:IA.write[section]
     }else{
       if(!Array.isArray(phrases)||!phrases.length||phrases.some(y=>typeof y.texte!=='string'||!y.ids?.length||!y.ids.every(id=>ids.includes(id))))throw Error()
       input.phrases=phrases.map(({texte,ids})=>({texte,ids}))
@@ -54,7 +54,13 @@ export default {async fetch(req,env){
   try{
     const res=await fetch('https://api.openai.com/v1/responses',{method:'POST',redirect:'error',
       headers:{'Authorization':'Bearer '+env.OPENAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify(payload)})
-    if(!res.ok)return fail(res.status===429?'Quota ou débit dépassé. Réessayez plus tard.':'Service OpenAI indisponible. Vérifiez la configuration.',502)
+    if(res.status===429){
+      const raison=await res.json().catch(()=>({}))
+      if(['insufficient_quota','credit_balance_exhausted'].some(c=>[raison?.error?.code,raison?.error?.type].includes(c)))
+        return fail('Crédit API épuisé. Le propriétaire du site peut recharger le compte OpenAI. Le mode local reste disponible.',402)
+      return fail('Débit temporairement dépassé. Réessayez dans quelques instants.',429)
+    }
+    if(!res.ok)return fail('Service OpenAI indisponible. Vérifiez la configuration.',502)
     const result=await res.json()
     if(result.status!=='completed')throw Error()
     const texte=result.output.filter(t=>t.type==='message').flatMap(t=>t.content).filter(x=>x.type==='output_text').map(x=>x.text).join('')

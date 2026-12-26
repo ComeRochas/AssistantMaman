@@ -17,6 +17,7 @@ from word import docx
 
 STATIC = Path(__file__).parent / "static"
 MIME = {"/": "text/html", "/plume.css": "text/css", "/plume.js": "text/javascript",
+        "/polices.js": "text/javascript", "/pdf.js": "text/javascript", "/reprise.js": "text/javascript",
         "/etat.js": "text/javascript", "/lib.js": "text/javascript", "/carnet.svg": "image/svg+xml", "/plume.svg": "image/svg+xml"}
 LIMIT = 5 * 1024 * 1024
 TOKEN = secrets.token_urlsafe(32)
