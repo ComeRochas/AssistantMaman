@@ -1,3 +1,4 @@
+import {modeleWord} from './modele.js'
 import {sansAnnexe} from './annexe.js'
 // Les repères ne contiennent ni valeurs d'exemple ni contenu clinique.
 // Lire la hiérarchie AVANT d'appliquer un tri sémantique à des lignes isolées.
@@ -34,7 +35,7 @@ export function planCabinet(plan){
   const ordre=Object.keys(nomsCabinet)
   if(ana)ana.items.sort((a,b)=>ordre.indexOf(a.id)-ordre.indexOf(b.id))
   for(const g of copie){
-    const nom=groupesCabinet[g.items[0]?.id]
+    const nom=modeleWord.groupes[g.items[0]?.id]||groupesCabinet[g.items[0]?.id]
     if(nom)g.title=nom
   }
   return copie.filter(g=>g.items.length)
@@ -62,6 +63,7 @@ export function analyserBilan(blocks,rubriques){
   const cle=s=>formeCabinet(s).replaceAll(' ','')
   for(const r of Object.values(rubriques))if(!r.id.startsWith('retenir_'))index.set(cle(r.label),r.id)
   for(const [k,s] of [...Object.entries(groupesCabinet),...Object.entries(nomsCabinet)])index.set(cle(s),k)
+  for(const [k,t] of [...Object.entries(modeleWord.groupes),...Object.entries(modeleWord.titres)])index.set(cle(t),k)
   for(const [s,k] of Object.entries(communes))index.set(s,k)
   // Un intertitre de groupe seul ne doit pas créer de contenu ni doubler son sous-titre.
   index.set('principesdubilanpsychomoteur','noticeImportee')
@@ -74,7 +76,7 @@ export function analyserBilan(blocks,rubriques){
     if(source===4)issue='Trame à confirmer'
     if(/[?]|_{2,}|\.{3}|\b(?:à vérifier|à confirmer|ou non|à compléter|prénom)\b/i.test(brut))issue='Extrait à vérifier'
     if(id==='revoir'&&!issue)issue='Passage sans rubrique ou hors anamnèse'
-    if(rubriques[id]?.manual)issue='Texte de la praticienne à confirmer'
+    if(rubriques[id]?.manual||id.startsWith('retenir_'))issue='Texte de la praticienne à confirmer'
     const unit=rows.length+1
     rows.push({id:'n'+unit,unit,text:brut,quote:brut,source,issue,role,section:issue?'revoir':id,suggested:id,originalSection:id})
   }
@@ -83,12 +85,24 @@ export function analyserBilan(blocks,rubriques){
     if(!b.trim())return
     const lignes=b.split(/\r?\n/),segs=[]
     let segment={k:null,lines:[]}
+    let recap='revoir'
+    const resumes={fond:'tonus',corps:'corps',posture:'global',dexterite:'fin',espace:'espace',temps:'temps'}
     const fin=()=>{if(segment.lines.length||segment.titre)segs.push(segment)}
     for(const ligne of lignes){
       const t=ligne.trim(),pos=t.indexOf(':'),debut=pos>=0?t.slice(0,pos):t
-      const rubrique=cle(debut)==='anamnese'?'intro':index.get(cle(debut))
+      const retient=cle(debut)==='cequelonretient'
+      const rubrique=retient?recap:cle(debut)==='anamnese'?'intro':index.get(cle(debut))
+      if(!retient&&rubrique){
+        const g=Object.keys(modeleWord.groupes).find(k=>cle(modeleWord.groupes[k])===cle(debut))
+        if(g)recap=resumes[g]?'retenir_'+resumes[g]:'revoir'
+        else if(rubrique!=='orientation'&&rubrique!=='rythme'){
+          const blocs={tonus:'fond soutien action',corps:'corps dessin puzzle imitation postures gnosies',global:'posture dynamique statique ballon dissociation reflexes',fin:'dexterite oculo graphisme habillage bucco',espace:'espace',temps:'temps'}
+          const d=Object.keys(blocs).find(o=>blocs[o].split(' ').includes(rubrique))
+          recap=d?'retenir_'+d:'revoir'
+        }
+      }
       const majuscules=/^[\p{Lu}]{3}/u.test(t)
-      if(rubrique&&(pos>=0||majuscules||rubrique==='intro'||rubriques[rubrique]?.anamnese)){
+      if(rubrique&&(retient||pos>=0||majuscules||rubrique==='intro'||rubriques[rubrique]?.anamnese)){
         fin();segment={k:rubrique,titre:debut.trim(),lines:[],colon:pos>=0}
         if(pos>=0&&t.slice(pos+1).trim())segment.lines.push(ligne.slice(ligne.indexOf(':')+1))
         meta.nombre++
@@ -106,6 +120,7 @@ export function analyserBilan(blocks,rubriques){
         for(const x of parts)ajouter(x,'revoir',source)
         continue
       }
+      if(parts[0]&&modeleWord.defs[id]&&cle(parts[0])===cle(modeleWord.defs[id]))meta.defs[id]=texteNet(parts.shift())
       const def=parts[0]&&/^(c.est l.etat |il correspond |capacite |aptitude |ensemble des? |coordination de la motricite )/.test(formeCabinet(parts[0]))
       if(def&&source!==4&&['fond','soutien','action','dynamique','statique','ballon','dissociation','oculo','lateralite','temps','espace'].includes(id)){
         meta.defs[id]=texteNet(parts.shift())

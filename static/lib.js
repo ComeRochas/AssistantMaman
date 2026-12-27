@@ -1,4 +1,5 @@
 const paths={
+  history:'M3 11a9 9 0 1 1 2.4 7.1M3 5v6h6m3-4v5l3 2',
   add:'M12 5v14M5 12h14', close:'M6 6l12 12M6 18L18 6', next:'M4 12h16m-6-6 6 6-6 6',
   back:'M20 12H4m6-6-6 6 6 6', check:'M4 12l5 5L20 6',
   mic:'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 10v2a7 7 0 1 0 14 0v-2M12 19v3M9 22h6',

@@ -59,3 +59,39 @@ test('les deux appels de tri ont des schémas de destination distincts',async()=
     assert.ok(labels[0].includes('sommeil')&&!labels[1].includes('sommeil'))
   }finally{globalThis.fetch=avant}
 })
+test('Le cabinet et le périmètre des versions locales dépendent de la session',async()=>{
+  const cfg=async id=>(await app.fetch(new Request(url+'/api/config',{headers:id?{'oai-authenticated-user-id':id}:{}}),fake)).json()
+  const visite=await cfg(),a=await cfg('a'),b=await cfg('b')
+  assert.equal(visite.ready,false)
+  assert.deepEqual(visite.cabinet,{})
+  assert.equal(a.ready,true);assert.match(a.espace,/^[a-f0-9]{64}$/)
+  assert.notEqual(a.espace,b.espace)
+  assert.equal(a.espace,(await cfg('a')).espace)
+  if(a.cabinet.lignes){
+    assert.equal(a.cabinet.lignes.length,7)
+    for(const chemin of ['/','/plume.js']){
+      const page=await (await app.fetch(new Request(url+chemin),fake)).text()
+      assert.ok(!page.includes(a.cabinet.lignes[0][0]))
+    }
+  }
+})
+test('La reformulation web emploie la consigne de la conclusion choisie et ne rédige pas la synthèse',async t=>{
+  const original=globalThis.fetch
+  t.after(()=>{globalThis.fetch=original})
+  const appels=[]
+  globalThis.fetch=async (u,r)=>{
+    const payload=JSON.parse(r.body)
+    appels.push(payload)
+    return Response.json({status:'completed',output:[{type:'message',content:[{type:'output_text',text:'{"phrases":[{"texte":"[SUJET] réussit.","ids":["r1"]}]}'}]}]})
+  }
+  const demande={task:'write',section:'retenir_temps',confirmed:true,notes:[{id:'r1',texte:'[SUJET] réussit.',origine:'Ajout de la praticienne'}]}
+  const res=await app.fetch(req(demande),fake)
+  assert.equal(res.status,200)
+  assert.equal((await res.json()).phrases[0].texte,'[SUJET] réussit.')
+  assert.match(appels[0].instructions,/repères temporels et le rythme/)
+  assert.match(appels[0].instructions,/aucune nouvelle conclusion/)
+  assert.match(appels[0].instructions,/\[SUJET\]/)
+  assert.equal(appels[0].store,false)
+  assert.equal((await app.fetch(req({...demande,section:'synthese'}),fake)).status,422)
+  assert.equal(appels.length,1)
+})

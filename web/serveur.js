@@ -1,4 +1,4 @@
-// Le site privé conserve le dossier dans l’onglet. Seuls les extraits confirmés
+// Le navigateur gère les versions locales. Seuls les extraits confirmés
 // passent par ce relais authentifié. Aucun stockage applicatif.
 const headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff',
   'Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"}
@@ -39,7 +39,10 @@ export default {async fetch(req,env){
   const url=new URL(req.url)
   const visiteur=req.headers.get('oai-authenticated-user-id')
   if(req.method==='GET'){
-    if(url.pathname==='/api/config')return json({ready:Boolean(visiteur&&env.OPENAI_API_KEY)})
+    if(url.pathname==='/api/config'){
+      const espace=visiteur?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('plume:'+visiteur))),x=>x.toString(16).padStart(2,'0')).join(''):'apercu'
+      return json({ready:Boolean(visiteur&&env.OPENAI_API_KEY),espace,cabinet:visiteur?IA.cabinet:{}})
+    }
     if(url.pathname==='/'||url.pathname==='/plume.js')return new Response(url.pathname==='/'?HTML:SCRIPT,{headers:{...headers,'Content-Type':url.pathname==='/'?'text/html; charset=utf-8':'text/javascript; charset=utf-8'}})
   }
   if(req.method!=='POST'||url.pathname!=='/api/ia')return fail('Adresse inconnue.',404)

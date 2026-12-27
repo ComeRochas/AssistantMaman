@@ -15,7 +15,7 @@ from classement import classer, decouper, TRI
 from redaction import rediger
 from openai_api import masquer, request_payload, decode, Erreur
 from trame import PLAN, MANUEL, RUBRIQUES
-from word import docx
+from word import docx, CABINET
 import evaluer
 
 
@@ -44,7 +44,7 @@ class Tri(unittest.TestCase):
         return [r["section"] for r in classer(blocs(s))]
 
     def test_ordre(self):
-        self.assertEqual(len(RUBRIQUES),57)
+        self.assertEqual(len(RUBRIQUES),59)
         self.assertTrue({"projet","synthese","orientations"}.issubset(MANUEL))
         self.assertFalse({"principes","epreuves"}.intersection(RUBRIQUES))
         self.assertEqual(list(RUBRIQUES),[r["id"] for g in PLAN for r in g["items"]])
@@ -195,7 +195,7 @@ class Redaction(unittest.TestCase):
             for filename in doc.namelist():ET.fromstring(doc.read(filename))
             t="".join(ET.fromstring(doc.read("word/document.xml")).itertext())
             self.assertIn("A & B",t)
-            self.assertIn("Une signature",t)
+            self.assertIn(CABINET.get("signature","Une signature").splitlines()[0],t)
             self.assertNotIn("SECRET",t)
             self.assertNotIn("NE PAS",t)
             self.assertNotIn("Tonus",t)

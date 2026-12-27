@@ -1,13 +1,13 @@
-PLUME 5  •  Bilans psychomoteurs
+PLUME 6  •  Bilans psychomoteurs
 
 UTILISATION SUR LE SITE PRIVÉ
 
 Utilisez le lien personnel du site et le compte autorisé. Aucune clé à
 saisir. Vérifiez le mode en haut de la page. « OpenAI activé » indique
 que le site a reçu sa configuration. La disponibilité des crédits
-se vérifie à part. L’exemple et les dossiers rouverts démarrent en mode local.
+se vérifie à part. L’exemple et les fichiers .plume rouverts démarrent en mode local.
 
-Pour une dictée, gardez les notes de l’entretien dans Anamnèse et les
+Renseignez le prénom avant de classer. Pour une dictée, gardez les notes de l’entretien dans Anamnèse et les
 autres observations dans Notes libres. Aucun besoin de passer à la ligne.
 Cliquez sur Classer mes notes. Vérifiez le contenu avant envoi.
 Les notes à vérifier suivent l’ordre du bilan. Celles sans proposition
@@ -28,8 +28,24 @@ et cochez « Reprendre les titres du document ». Vérifiez le classement.
 Les paragraphes déjà créés restent disponibles. Utilisez Reformuler pour
 en reprendre un seul. Exporter en PDF donne un brouillon non signé tant
 que toutes les rubriques ne sont pas marquées relues. La page des principes
-est automatiquement ajoutée à la fin. Vérifiez que ses huit épreuves
+est automatiquement ajoutée à la fin. Vérifiez que ses treize épreuves
 correspondent au dossier. Le bouton Exporter en PDF reproduit le modèle.
+
+RELECTURE ET HISTORIQUE
+
+Dans Bilan, pincez le document à deux doigts ou utilisez − et +.
+Cliquez sur le pourcentage pour revenir à 100 %. Reformuler utilise les
+observations de la rubrique, y compris pour « Ce que l’on retient ».
+Vous pouvez annuler l’attente ou conserver votre texte après comparaison.
+
+Historique, en haut de la page, donne accès aux dix dernières versions.
+Choisissez le prénom, l’étape et l’heure. Les textes sont actualisés
+pendant la saisie. Attendez la mention « Enregistré dans ce navigateur »
+avant de fermer. Vous pouvez modifier une ancienne version sans l’écraser.
+Ces versions restent dans le même navigateur et la même session. Sur un
+poste partagé, désactivez la fonction dans Réglages et supprimez les copies
+existantes depuis Historique. Une personne utilisant la même session peut
+les lire. Un nettoyage du navigateur peut supprimer les versions.
 
 ESSAI SANS INSTALLATION
 
@@ -56,10 +72,10 @@ CONSIGNES
 Placez les notes de l’entretien parental dans Anamnèse. Mettez les
 observations de séance dans les zones du dessous. Seul le premier bloc
 peut servir à la rédaction automatique de l’anamnèse.
-Pour reprendre votre travail, sauvegardez un fichier .plume avant de fermer
-l’onglet. Le mot de passe n’est pas récupérable. Les documents Word et PDF sont
+Pour changer de navigateur ou conserver une copie indépendante,
+choisissez Sauvegarder et gardez le fichier .plume. Le mot de passe n’est pas récupérable. Les documents Word et PDF sont
 en clair. Vérifiez les sources, les chiffres et les réponses à la relecture.
 
 Utilisez des données fictives en attendant la validation du cadre de
-traitement. Le guide PDF est fourni à part. La documentation technique
+traitement. La documentation technique
 et les relevés d’essais sont dans README.md et tests/mesures-api.

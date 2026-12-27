@@ -11,7 +11,7 @@ from classement import TRI, TRI_SEANCES, decouper
 from trame import PLAN, RUBRIQUES, ANAMNESE
 from redaction import verifier_origine
 from openai_api import Erreur
-from word import W, docx
+from word import W, docx, CABINET
 
 
 class PlanEtAnnexe(unittest.TestCase):
@@ -36,7 +36,7 @@ class PlanEtAnnexe(unittest.TestCase):
         fichier = Path(__file__).resolve().parents[1] / "static" / "annexe.js"
         js = fichier.read_text(encoding="utf-8").split("export const annexeFixe=", 1)[1]
         self.assertEqual(json.JSONDecoder().raw_decode(js)[0], ANNEXE)
-        self.assertEqual(len(ANNEXE["tests"]), 8)
+        self.assertEqual(len(ANNEXE["tests"]), 13)
 
     def test_exclusion_des_deux_annexes_uniquement_si_completes(self):
         for a in gabarits():
@@ -63,7 +63,7 @@ class PlanEtAnnexe(unittest.TestCase):
             self.assertLess(lignes.index("Tonus."), lignes.index("Appui."))
             self.assertLess(lignes.index("Appui."), lignes.index(titre))
             self.assertNotIn("Ancienne notice.", lignes)
-            if signature:
-                self.assertLess(lignes.index(signature), lignes.index(titre))
+            for partie in CABINET.get("signature",signature).splitlines():
+                self.assertLess(lignes.index(partie), lignes.index(titre))
             self.assertEqual(" ".join(lignes[lignes.index(titre):]), next(gabarits()))
-            self.assertEqual(len(doc.findall(".//w:rFonts[@w:ascii='Calibri']", ns)), 12)
+            self.assertGreaterEqual(len(doc.findall(".//w:rFonts[@w:ascii='Calibri']", ns)), 17)

@@ -1,3 +1,5 @@
+import {modeleWord} from './modele.js'
+import {identiteBilan,introAnamnese} from './mise-en-page.js'
 import {pageFixePDF} from './page-fixe.js'
 import {policesPDF} from './polices.js'
 import {nomsCabinet,groupesCabinet,planCabinet} from './reprise.js'
@@ -21,12 +23,12 @@ export function produirePDF(info,textes,plan,cadre={},brouillon=false){
   function dessiner(s,x,t,f=0,z=taille,ecart=0){
     if(s)page+='BT /F'+f+' '+arr(z)+' Tf '+arr(ecart)+' Tw 1 0 0 1 '+arr(x)+' '+arr(hauteur-t)+' Tm <'+hexa(s)+'> Tj ET\n'
   }
-  function centre(s,t,z=13.8){
+  function centre(s,t,z=13.8,f=0){
     s=forme(s).replace(/\s+/g,' ').trim()
     if(!s)return
-    z=Math.min(z,(droite-gauche)*z/m(s,0,z))
+    z=Math.min(z,(droite-gauche)*z/m(s,f,z))
     if(z<7)throw Error('Raccourcissez la ligne centrée de l’en-tête du bilan.')
-    dessiner(s,(largeur-m(s,0,z))/2,t,0,z)
+    dessiner(s,(largeur-m(s,f,z))/2,t,f,z)
   }
   function ligne(t,l=69.36,r=525.84){
     page+='0.5 w '+arr(l)+' '+arr(hauteur-t)+' m '+arr(r)+' '+arr(hauteur-t)+' l S\n'
@@ -55,7 +57,7 @@ export function produirePDF(info,textes,plan,cadre={},brouillon=false){
     if(courant||!result.length)result.push(courant)
     return result
   }
-  function para(texte,{titre='',deux=true,gras=1,trait=true,f=0,z=taille,gap=13.85,juste=true,x=gauche,mini=0,balle=false,inter=pas,aligner=false}={}){
+  function para(texte,{titre='',deux=true,gras=1,trait=true,f=0,z=taille,gap=13.85,juste=true,x=gauche,mini=0,balle=false,inter=pas,aligner=false,puce='•'}={}){
     const nom=forme(titre),label=nom+(nom?(deux?' : ':' '):'')
     const debut=m(label,gras,z)
     const ls=lignes(texte,f,z,droite-x,droite-x-debut)
@@ -66,7 +68,7 @@ export function produirePDF(info,textes,plan,cadre={},brouillon=false){
       const reste=droite-x-m(entete,gras,z)-m(t,f,z)
       const nb=(t.match(/ /g)||[]).length
       const esp=juste&&i+1<ls.length&&nb>0&&reste/nb<5?Math.max(0,reste/nb):0
-      if(balle&&!i)dessiner('•',x-17,y,0,z)
+      if(balle&&!i)dessiner(puce,x-17,y,0,z)
       if(entete){
         dessiner(entete,x,y,gras,z)
         if(trait)ligne(y+1.6,x,x+m(nom,gras,z))
@@ -79,40 +81,62 @@ export function produirePDF(info,textes,plan,cadre={},brouillon=false){
   const morceaux=t=>forme(t).split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
   const chaine=id=>typeof textes[id]==='string'?textes[id].trim():''
   function chapitre(titre,definition='',sous=false){
-    const decal=definition?34:titre===groupesCabinet.synthese?43:sous&&titre!==groupesCabinet.fond?51:60
-    place(decal+pas+(sous?28:0)+5)
+    const decal=definition?33:50
+    place(decal+pas+(sous?60:25)+5)
     const haut=page?y+5:71
     page+='0.5 w 65.04 '+arr(hauteur-haut-20.16)+' 465.12 20.16 re S\n'
-    centre(titre,haut+14.5)
+    centre(titre,haut+14.5,13.92,1)
     y=haut+decal
     if(definition)para(definition,{f:2,mini:50,gap:titre===groupesCabinet.lateralite?28:13.85})
   }
-  const entete=forme(info.practice).split(/\r?\n/)
-  y=83
-  if(info.practice)for(const t of entete)para(t,{z:11,inter:17.5,gap:0,juste:false})
-  const base=Math.max(183.6,y+9)
-  if(base>500||pages.length)throw Error('L’en-tête du cabinet est trop long.')
+  const cabinet=cadre.cabinet||{}
+  const haut=cabinet.lignes||[]
+  for(const [k,[a,b]] of haut.entries()){
+    const t=[83.28,102.96,122.4,141.84,161.28,180.72,200.16][k]
+    dessiner(a,gauche,t,0,11.04)
+    if(!b)continue
+    if(k===3||k===4){
+      const x=k===3?98.4:95.52
+      page+='q 0.02 0.388 0.757 rg 0.02 0.388 0.757 RG\n'
+      dessiner(b,x,t,0,11.04)
+      ligne(t+1.6,x,x+m(b,0,11.04));page+='Q\n'
+    }else dessiner(b,354,t,0,11.04)
+  }
+  const n=identiteBilan(info),base=haut.length?232.8:105
   ligne(base)
-  centre('Bilan psychomoteur',base+16.3,15.9)
-  centre(info.date,base+36.3,11.9)
-  centre([[info.name,info.surname].filter(Boolean).join(' '),info.birth,info.age].filter(Boolean).join('  –  '),base+56.9)
-  centre(info.school,base+74.4,11)
-  ligne(base+79)
-  y=base+110.4
-  if(chaine('motif'))para(chaine('motif'),{titre:nomsCabinet.motif,gap:20.3})
-  if(info.to)para(info.to,{titre:'Destinataire(s)',gap:20})
-  if(chaine('soins'))para(chaine('soins'),{titre:nomsCabinet.soins})
+  y=base+16.32
+  centre(modeleWord.titre,y,16.08,1)
+  if(n.date){y+=19.92;centre(n.date,y,12)}
+  y+=20.64
+  const nom=forme(n.nom),suite=forme(n.precision)
+  const w=m(nom,1,13.92)+m(suite,0,11.04)
+  if(w>droite-gauche){
+    centre(nom,y,13.92,1)
+    if(suite){y+=16;centre(suite.replace(/^, /,''),y,11.04)}
+  }else{
+    const x=(largeur-w)/2
+    dessiner(nom,x,y,1,13.92);dessiner(suite,x+m(nom,1,13.92),y,0,11.04)
+  }
+  if(n.classe){y+=18.24;centre(n.classe,y,11.04)}
+  ligne(y+3.84);y+=34.1
+  if(chaine('motif'))para(chaine('motif'),{titre:modeleWord.titres.motif,gras:0,inter:14,gap:10})
+  if(info.to)morceaux(info.to).forEach((t,i)=>para(t,{titre:i?'':'Destinataire(s)',x:i?141.6:gauche,gras:0,inter:16.2,gap:0,juste:false}))
+  if(chaine('soins')){
+    para('',{titre:modeleWord.titres.soins,gras:0,mini:35,gap:4})
+    for(const v of morceaux(chaine('soins')))para(v.replace(/^[-•] */u,''),{x:124,balle:true,puce:'-',gap:0})
+    y+=12
+  }
   const groupes=planCabinet(plan)
   const ana=groupes.flatMap(g=>g.items).filter(r=>r.anamnese&&chaine(r.id))
   if(ana.length){
-    para(cadre.intro||'',{titre:'Anamnèse',mini:52,gap:11.9})
+    para(introAnamnese(cadre),{titre:'Anamnèse',gras:0,mini:52,gap:11.9})
     for(const r of ana){
-      const lib=['proprete','jeumaison'].includes(r.id)?'':nomsCabinet[r.id]||r.label
+      const lib=modeleWord.titres[r.id]||nomsCabinet[r.id]||r.label
       morceaux(chaine(r.id)).forEach((p,i)=>para(p,{titre:i?'':lib,gras:0}))
     }
   }
-  const def=cadre.defs||{}
-  const simple=['entretien','passation','dexterite','lateralite','temps','rythme','espace','synthese','projet']
+  const def=modeleWord.defs
+  const simple=['entretien','passation','lateralite','temps','rythme','espace','synthese','projet']
   let premier=true
   for(const g of groupes){
     const id=g.items[0]?.id
@@ -121,28 +145,32 @@ export function produirePDF(info,textes,plan,cadre={},brouillon=false){
     if(premier&&ana.length&&y>500)suivante()
     premier=false
     const avecSousTitre=r=>!simple.includes(r.id)&&g.items.length>1
-    const definition=['lateralite','temps','espace'].includes(id)&&chaine(id)?def[id]:''
+    const definition=['modulation','lateralite','temps','espace','regulation','jeu'].includes(id)?def[id]:''
     chapitre(g.title,definition,avecSousTitre(actifs[0]))
     for(const r of actifs){
       const k=r.id
-      if(avecSousTitre(r)){
+      const recap=k.startsWith('retenir_')
+      if(recap){
+        place(44)
+        para('Ce que l’on retient :',{f:1,mini:32,gap:4,juste:false})
+      }else if(avecSousTitre(r)){
         if(k==='graphisme')place(120)
         if(page&&r!==actifs[0]&&['fond','statique','ballon','oculo'].includes(k))y+=13
-        const gras=['posture','graphisme','soutien','dynamique','dissociation'].includes(k)?3:1
-        para(def[k]||'',{titre:nomsCabinet[k]||r.label.toUpperCase(),deux:!!def[k],gras,f:2,mini:def[k]?70:42})
+        const gras=1
+        para(def[k]||'',{titre:modeleWord.titres[k]||nomsCabinet[k]||r.label.toUpperCase(),deux:!!def[k]||k==='posture',gras,f:2,mini:def[k]?65:42,gap:4})
       }
       const pp=morceaux(chaine(k))
       pp.forEach((s,i)=>{
         const balle=/^•\s*/.test(s)
-        para(s.replace(/^•\s*/,''),{x:balle?gauche+36:gauche,balle,gap:/^•/.test(pp[i+1]||'')?4:13.85,mini:s.endsWith(':')?40:0})
+        para(s.replace(/^•\s*/,''),{x:balle?gauche+36:gauche,balle,f:recap?1:0,gap:/^•/.test(pp[i+1]||'')?4:13.85,mini:s.endsWith(':')?40:0})
       })
     }
   }
-  if(!brouillon&&info.signature){
-    const signature=morceaux(info.signature)
-    place(signature.length*16+12);y+=10
-    for(const s of signature)para(s,{aligner:true,gap:4,juste:false})
-  }
+  const signature=brouillon?[]:morceaux(cabinet.signature||info.signature)
+  place(45+signature.length*16.2)
+  y+=14
+  para(modeleWord.fin,{juste:false,gap:20.16})
+  for(const s of signature)para(s,{aligner:true,gap:4,juste:false})
   // Un feuillet unique, hors classement. Le brouillon conserve le rappel sur chaque page.
   suivante()
   page='q /Annexe Do Q\n'

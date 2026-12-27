@@ -245,7 +245,7 @@ def raison(ident, statut, texte, source):
         return "Trame mixte · confirmer que ce passage concerne l’enfant"
     if RISK.search(t) or re.search(r"\b(?:ou bien|a choisir|reussi ou|echoue ou|a trancher|a choisir|(?:im)?mature ou|(?:non )?acquis ou|present ou|bon ou|stable ou|droite ou gauche)\b", t):
         return "Question, option ou texte à vérifier"
-    if ident in MANUEL or PROTEGE.search(t):
+    if ident in MANUEL or (ident or "").startswith("retenir_") or PROTEGE.search(t):
         return MOTIFS["clinique"]
     if statut != "fait" or ident not in RUBRIQUES:
         return MOTIFS.get(statut, MOTIFS["sans"])

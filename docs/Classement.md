@@ -4,7 +4,9 @@
 
 Chaque suggestion mentionne la partie et le paragraphe. **Organisation posturale** figure dans **Motricité globale**. Pour compléter l’anamnèse, choisissez un paragraphe de ce groupe dans **Ajouter une observation**. La saisie est inscrite dans le bloc Anamnèse. Une correction de la fiche y remplace la citation correspondante. Les observations des séances restent exclues des rubriques de l’anamnèse.
 
-La page fixe de fin est extérieure au plan et aux schémas de sortie. Si un texte collé se termine par une copie complète de l’une des deux versions connues de cette annexe, Plume écarte cette copie du classement. Si le texte diffère, vérifiez les passages conservés afin d’éviter un doublon.
+La praticienne confirme les conclusions intermédiaires « Ce que l’on retient » avant la reformulation. Chaque conclusion se limite aux extraits validés de son propre groupe.
+
+La page fixe de fin est extérieure au plan et aux schémas de sortie. Si un texte collé se termine par une copie complète de l’une des trois versions connues de cette annexe, Plume écarte cette copie du classement. Si le texte diffère, vérifiez les passages conservés afin d’éviter un doublon.
 
 ## De la dictée à l’API
 

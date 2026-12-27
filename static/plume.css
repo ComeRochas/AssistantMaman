@@ -208,3 +208,36 @@ dialog .topline .icon{border:none}
 @media print{
   #paper .page-fixe{break-before:page;break-inside:avoid;margin:0 12.66pt;position:relative;top:86.5pt}
 }
+
+/* Historique, zoom de lecture et aperçu du modèle */
+#head nav{left:45%}
+@media(min-width:926px) and (max-width:1260px){#head nav{position:static;transform:none}.tools button span{display:none}.tools button{padding:10px}}
+@media(max-width:925px){#head nav{position:static;transform:none}}
+.versions{display:grid;gap:6px;margin-block:16px;max-height:47vh;overflow:auto}
+.versions>div{display:flex;align-items:center;gap:5px}
+.ouvrirVersion{flex:1;background:#eff5f0;color:var(--ink);text-align:left;justify-content:flex-start;padding:12px;line-height:1.55;overflow-wrap:anywhere}
+.ouvrirVersion:hover{background:#deeee5}
+.versions .icon,.effacer{color:#8e4133}
+#attente .soft{margin-top:16px}
+.lecture{min-width:0}
+.barZoom{display:flex;justify-content:flex-end;position:sticky;top:88px;z-index:3;pointer-events:none;margin:0 6px 8px 0}
+.loupe{background:white;border:1px solid var(--line);border-radius:24px;padding:2px;box-shadow:0 2px 6px #203d3910;display:flex;align-items:center;pointer-events:auto}
+.loupe button{font-size:20px;min-height:34px;width:38px;border-radius:20px;padding:5px}
+.loupe #niveau{width:62px;font-size:14px;font-variant-numeric:tabular-nums}
+.lecture .document{min-width:0;touch-action:pan-x pan-y;overflow-wrap:anywhere}
+.lecture .document textarea{width:100%;max-width:100%;transition:none;overflow-wrap:anywhere}
+.lecture .document .paragraph{scroll-margin-top:135px}
+.document .definition,#paper .groupe .definition{font-family:Calibri,Carlito,Arial,sans-serif;font-style:italic;line-height:1.35;color:#344743;margin:0 0 12px}
+.document [id^="s-retenir_"] .grow{font-weight:bold}
+.cabinet{font:normal 11pt/1.5 Calibri,Carlito,sans-serif;white-space:normal;text-align:left;color:#202b28;margin:0 0 24pt}
+.cabinet>div>span{display:inline-block;width:38%;float:right}
+.cabinet>div::after{content:'';display:block;clear:both}
+.cabinet u{color:#0563c1}
+.letterhead .cartouche{text-align:center;border-block:1px solid #222;padding:4pt;font:normal 11pt/1.5 Calibri,Carlito,Arial,sans-serif}
+.letterhead .cartouche h2{border:0;background:none;color:inherit;margin:0;font:700 16pt/1.25 Calibri,Carlito,Arial,sans-serif;padding:0}
+.cartouche strong{font-size:14pt}
+.finBilan{margin-top:26pt;break-inside:avoid}
+.finBilan .signature{text-align:right;white-space:pre-line;margin-top:16pt;font:normal 11pt/1.5 Calibri,Carlito,Arial,sans-serif}
+@media(max-width:925px){.barZoom{top:116px}}
+@media(max-width:650px){.cabinet>div>span{float:none;width:auto;display:block}.barZoom{top:102px}.tools button span{display:none}.tools button{padding:7px}.lecture .document{padding-inline:16px}#head .wrap{gap:4px}.fields .pair{display:flex}.fields .pair label{min-width:0}}
+@media print{#paper .groupe h2{color:black;background:none;text-align:center;border:.5pt solid black;font:bold 14pt Calibri,Carlito,sans-serif;padding:1pt}#paper .groupe h3{font:bold 10pt Calibri,Carlito,sans-serif;text-decoration:underline}#paper .groupe p{font:10pt/12.2pt Calibri,Carlito,sans-serif;text-align:justify}#paper .groupe .definition{font-style:italic}}

@@ -1,3 +1,7 @@
+import {modeleWord} from './modele.js'
+import {suiviLocal,libellesHistorique} from './historique.js'
+import {bornerZoom,ecouterZoom} from './zoom.js'
+import {identiteBilan,introAnamnese,enteteHTML,finHTML} from './mise-en-page.js'
 import {planCabinet,analyserBilan,texteConserve} from './reprise.js'
 import {produirePDF} from './pdf.js'
 import {annexeFixe} from './annexe.js'
@@ -7,6 +11,92 @@ import {ic,h,$,all,btn,saveBlob,chiffrer,ouvrir} from './lib.js'
 let config, rubriques, etat, ai=false, audit=true, change=false, timer, rec=null
 let fichierPour=0, actif=0, filtre='tout', page=0, annuler=[], enCours=false
 let main,dlg
+let suivi=null,statutLocal='',autoOK=false,zoomBilan=100
+function etatLocal(s){
+  statutLocal=s
+  autoOK=s==='Enregistré dans ce navigateur'
+  const f=$('#indicateurLocal')
+  if(f)f.textContent=s
+}
+function nomRequis(){
+  if(etat.identity.name?.trim())return true
+  if(page!==0)display(0,true)
+  const champ=$('[data-field=name]')
+  champ?.focus();champ?.reportValidity()
+  message('Indiquez le prénom de l’enfant avant de continuer.',true)
+  return false
+}
+function changerZoom(valeur,pivot){
+  const doc=$('.document'),niveau=bornerZoom(valeur)
+  if(page!==2||!doc||!Number.isFinite(niveau))return
+  const y=pivot||innerHeight/2
+  const r=doc.getBoundingClientRect(),cible=[...doc.querySelectorAll('.paragraph')].find(t=>t.getBoundingClientRect().bottom>=y)
+  const repere=cible||doc,avant=repere.getBoundingClientRect(),fraction=(y-avant.top)/(avant.height||1)
+  zoomBilan=niveau
+  doc.style.zoom=String(niveau/100)
+  $('#niveau').textContent=niveau+' %'
+  $('[data-act=moins]').disabled=niveau<=45
+  $('[data-act=plus]').disabled=niveau>=150
+  resize()
+  if(r.top<y){
+    const apres=repere.getBoundingClientRect()
+    window.scrollBy(0,apres.top+apres.height*fraction-y)
+  }
+}
+function zoomHTML(){
+  return '<div class="loupe" role="group" aria-label="Zoom du bilan">'+
+    btn('moins','−','','text','','aria-label="Dézoomer"')+
+    btn('taille',zoomBilan+' %','','text','','id="niveau" title="Revenir à 100 %" aria-label="Revenir à 100 %"')+
+    btn('plus','+','','text','','aria-label="Zoomer"')+'</div>'
+}
+function ouvrirDossier(contenu,etape=null,reglages={}){
+  migrerAnnexe(contenu)
+  validateFile(contenu)
+  const ancien=contenu.version===1
+  if(ancien){
+    contenu.classified=null;contenu.version=2
+    contenu.rows=contenu.rows.filter(r=>!rubriques[r.section]?.anamnese&&r.source!==1)
+    contenu.archives={}
+    for(const id of Object.keys(contenu.draft))if(rubriques[id].anamnese){
+      contenu.archives[id]=contenu.draft[id].text;delete contenu.draft[id]
+    }
+  }
+  suivi?.nouvelle()
+  etat=contenu;actif=Math.max(0,etat.blocks.findIndex((b,i)=>i!==1&&b));annuler=[];filtre='tout';change=ancien;ai=!!(etape!==null&&config.ready&&reglages.ai)
+  audit=reglages.audit!==false
+  if(!isDirty()){proteger();isolerBrouillons()}
+  const maxEtape=isDirty()||!etat.identity.name?.trim()?0:pending()||withContent().some(id=>!etat.draft[id])?1:2
+  display(etape===null?maxEtape:Math.min(etape,maxEtape),true,false)
+  etatLocal(etape===null?'Dossier ouvert depuis un fichier':'Version locale ouverte')
+  message(ancien?'Ancien dossier. Vérifiez le bloc Anamnèse et relancez le classement.':etape===null?'Dossier ouvert en mode local.':'Version restaurée. Les modifications créeront une nouvelle version.',ancien)
+}
+async function historique(){
+  stopMic()
+  let versions
+  try{versions=await suivi.lister()}catch{throw Error('Historique indisponible sur ce navigateur. Utilisez Sauvegarder pour conserver le dossier.')}
+  const libelles=libellesHistorique(versions)
+  const html='<p>Jusqu’à dix versions sur ce navigateur. Une version par étape, actualisée pendant la saisie. Seules les sauvegardes manuelles peuvent être transférées.</p>'+
+    (versions.length?'<div class="versions">'+versions.map((v,i)=>'<div><button class="ouvrirVersion" type="button" data-ouvrir="'+i+'" '+(v.illisible?'disabled':'')+'>'+ic('history')+h(libelles[i])+'</button><button type="button" class="icon" aria-label="Supprimer la version '+(i+1)+'" data-effacer="'+i+'">'+ic('trash')+'</button></div>').join('')+'</div><button type="button" class="text effacer" id="purge">Effacer tout l’historique</button>':'<p class="notice">Aucune version enregistrée sur ce navigateur.</p>')+
+    '<p class="tiny">Toute personne utilisant cette session peut rouvrir ces versions. Réglages permet de désactiver les sauvegardes automatiques.</p>'
+  const attente=modal('Charger depuis l’historique',html,'Fermer',{wide:true,only:true})
+  let choix=null,suppr=null
+  for(const b of dlg.querySelectorAll('[data-ouvrir]'))b.onclick=()=>{choix=versions[+b.dataset.ouvrir];dlg.close('ok')}
+  for(const b of dlg.querySelectorAll('[data-effacer]'))b.onclick=()=>{suppr=versions[+b.dataset.effacer];dlg.close('ok')}
+  if($('#purge'))$('#purge').onclick=()=>{suppr='tout';dlg.close('ok')}
+  await attente
+  if(suppr){
+    const tout=suppr==='tout'
+    if(await modal(tout?'Effacer les versions locales ?':'Supprimer cette version ?','<p>Cette suppression est définitive. Le bilan ouvert et les fichiers .plume restent disponibles.</p>','Supprimer',{danger:true})){
+      await suivi.retirer(tout?null:suppr.id)
+      etatLocal('Historique mis à jour')
+    }
+    return historique()
+  }
+  if(!choix)return
+  if(change&&!autoOK&&!await modal('Remplacer le travail en cours ?','<p>Cette version va remplacer le dossier ouvert. Sauvegardez vos changements avant de continuer.</p>','Ouvrir'))return
+  ouvrirDossier(choix.dossier,choix.page,choix.reglages)
+}
+
 const vide=()=>({version:2,identity:{},blocks:config.sources.map(()=>''),classified:null,rows:[],draft:{},sortMode:'',seq:0})
 const permis=(id,source)=>!rubriques[id]?.anamnese||source===1
 function proteger(){
@@ -32,7 +122,10 @@ const parts=()=>Object.fromEntries(Object.keys(rubriques).map(id=>[id,facts(id)]
 const withContent=()=>Object.keys(rubriques).filter(id=>facts(id).length||etat.draft[id])
 const fingerprint=id=>empreinte(facts(id))
 const stale=id=>etat.draft[id]&&etat.draft[id].fingerprint!==fingerprint(id)
-const changed=()=>{change=true}
+const changed=()=>{
+  change=true;autoOK=false
+  if(suivi?.actif)queueMicrotask(()=>suivi.sauvegarder(etat,page,{ai,audit}))
+}
 const identifiants=()=>({name:etat.identity.name,surname:etat.identity.surname,mask:etat.identity.mask})
 const dot=(n,s,p=s+'s')=>n+' '+(n>1?p:s)
 const autoSize=e=>{e.style.height='auto';e.style.height=e.scrollHeight+3+'px'}
@@ -44,7 +137,7 @@ function message(s,err=false){
   timer=setTimeout(()=>{t.hidden=true},err?8000:4000)
 }
 async function post(route,p,blob=false){
-  const res=await fetch('/api/'+route,{method:'POST',headers:{'Content-Type':'application/json','X-Plume':config.token},body:JSON.stringify(p)})
+  const res=await fetch('/api/'+route,{signal:p.signal,method:'POST',headers:{'Content-Type':'application/json','X-Plume':config.token},body:JSON.stringify(p)})
     .catch(()=>{throw Error('Le serveur local ne répond pas. Gardez cet onglet ouvert et sauvegardez le dossier.')})
   if(res.status===403)throw Error('La session locale a changé. Sauvegardez le dossier puis rouvrez-le dans la nouvelle session.')
   if(!res.ok)throw Error((await res.json()).error||'Erreur locale')
@@ -67,22 +160,29 @@ function modal(title,html,ok='Continuer',opts={}){
     dlg.showModal()
   })
 }
-function spinner(label){
+function spinner(label,annulerAction=null){
+  const panneau=$('#attente')
+  panneau.innerHTML='<div class="busy"><span class="wheel"></span><h2 id="titreAttente">'+h(label)+'</h2><p id="avancement" role="status">Vos modifications restent disponibles.</p>'+(annulerAction?'<button type="button" class="soft">Annuler</button>':'')+'</div>'
+  panneau.oncancel=e=>{e.preventDefault();annulerAction?.()}
+  if(annulerAction)panneau.querySelector('button').onclick=annulerAction
+  panneau.showModal()
   enCours=true
-  dlg.innerHTML='<div class="busy"><span class="wheel"></span><h2 id="modalName">'+h(label)+'</h2><p id="avancement" role="status">Vos modifications restent dans cet onglet.</p></div>'
-  dlg.className='';dlg.oncancel=e=>e.preventDefault();dlg.showModal()
 }
-function done(){if(enCours){dlg.oncancel=null;dlg.onclose=null;dlg.close();enCours=false}}
+function done(){
+  const panneau=$('#attente')
+  if(panneau?.open)panneau.close()
+  enCours=false
+}
 function render(p=page,top=false){
   stopMic()
   page=p
   $('#head').innerHTML='<div class="bar wrap"><div class="brand"><img alt="" src="/plume.svg" width="38" height="38">Plume</div>'+
     '<nav aria-label="Étapes du bilan">'+['Notes','Classement','Bilan'].map((txt,i)=>
     '<button data-act="nav" data-id="'+i+'" '+(i===page?'aria-current="step"':'')+'><b>'+(i<page?ic('check'):i+1)+'</b>'+txt+'</button>').join('<i></i>')+
-    '</nav><div class="tools">'+btn('open','Ouvrir','folder','text')+btn('save','Sauvegarder','save','soft')+
+    '</nav><div class="tools">'+btn('historique','Historique','history','text','','title="Charger depuis l’historique" aria-label="Charger depuis l’historique"')+btn('open','Ouvrir','folder','text','','aria-label="Ouvrir" title="Ouvrir un fichier"')+btn('save','Sauvegarder','save','soft','','aria-label="Sauvegarder" title="Sauvegarder dans un fichier"')+
     btn('options','','sliders','icon','','title="Réglages et confidentialité" aria-label="Réglages et confidentialité"')+'</div></div>'
   main.innerHTML=[notes,review,bilan][page]()
-  $('#footer').innerHTML='<div class="wrap"><span>'+ic('lock')+' Dossier en mémoire dans cet onglet</span>'+btn('new','Nouveau bilan','add','text')+'</div>'
+  $('#footer').innerHTML='<div class="wrap"><span>'+ic('lock')+' <span id="indicateurLocal">'+h(statutLocal||'Historique local · 10 versions')+'</span></span>'+btn('new','Nouveau bilan','add','text')+'</div>'
   resize()
   if(top)scrollTo({top:0,behavior:'instant'})
 }
@@ -94,7 +194,7 @@ function intro(title,details,right=''){
 }
 function field(key,title,placeholder='',long=false){
   const v=h(etat.identity[key]||'')
-  const attr=' autocomplete="off" spellcheck="false" placeholder="'+h(placeholder)+'" data-field="'+key+'"'
+  const attr=(key==='name'?' required pattern=".*\\S.*" maxlength="64" ':'')+' autocomplete="off" spellcheck="false" placeholder="'+h(placeholder)+'" data-field="'+key+'"'
   return '<label>'+h(title)+(long?'<textarea rows="3"'+attr+'>'+v+'</textarea>':'<input type="text"'+attr+' value="'+v+'">')+'</label>'
 }
 function notes(){
@@ -105,7 +205,7 @@ function notes(){
     'Évolutions, remarques et résultats de la deuxième passation…',
     'Collez les passages d’une trame partiellement remplie. Chaque extrait devra être confirmé.']
   const total=etat.blocks.join(' ').trim()
-  return intro('Notes de séance',config.web?'Essais sur cas fictifs uniquement. Sauvegardez le dossier avant de fermer la page.':'Dictez ou écrivez librement. Vous pourrez ensuite vérifier chaque observation.',mode())+
+  return intro('Notes de séance',config.web?'Essais sur cas fictifs uniquement. L’historique reste dans ce navigateur.':'Dictez ou écrivez librement. Vous pourrez ensuite vérifier chaque observation.',mode())+
     (etat.ancienneAnnexe?'<details class="archives"><summary>Ancienne annexe conservée hors du bilan</summary><p class="preview">'+h(etat.ancienneAnnexe)+'</p></details>':'')+
     '<div class="columns"><div class="noteStack"><section class="work card parents">'+
     '<div class="topline"><h2><label for="anamnese">Anamnèse</label></h2><span class="origin">'+ic('lock')+' Source exclusive</span></div>'+
@@ -120,10 +220,12 @@ function notes(){
     '<div class="pad"><textarea id="notes" aria-label="Notes de séance" autocomplete="off" spellcheck="false" placeholder="'+h(exemples[actif])+'">'+h(etat.blocks[actif])+'</textarea><div id="interim"></div></div>'+
     '<div class="inputtools">'+btn('dictate','Dicter','mic','mic')+btn('import','Importer un texte','up','text')+
     '<span id="counter"></span></div></section></div>'+
-    '<aside class="rightcol"><section class="card info"><div class="topline"><h2>'+ic('user')+' L’enfant</h2><span class="optional">Facultatif</span></div>'+
-      '<div class="fields">'+field('name','Prénom','Prénom de l’enfant')+'<div class="pair">'+field('age','Âge','Ex. 6 ans')+field('school','Classe','Ex. CP')+'</div></div>'+
-      '<details id="more"><summary>Compléter l’en-tête du bilan</summary><div class="fields">'+field('surname','Nom')+field('birth','Naissance','Ex. Né le …')+
-      field('date','Date du bilan')+field('to','Destinataires','',true)+field('practice','En-tête du cabinet','',true)+field('signature','Signature','',true)+'</div></details>'+
+    '<aside class="rightcol"><section class="card info"><div class="topline"><h2>'+ic('user')+' L’enfant</h2></div>'+
+      '<div class="fields">'+field('name','Prénom *','Prénom obligatoire')+
+      '<div class="pair">'+field('age','Âge','Ex. 6 ans')+field('school','Classe','Ex. CP')+'</div></div>'+
+      '<details id="more"><summary>Autres informations du dossier</summary><div class="fields">'+field('surname','Nom')+field('birth','Date de naissance','JJ/MM/AAAA')+
+      '<label>Accord dans le titre<select data-field="accord">'+[['','Sans indication'],['f','Née, âgée'],['m','Né, âgé']].map(([v,t])=>'<option value="'+v+'" '+(etat.identity.accord===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+
+      field('date','Date du bilan','Mois et année')+field('to','Destinataires','',true)+'</div></details>'+
       '<small>'+ic('lock')+' Ces champs restent sur cet ordinateur.</small></section>'+
     '<section class="demo"><img src="/carnet.svg" alt=""><h3>Premiers pas</h3><p>Explorez les trois étapes avec un exemple fictif.</p>'+btn('demo','Essayer un exemple','next','link')+'</section></aside></div>'+
     '<div class="endline"><div id="noteCount">'+(total?'':'Séparez l’anamnèse des observations de séance.')+'</div>'+
@@ -136,7 +238,7 @@ function stats(){
   $('#counter').textContent=dot(n?n.split(/\s+/).length:0,'mot')
   const k=etat.blocks.filter(b=>b.trim()).length
   $('#noteCount').textContent=k?dot(k,'source')+' · '+etat.blocks.join('').length.toLocaleString('fr-FR')+' caractères au total':'Chaque zone peut rester vide.'
-  $('#classer').disabled=!k
+  $('#classer').disabled=!k||!etat.identity.name?.trim()
   $('#classer span').textContent=etat.classified&&!isDirty()?'Voir le classement':'Classer mes notes'
   $('.tabs [aria-pressed=true] i').className=n?'has':''
 }
@@ -190,11 +292,7 @@ function navSommaire(stage){
   return '<div class="toc"><div class="eyebrow">Sommaire</div>'+items.map(g=>'<a href="#g-'+g.items[0].id+'">'+h(g.label)+'</a>').join('')+'</div>'
 }
 function heading(){
-  const i=etat.identity
-  return '<div class="letterhead">'+(i.practice?'<div class="practice">'+h(i.practice)+'</div>':'')+
-    '<h2>Bilan psychomoteur</h2>'+h(i.date)+'<h3>'+h([i.name,i.surname].filter(Boolean).join(' '))+'</h3>'+
-    h([i.birth,i.age,i.school].filter(Boolean).join('  ·  '))+
-    (i.to?'<div class="to">Destinataires — '+h(i.to)+'</div>':'')+'</div>'
+  return enteteHTML(etat.identity,config.cabinet)
 }
 function paragraphe(r,g){
   const id=r.id,d=etat.draft[id],fs=facts(id)
@@ -205,6 +303,7 @@ function paragraphe(r,g){
     return '<li>'+h(f?origin(f)+' · '+f.text:'Référence modifiée')+'</li>'
   }).join('')+'</ul></li>').join(''):fs.map(f=>'<li>'+h(origin(f))+' · '+h(f.text)+'</li>').join('')
   return '<div class="paragraph" id="s-'+id+'">'+(titles?'<h3>'+h(r.label)+'</h3>':'')+
+    (modeleWord.defs[id]?'<p class="definition">'+h(modeleWord.defs[id])+'</p>':'')+
     (alert?'<p class="notice">'+h(alert)+'</p>':'')+
     (!d.checked&&d.warnings.length?'<div class="notice"><b>Points à contrôler</b><ul>'+d.warnings.map(x=>'<li>'+h(x)+'</li>').join('')+'</ul></div>':'')+
     '<textarea aria-label="'+h(r.label)+'" class="grow" rows="1" autocomplete="off" spellcheck="false" placeholder="Rédiger ici ou laisser vide pour omettre…" data-draft="'+id+'">'+h(d.text)+'</textarea>'+
@@ -219,11 +318,8 @@ function cadreVerifie(){
   return analyserBilan(etat.blocks,rubriques).meta
 }
 function elementsDeMiseEnPage(){
-  const c=cadreVerifie()
-  if(!c.intro&&!Object.keys(c.defs||{}).length)return ''
-  return '<details class="archives"><summary>Introduction et définitions reprises dans le PDF</summary><p>'+h(c.intro)+'</p>'+
-    Object.entries(c.defs||{}).filter(([id])=>etat.draft[id]?.text?.trim()).map(([k,t])=>'<p><b>'+h(rubriques[k]?.label)+'</b> '+h(t)+'</p>').join('')+
-    '<p>Pour les modifier, corrigez le texte d’origine dans Notes.</p></details>'
+  const t=cadreVerifie().intro
+  return t?'<details class="archives"><summary>Introduction reprise dans l’anamnèse</summary><p>'+h(t)+'</p></details>':''
 }
 function pageAnnexe(){
   const a=annexeFixe
@@ -233,24 +329,32 @@ function pageAnnexe(){
 }
 function bilan(){
   const ids=withContent()
-  return intro('Relecture du bilan','Modifiez le texte directement. Les rubriques vides seront omises.',mode())+
+  return intro('Relecture du bilan','Pincez le document avec deux doigts pour ajuster la vue. Le zoom ne change pas l’export.',mode())+
     '<div class="layout"><aside class="index">'+btn('add','Ajouter une rubrique','add','soft')+navSommaire('draft')+'</aside>'+
-    '<article class="document">'+heading()+elementsDeMiseEnPage()+
+    '<div class="lecture"><div class="barZoom">'+zoomHTML()+'</div><article class="document">'+heading()+elementsDeMiseEnPage()+
     (Object.values(etat.draft).some(d=>d.mode==='local')?'<p class="notice">Le mode local propose une mise au propre sommaire. Les abréviations restantes sont à rédiger.</p>':'')+
     config.plan.map(g=>group(g,g.items.filter(r=>ids.includes(r.id)).map(r=>paragraphe(r,g)))).join('')+
-    (etat.identity.signature?'<div class="signature">'+h(etat.identity.signature)+'</div>':'')+
+    finHTML(config.cabinet)+
     '<details class="archives"><summary>Annexe fixe incluse dans les exports</summary>'+pageAnnexe()+'</details>'+
-    '</article></div><div class="dock"><div class="wrap">'+btn('nav','Classement','back','text',1)+
+    '</article></div></div><div class="dock"><div class="wrap">'+btn('nav','Classement','back','text',1)+
     '<span id="relus"></span>'+btn('print','Imprimer','print','text')+btn('word','Word','down','soft')+btn('pdf','Exporter en PDF','down','primary')+'</div></div>'
 }
 function countRead(){
   const ids=withContent()
   $('#relus').textContent=ids.filter(id=>etat.draft[id]?.checked&&!stale(id)).length+' / '+ids.length+' relues'
 }
-function display(p=page,top=false){
+function display(p=page,top=false,sauver=true){
+  const avant=page
   render(p,top)
   if(page===0)stats()
-  if(page===2)countRead()
+  if(page===2){
+    countRead()
+    const doc=$('.document')
+    doc.style.zoom=String(zoomBilan/100)
+    ecouterZoom(doc,changerZoom,()=>zoomBilan)
+    resize()
+  }
+  if(sauver&&p!==avant&&p>avant)suivi?.sauvegarder(etat,p,{ai,audit})
 }
 function record(){
   annuler.push(memoriserClassement(etat))
@@ -265,7 +369,8 @@ function rerender(anchor=''){
 }
 async function options(){
   if(await modal('Réglages et confidentialité',
-    '<p>La saisie et la relecture restent dans cet onglet. Sauvegardez un fichier chiffré avant de le fermer.</p>'+
+    '<label class="choice"><input type="checkbox" id="auto" '+(suivi?.actif?'checked':'')+'>Historique automatique sur ce navigateur</label>'+
+    '<p>Les dix dernières versions sont chiffrées dans ce profil de navigateur, avec leur clé. Toute personne utilisant cette session peut les ouvrir. Pour les retirer, utilisez Historique. Conservez une copie .plume pour changer d’appareil ou de navigateur.</p>'+
     '<label class="choice"><input type="checkbox" id="ai" '+(ai?'checked ':'')+(config.ready?'':'disabled')+'>Utiliser l’API OpenAI</label>'+
     (!config.ready?'<p class="notice">'+(config.offline?'Cette version autonome fonctionne sans IA. Pour utiliser OpenAI, lancez Plume avec le programme fourni.':config.web?'L’IA du site n’est pas encore activée. La saisie, le classement local et les exports fonctionnent dans cet onglet.':'Aucune clé configurée. Relancez le programme et saisissez la clé dans le terminal ou remplissez le fichier .env.')+'</p>':'')+
     '<p>Classement · '+h(config.models.sort)+'<br>Rédaction · '+h(config.models.write)+'</p>'+
@@ -274,6 +379,10 @@ async function options(){
     '<label>Autres termes à masquer, un par ligne<textarea rows="3" autocomplete="off" spellcheck="false" id="mask" placeholder="Nom d’un proche, école, ville…">'+h(etat.identity.mask)+'</textarea></label>',
     'Appliquer')){
     ai=$('#ai').checked&&config.ready;audit=$('#audit').checked
+    if(suivi.actif!==$('#auto').checked){
+      suivi.configurer($('#auto').checked)
+      if(suivi.actif)suivi.sauvegarder(etat,page,{ai,audit})
+    }
     if($('#mask').value!==(etat.identity.mask||'')){etat.identity.mask=$('#mask').value;changed()}
     rerender()
   }
@@ -292,6 +401,7 @@ async function preview(p,action,n){
 }
 async function tri(force=false){
   stopMic()
+  if(!nomRequis())return
   if(!force&&!isDirty()&&etat.classified)return display(1,true)
   if(etat.blocks.join('').length>95000)return message('Le dossier dépasse 95 000 caractères.',true)
   if(etat.classified&&!await modal('Actualiser le classement',
@@ -319,12 +429,13 @@ async function tri(force=false){
 function makeDraft(id,out){
   return {...out,checked:false,edited:false,fingerprint:fingerprint(id)}
 }
-async function write(id,fs){
-  return makeDraft(id,await post('write',{section:id,reprise:etat.sortMode==='reprise'&&!!config.web,private:identifiants(),ai,audit,confirmed:ai,
+async function write(id,fs,signal){
+  return makeDraft(id,await post('write',{signal,section:id,reprise:etat.sortMode==='reprise'&&!!config.web,private:identifiants(),ai,audit,confirmed:ai,
                                          anamnese:rubriques[id].anamnese?etat.blocks[1]:undefined,
                                          facts:fs.map(({section,text,id,source,quote})=>({section,text,id,source,quote}))}))
 }
 async function draft(revision=false){
+  if(!nomRequis())return
   if(isDirty())return tri()
   if(pending())return message('Vérifiez ou écartez tous les extraits en attente.',true)
   if(etat.rows.some(r=>r.section!=='ignore'&&!r.text.trim()))return message('Une observation est vide. Complétez-la ou écartez-la.',true)
@@ -367,8 +478,21 @@ async function regen(id){
   const fs=facts(id),old=etat.draft[id]
   if(!fs.length||rubriques[id].manual)return
   if(ai&&!await preview({parts:{[id]:fs}},'Reformulation',audit?2:1))return
-  spinner('Nouvelle proposition…')
-  const d=await write(id,fs);done()
+  const arret=new AbortController()
+  let minuterie,d
+  const interrompt=new Promise((_,rejeter)=>{
+    arret.signal.addEventListener('abort',()=>rejeter(arret.signal.reason),{once:true})
+  })
+  const annuler=()=>arret.abort(Error('Reformulation annulée. Le texte est conservé.'))
+  try{
+    spinner('Nouvelle proposition…',annuler)
+    minuterie=setTimeout(()=>arret.abort(Error('Délai de reformulation dépassé. Le texte est conservé.')),120000)
+    d=await Promise.race([write(id,fs,arret.signal),interrompt])
+    if(!d?.text?.trim())throw Error('Proposition vide. Votre texte est conservé.')
+  }catch(e){
+    message(arret.signal.aborted?arret.signal.reason.message:(e.message||'Reformulation impossible.')+' Votre texte est conservé.',true)
+    return
+  }finally{clearTimeout(minuterie);done()}
   const diff='<h3>Version actuelle</h3><div class="preview">'+h(old.text)+'</div><h3>Proposition '+(ai?'OpenAI':'locale')+'</h3><div class="preview">'+h(d.text)+'</div>'+
        d.warnings.map(x=>'<p class="notice">'+h(x)+'</p>').join('')
   if(await modal('Comparer les versions',diff,'Utiliser la proposition',{no:'Garder ma version',wide:true})){
@@ -446,6 +570,7 @@ function move(r,to){
   rerender()
 }
 async function exporter(print){
+  if(!nomRequis())return
   if(isDirty()||pending()||etat.rows.some(r=>!permis(r.section,r.source)))return message('Revoyez le classement avant l’export.',true)
   const ids=withContent(),texts={}
   const invalid=ids.find(id=>!etat.draft[id]||stale(id)||etat.draft[id].error)
@@ -454,19 +579,19 @@ async function exporter(print){
   if(first&&print!=='pdf'){rerender('s-'+first);return message('Marquez chaque rubrique comme relue après vérification, y compris les suppressions.',true)}
   for(const id of ids)if(etat.draft[id].text.trim())texts[id]=etat.draft[id].text.trim()
   if(!Object.keys(texts).length)return message('Le document est vide.',true)
-  if(!await modal('Dernière vérification',(first?'<p>La relecture est incomplète. Chaque page portera la mention de brouillon et le champ Signature sera omis.</p>':'')+'<p>'+dot(Object.keys(texts).length,'rubrique')+' dans le document. Vérifiez l’identité, les scores, les faits rapportés et vos conclusions. L’annexe fixe reprend les huit épreuves du modèle. Vérifiez que cette liste convient au bilan. L’export contient les données nominatives en clair.</p>',
+  if(!await modal('Dernière vérification',(first?'<p>La relecture est incomplète. Chaque page portera la mention de brouillon et la signature sera omise.</p>':'')+'<p>'+dot(Object.keys(texts).length,'rubrique')+' dans le document. Vérifiez l’identité, les scores, les faits rapportés et vos conclusions. L’annexe fixe reprend les treize épreuves du modèle. Vérifiez que cette liste convient au bilan. L’export contient les données nominatives en clair.</p>',
     print==='pdf'?(first?'Télécharger un brouillon non signé':'Créer le PDF'):print?'Imprimer':'Créer le fichier Word'))return
   if(print==='pdf'){
-    const blob=produirePDF(etat.identity,texts,config.plan,cadreVerifie(),!!first)
+    const blob=produirePDF(etat.identity,texts,config.plan,{...cadreVerifie(),cabinet:config.cabinet},!!first)
     return saveBlob(blob,first?'Bilan-brouillon.pdf':'Bilan-psychomoteur.pdf')
   }
   if(!print){
-    const blob=await post('word',{identity:etat.identity,texts},true)
+    const blob=await post('word',{identity:etat.identity,texts,intro:cadreVerifie().intro||''},true)
     saveBlob(blob,'Bilan-psychomoteur.docx')
   }else{
     $('#paper').innerHTML=heading()+config.plan.map(g=>group(g,g.items.filter(r=>texts[r.id]).map(r=>
-      (g.items.length>1&&g.title!==r.label?'<h3>'+h(r.label)+'</h3>':'')+'<p>'+h(texts[r.id])+'</p>'))).join('')+
-      (etat.identity.signature?'<div class="signature">'+h(etat.identity.signature)+'</div>':'')+pageAnnexe()
+      (g.items.length>1&&g.title!==r.label?'<h3>'+h(r.label)+'</h3>':'')+(modeleWord.defs[r.id]?'<p class="definition">'+h(modeleWord.defs[r.id])+'</p>':'')+'<p>'+h(texts[r.id])+'</p>'))).join('')+
+      finHTML(config.cabinet)+pageAnnexe()
     window.print()
     $('#paper').innerHTML=''
   }
@@ -563,24 +688,11 @@ async function load(file){
   dlg.querySelectorAll('input').forEach(el=>{el.value=''})
   spinner('Ouverture du dossier…')
   const contenu=await ouvrir(await file.arrayBuffer(),pass)
-  migrerAnnexe(contenu)
-  validateFile(contenu)
-  const ancien=contenu.version===1
-  if(ancien){
-    contenu.classified=null;contenu.version=2
-    contenu.rows=contenu.rows.filter(r=>!rubriques[r.section]?.anamnese&&r.source!==1)
-    contenu.archives={}
-    for(const id of Object.keys(contenu.draft))if(rubriques[id].anamnese){
-      contenu.archives[id]=contenu.draft[id].text;delete contenu.draft[id]
-    }
-  }
-  etat=contenu;actif=Math.max(0,etat.blocks.findIndex((b,i)=>i!==1&&b));annuler=[];filtre='tout';change=ancien;ai=false
-  if(!isDirty()){proteger();isolerBrouillons()}
-  done();display(isDirty()?0:pending()||withContent().some(id=>!etat.draft[id])?1:2,true)
-  message(ancien?'Ancien dossier. Vérifiez le bloc Anamnèse et relancez le classement. Les anciennes rédactions sont en lecture seule.':'Dossier ouvert en mode local.',ancien)
+  done();ouvrirDossier(contenu)
 }
 async function nouveau(demo){
   if((change||etat.classified||etat.blocks.some(Boolean))&&!await modal('Changer de dossier','<p>Les données présentes dans cet onglet seront remplacées. Sauvegardez-les d’abord si vous souhaitez les retrouver.</p>','Remplacer',{danger:true}))return
+  suivi?.nouvelle();etatLocal(suivi?.actif?'Historique local · 10 versions':'Historique désactivé');zoomBilan=100
   dlg.innerHTML='';etat=vide();actif=0;annuler=[];filtre='tout';change=false
   if(demo){
     ai=false
@@ -589,15 +701,20 @@ async function nouveau(demo){
     etat.blocks[1]='Les parents rapportent que le sommeil est régulier.\nÀ la maison, les parents indiquent que Camille s’habille sans aide.'
     etat.blocks[2]='L’équilibre unipodal est maintenu 6 secondes.'
     etat.blocks[3]='L’enfant reproduit les rythmes avec les mains.'
-    change=true
+    changed()
   }
   display(0,true)
 }
 async function action(a,k){
   const r=etat.rows.find(x=>x.id===k),d=etat.draft[k]
   switch(a){
+    case 'historique':return historique()
+    case 'moins':return changerZoom(zoomBilan-10)
+    case 'plus':return changerZoom(zoomBilan+10)
+    case 'taille':return changerZoom(100)
     case 'nav':
       if(+k===0)return display(0,true)
+      if(!nomRequis())return
       if(!etat.classified||isDirty()){
         if(!etat.blocks.some(b=>b.trim()))return message('Saisissez quelques notes ou essayez un exemple.')
         return tri()
@@ -662,7 +779,7 @@ document.addEventListener('input',e=>{
   if(t.matches('.grow'))autoSize(t)
   if(t.id==='anamnese'){etat.blocks[1]=t.value;changed();stats()}
   if(t.id==='notes'){etat.blocks[actif]=t.value;changed();stats()}
-  if(field){etat.identity[field]=t.value;changed()}
+  if(field){etat.identity[field]=t.value;changed();if(field==='name')stats()}
   if(fact){
     if(!t.dataset.saved){record();t.dataset.saved='1'}
     const r=etat.rows.find(r=>r.id===fact)
@@ -694,10 +811,12 @@ document.addEventListener('change',async e=>{
     etat.blocks[fichierPour]+=(etat.blocks[fichierPour]?'\n':'')+await f.text();changed();display(0)
   }catch(e){fail(e)}
 })
-window.addEventListener('beforeunload',e=>{if(change||enCours){e.preventDefault();e.returnValue=''}})
+window.addEventListener('beforeunload',e=>{if((change&&!autoOK)||enCours){e.preventDefault();e.returnValue=''}})
 window.addEventListener('resize',resize)
 try{
   initialiser(await (await fetch('/api/config')).json())
+  suivi=suiviLocal(config.espace||'local',etatLocal)
+  if(!suivi.actif)statutLocal='Historique désactivé'
   display(0)
 }catch{main.textContent='Plume ne peut pas joindre son serveur local. Rouvrez l’application avec le lanceur.'}
 

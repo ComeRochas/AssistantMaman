@@ -1,4 +1,6 @@
-## Version 5
+## Version 6
+
+Les tests de `version6.test.js`, `site.test.js` et `test_version6.py` couvrent les gestes de zoom simulés, les priorités de l’historique, le chiffrement, la séparation entre sessions, le prénom et les six conclusions intermédiaires. Les appels au modèle sont simulés. Pour un essai d’interface, créer un dossier fictif, le classer puis le rédiger. Accepter une proposition, modifier le texte, refuser une nouvelle proposition, attendre la fin de l’enregistrement et actualiser la page. Dans Historique, rouvrir le bilan et vérifier la correction. Les résultats d’API historiques ne mesurent pas la version 6.
 
 Les tests de `edition.test.js` et de `test_annexe.py` vérifient les corrections d’anamnèse, les citations répétées, l’annulation, les propositions, le plan et l’annexe fixe. La suite couvre aussi la réouverture des dossiers de la version précédente et les exports.
 

@@ -50,6 +50,12 @@ regulation|Décrire la manifestation corporelle puis l’apaisement observé.|se
 communication|Mettre en situation la modalité d’échange observée.|montre du doigt pour demander|Pour formuler une demande, l’enfant utilise le pointage.
 attention|Nommer la tâche dédiée et rester au niveau du comportement ou du résultat consigné.|barrage, 3 oublis en fin de ligne|Lors de l’épreuve de barrage, je relève 3 omissions en fin de ligne.
 jeu|Décrire l’initiative et le déroulement du jeu libre.|jeu libre fait rouler les voitures|Lors du jeu libre, l’enfant fait rouler les voitures.
+retenir_tonus|Conserver uniquement le bilan tonique formulé par la praticienne.|relâchement possible avec aide|Le relâchement reste possible avec une aide.
+retenir_corps|Reformuler les seuls constats récapitulés concernant le schéma corporel.|désignation plus facile que dénomination|La désignation des parties du corps est plus aisée que leur dénomination.
+retenir_global|Reprendre le constat global explicite en gardant les réserves.|équilibre stable, dissociations plus fragiles|L’équilibre est stable. Les dissociations restent plus fragiles.
+retenir_fin|Restituer fidèlement les points retenus sur la motricité fine.|pince précise, gestes lents|La pince est précise. Les gestes restent lents.
+retenir_espace|Reprendre seulement les observations synthétiques formulées sur le repérage spatial.|repères acquis, droite gauche hésitante|Les repères spatiaux sont acquis. La distinction droite-gauche reste hésitante.
+retenir_temps|Reformuler seulement les constats récapitulatifs sur les repères temporels et le rythme.|jours acquis, synchronisation irrégulière|Les jours sont connus. La synchronisation reste irrégulière.
 """
 GUIDES = {k:(guide,note,txt) for k,guide,note,txt in
           (line.split("|") for line in LIGNES.strip().splitlines())}
@@ -57,12 +63,15 @@ assert set(GUIDES) == set(RUBRIQUES) - MANUEL
 
 def consigne(section):
     g,n,t = GUIDES[section]
+    t = t.replace("L’enfant", "[SUJET]").replace("l’enfant", "[SUJET]")
+    if section.startswith("retenir_"):
+        g += " Ce que l’on retient est déjà décidé. Reformule ces seuls éléments. Ne crée aucune nouvelle conclusion ni interprétation. Ne complète pas avec les autres rubriques."
     return (f"\nConseil propre à cette rubrique. {g}\n"
             f"Exemple fictif, uniquement pour le style. Note « {n} » → « {t} ».\n"
             "Aucun détail de cet exemple ne doit entrer dans le texte sans source validée. "
             "Ne force pas le tour de phrase. Évite les introductions administratives et les redites "
             "comme « il est rapporté que ». N’annonce pas le numéro de séance si ce n’est pas utile. "
-            "Alterne le geste comme sujet et l’enfant. Ne répète pas le titre. Écris 4/7 sous cette "
+            "Alterne le geste comme sujet et [SUJET]. Ne répète pas le titre. Écris 4/7 sous cette "
             "forme exacte, jamais en toutes lettres. Garde chaque côté, sa durée et son aide ensemble. "
             "Si une abréviation reste ambiguë, garde-la telle quelle entre guillemets, sans la développer.")
 
@@ -80,5 +89,7 @@ Pour chaque note produis une ou plusieurs phrases complètes dans l'ordre des no
 citer exactement un seul identifiant, celui de la note d'origine. Ne mélange pas deux notes.
 La balise [SUJET] représente le prénom de l'enfant. Garde cette balise exactement là où le prénom est utile.
 N'invente aucun prénom. Remplace les autres masques par leur rôle explicite si possible.
+Privilégie [SUJET] à « l’enfant » pour désigner le patient, même si les notes ne répètent pas son prénom.
+Commence directement par le fait. Supprime les formules « D’après les éléments recueillis » et « Selon les éléments recueillis ». Garde toute attribution explicite aux parents ou à un tiers.
 N'introduis pas d'énoncé générique tel que « D'après l'anamnèse » ni de numéro de séance ajouté.
 Si le texte fourni est naturel et précis, conserve sa formulation. La fidélité prime."""

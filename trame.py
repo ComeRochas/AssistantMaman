@@ -55,7 +55,7 @@ groupe("Régulation tonique et posturale", "Tonus", r"""
 fond | Tonus de fond | Ballant, extensibilité, détente passive et latéralité tonique à l’examen. | tonus (?:de )?fond|ballant (?:des? |du )?(?:poign|chevill|pied)|extensibil|mobi\w* passiv|lateralite tonique|relachement passif
 soutien | Tonus de soutien | Résistance aux poussées, maintien axial lors du déséquilibre provoqué. | poussees?|tonus (?:de )?soutien|resist.*(?:tronc|assis)
 action | Tonus d’action | Syncinésies en mouvement, marionnettes et diadococinésies. | syncin|diadoc|marionnettes|tonus d.action
-*retenir_tonus | Ce que l’on retient | Conclusion tonique formulée par la praticienne. | retenir tonus
+retenir_tonus | Ce que l’on retient | Conclusion tonique formulée par la praticienne. | retenir tonus
 """)
 groupe("Intégration du schéma corporel", "Schéma corporel", r"""
 corps | Connaissance des parties du corps | Somatognosie, désignation ou dénomination et image du corps. | somatogn|parties du corps|nomme .*corps|designe .*coude|image du corps
@@ -64,7 +64,7 @@ puzzle | Puzzle du corps | Assemblage et orientation du corps humain uniquement.
 imitation | Imitation de gestes | Imitation des bras, mains et doigts, en miroir ou en direct. | imit.*(?:bras|doigt|main|geste|miroir)|gestes (?:des? |simples|complexes|en miroir)|reproduit .*gestes
 postures | Imitation de postures | Postures du corps entier en miroir ou en vérité. | imit.*posture|postures? (?:en |statiques?)
 gnosies | Gnosies tactiles digitales | Discrimination du doigt stimulé. | gnosie.*(?:tact|digit)|doigt.*(?:stimule|touche)|discrimination tactile|tactile digitale
-*retenir_corps | Ce que l’on retient | Conclusion de la praticienne sur le schéma corporel. | retenir schema
+retenir_corps | Ce que l’on retient | Conclusion de la praticienne sur le schéma corporel. | retenir schema
 """)
 groupe("Modulation sensorielle", "Modulation sensorielle", r"""
 modulation | Modulation sensorielle | Réactions sensorielles mises en évidence au bilan ou analyse sensorielle explicite. | modulation sensorielle|propriocept|pressions profondes|stimulations? (?:sensori|vestibul)|en seance.*bruit
@@ -76,7 +76,7 @@ statique | Équilibre statique | Maintien immobile, appui unipodal, équilibre s
 ballon | Coordinations visuo-motrices | Lancer, réception, visée, rebond, balle, ballon ou sac lesté. | ball(?:on|e)s?\b|sac(?:het)? leste|attrap|lancer|rebond|shoot
 dissociation | Dissociations motrices | Séquences segmentaires coordonnées et automatisation hors rythme imposé. | dissoc|tic.tac|escrimeur|animal prehist|arbre.riviere
 *reflexes | Réflexes archaïques | Ne conserver que les constats explicitement choisis par la praticienne. | reflexe|moro|rtac|rtsc|babinski|galant
-*retenir_global | Ce que l’on retient | Conclusion motrice explicite de la praticienne. | retenir (?:motricite )?globale
+retenir_global | Ce que l’on retient | Conclusion motrice explicite de la praticienne. | retenir (?:motricite )?globale
 """)
 groupe("Habiletés oculo-manuelles et motricité fine", "Motricité fine", r"""
 dexterite | Dextérité digitale et praxies manuelles | Opposition, pince isolée, déliement, prono-supination, qualité des gestes symboliques. | oppos.*pouce|pouce[ /-]*(?:index|autres|doigts)|prono.?supi|delie.*digit|pince (?:fine|superieure)|gestes? mime|dexterite|coordinations? bi.?manuelle
@@ -84,7 +84,7 @@ oculo | Coordinations oculo-manuelles | Manipulations guidées par le regard, la
 graphisme | Graphisme et écriture | Posture au bureau pendant la trace, crayon, feuille, trajet, formes et écriture. | graphis|crayon|trace|stylo|feuille|ecriture|ecrit |suivi (?:de |du )?trajet|frises?|formes geometriques|copie (?:de |du )?(?:figure|triangle|carre)
 habillage | Praxies de l’habillage | Habillage réellement observé en séance, boutons et fermetures. | praxies? .*habillage|bouton|fermeture eclair|enfile (?:son|sa|ses)|retire (?:son|sa|ses)
 bucco | Praxies bucco-linguo-faciales | Mouvements volontaires des lèvres, des joues et de la langue. | bucco|gonfl.*joue|claqu.*langue|souffl.*(?:bougie|joue)|tir.*langue
-*retenir_fin | Ce que l’on retient | Conclusion explicite sur la motricité fine. | retenir (?:motricite )?fine
+retenir_fin | Ce que l’on retient | Conclusion explicite sur la motricité fine. | retenir (?:motricite )?fine
 """)
 groupe("Latéralité", "Latéralité", r"""
 lateralite | Latéralité | Préférences fonctionnelles manuelle, oculaire et pédestre évaluées. Ni repérage D/G, ni main du crayon seule. | lateralite|dominance|oeil (?:directeur|dominant)|prefer.*oeil (?:droit|gauche)|preference (?:manuelle|oculaire|pedestre)|usuelle? (?:manuelle|oculaire)|droitier|gaucher
@@ -92,10 +92,12 @@ lateralite | Latéralité | Préférences fonctionnelles manuelle, oculaire et p
 groupe("Organisation spatiale", "Espace", r"""
 espace | Repères et ajustement à l’espace | Vocabulaire spatial, se placer, adapter ses pas ou reproduire un parcours. | reperes? (?:spat|dans l.espace)|notions? spat|nombre de pas|ajust.*(?:distance|pas)|placement.*chaise|adapt.*espace|vocabulaire spatial|repro.*parcours
 orientation | Orientation spatiale | Droite et gauche sur soi, autrui ou objets, croisement, orientation sur plan. | droite (?:et |ou |/ ?)?gauche|d ?/ ?g|sur (?:(?:l[ae] )?plan|soi|autrui)|(?:droite|gauche) sur (?:lui|elle|moi)|orientation|ligne mediane|reversibilite|plan (?:reussi|echoue)|(?:2|3|trois) objets
+retenir_espace | Ce que l’on retient | Conclusion explicite de la praticienne sur l’organisation spatiale. | retenir (?:organisation )?(?:espace|spatiale)
 """)
 groupe("Organisation temporelle", "Temps", r"""
 temps | Repères temporels | Temps social, jours, mois, chronologie et routines comme repères. | jours (?:de la )?semaine|reperes? (?:de temps|temp)|temps social|chronologie|hier.*demain|saisons|mois de l.annee
 rythme | Organisation rythmique | Tempo, frappes, synchronisation sur métronome et rythmes reproduits. | rythm|tempo\b|metronome|frappes?|synchronisation.*marche
+retenir_temps | Ce que l’on retient | Conclusion explicite de la praticienne sur l’organisation temporelle. | retenir (?:organisation )?(?:temps|temporelle)
 """)
 groupe("Régulation tonico-émotionnelle", "Régulation émotionnelle", r"""
 regulation | Régulation tonico-émotionnelle | Émotions et stratégies corporelles observées en séance, hors récit parental. | tonico.emotion|en seance.*(?:apaise|colere|emotion)|apaisement en seance

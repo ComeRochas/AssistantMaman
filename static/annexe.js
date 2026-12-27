@@ -8,18 +8,23 @@ export const annexeFixe={
     "Échelle DF-MOT 13-48 mois Évaluation qualitative du développement moteur fonctionnel du jeune enfant",
     "Test M-ABC 2 Batterie d’évaluation de la performance motrice chez l’enfant",
     "Test EMG Évaluation de la motricité gnosopraxique distale",
+    "Échelle BHK Évaluation rapide et étalonnée de l’écriture chez l’enfant",
+    "Figure complexe de Rey",
     "Somatognosie Évaluation étalonnée de la connaissance du vocabulaire corporel (Bergès)",
-    "Epreuve graphique d’organisation perceptive de Bender/Santucci",
+    "Epreuve graphique d’organisation perceptive de Santucci / de Bender",
     "Items du Bilan de Marthe Vyl",
-    "Observation clinique Évaluation qualitative des habiletés motrices, des compétences émotionnelles, des fonctions exécutives en situation libre ou dirigée"
+    "Observation clinique Évaluation qualitative des habiletés motrices, des compétences émotionnelles, des fonctions exécutives en situation libre ou dirigée",
+    "Test de reconnaissance émotionnelle Évaluation étalonnée de l’identification émotionnelle (Unige)",
+    "Questionnaire DCDQ-FE sur le développement de la coordination Dépistage du trouble développemental des coordinations (TDC)",
+    "Test BMT-i Batterie d'évaluation des apprentissages et des fonctions cognitives"
   ],
   "mention": "Ce compte-rendu de bilan psychomoteur est une pièce du dossier médical. Conformément aux dispositions prévues par la loi du 4 Mars 2002, le patient ou son(ses) représentant(s) léga(ux)l en dispose(nt) librement. Nul n’est en droit de le consulter ou de l’obtenir sans avoir recueilli préalablement le consentement du patient ou de son(ses) représentant(s) léga(ux)l."
 }
-const versionsAnnexe=[false,true].map(ancienne=>{
-  const a=annexeFixe
-  const liste=ancienne?a.tests.filter(t=>!t.includes('DF-MOT')).map(t=>t.replace('Bender/Santucci','Santucci')):a.tests
-  return [a.titre,a.intro,a.legende,...liste,a.mention].join(' ')
-})
+const versionsAnnexe=(()=>{
+  const a=annexeFixe, huit=[0,1,2,3,6,7,8,9].map(i=>a.tests[i].replace('Santucci / de Bender','Bender/Santucci'))
+  const sept=huit.filter(t=>!t.includes('DF-MOT')).map(t=>t.replace('Bender/Santucci','Santucci'))
+  return [a.tests,huit,sept].map(t=>[a.titre,a.intro,a.legende,...t,a.mention].join(' '))
+})()
 export function sansAnnexe(texte){
   let pos=-1
   for(const titre of texte.matchAll(/\bPRINCIPES\s+DU\s+BILAN\s+PSYCHOMOTEUR\b/gu))pos=titre.index
