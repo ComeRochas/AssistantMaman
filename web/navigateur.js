@@ -2,7 +2,7 @@
 const wr=WEBREGLES, origines=[...WEBPLAN.sources,'Ajout de la praticienne']
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('œ','oe').replaceAll('’',"'")
 const indicateurs=Object.entries(wr.indices).map(([k,re])=>[k,new RegExp(re)])
-const risque=new RegExp(wr.risk),reserve=new RegExp(wr.protege),pref=new RegExp(wr.pref),absent=new RegExp(wr.absent)
+const suiviCourant=new RegExp(wr.suivi),risque=new RegExp(wr.risk),reserve=new RegExp(wr.protege),pref=new RegExp(wr.pref),absent=new RegExp(wr.absent)
 async function demarrer(){
   if(!HORS_LIGNE){
     const res=await fetch('/api/config',{cache:'no-store'})
@@ -10,21 +10,32 @@ async function demarrer(){
   }
   return WEBPLAN
 }
-function masquerWeb(texte,prive={}){
+// En classement, le masquage conserve un repère par mot, y compris pour un alias composé.
+function masquerWeb(texte,prive={},positions=false){
   const rep=[...((prive.name||'')+' '+(prive.surname||'')).matchAll(/[\p{L}\d’_-]{2,}/gu)].map(x=>x[0])
   rep.push(...(prive.mask||'').split('\n').map(x=>x.trim()).filter(Boolean))
-  for(const x of rep.sort((a,b)=>b.length-a.length))texte=texte.replace(new RegExp('(?<![\\p{L}\\d])'+x.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&')+'(?![\\p{L}\\d])','giu'),'[PERSONNE]')
-  return texte.replace(/\S+@\S+\.\S+/g,'[COURRIEL]').replace(/(?<!\d)(?:\+33\s?|0)[1-9](?:[ .-]?\d{2}){4}(?!\d)/g,'[TÉLÉPHONE]').replace(/(?<!\d)\d{1,2}[./-]\d{1,2}[./-](?:\d{4}|\d{2})(?!\d)/g,'[DATE]')
+  const cacher=val=>match=>positions?match.replace(/\S+/gu,val):val
+  for(const x of rep.sort((a,b)=>b.length-a.length)){
+    const mot=positions?x.replace(/[•\s]+/gu,' ').trim():x
+    if(mot)texte=texte.replace(new RegExp('(?<![\\p{L}\\d])'+mot.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}\\d])','giu'),cacher('[PERSONNE]'))
+  }
+  return texte.replace(/\S+@\S+\.\S+/g,cacher('[COURRIEL]')).replace(/(?<!\d)(?:\+33\s?|0)[1-9](?:[ .-]?\d{2}){4}(?!\d)/g,cacher('[TÉLÉPHONE]')).replace(/(?<!\d)\d{1,2}[./-]\d{1,2}[./-](?:\d{4}|\d{2})(?!\d)/g,cacher('[DATE]'))
 }
-function unites(blocs){
+function unites(blocs,documents=false){
   const u=[]
   if(blocs.join('').length>95000)throw Error('Le dossier dépasse 95 000 caractères.')
   blocs.forEach((b,source)=>{
-    for(const text of b.split(/(?:\r?\n)+|(?<=[;!?…])\s+|(?<=\.)\s+(?=[A-ZÀ-Ü0-9])|[•]+/).map(x=>x.trim()).filter(Boolean))
+    // Aucune coupure en mode IA. Le mode de secours hors ligne reste ponctuation + lexique.
+    const fragments=documents?[b]:b.split(/(?<=[;!?…])\s+|(?<=\.)\s+(?=[A-ZÀ-ÜŒ0-9])|[•]+/)
+    for(const text of fragments.map(x=>x.trim()).filter(x=>/[^•\s]/u.test(x)))
       u.push({source,text,id:u.length+1})
   })
   if(!u.length)throw Error('Saisissez quelques observations.')
   return u
+}
+function documentWeb(u,p){
+  const texte=masquerWeb(u.text.replace(/[•\s]+/gu,' ').trim(),p.private,true)
+  return {id:u.id,origine:origines[u.source],texte}
 }
 function donner(u,p){
   let s=u.text
@@ -76,32 +87,56 @@ function segmentsWeb(u){
   parts.push(u.text.slice(start).trim())
   return parts.map(extrait=>({extrait,statut:'fait',rubrique:repereWeb(extrait,u.source)}))
 }
-function morceauxWeb(u,rs,p){
-  const full=u.text,masque=p.ai?donner(u,p).texte:full
-  if(rs.length===1&&['',masque].includes(rs[0].extrait))return [[full,rs[0]]]
-  if(masque!==full||!rs.length)return [[full,{}]]
-  let debut=0
-  const parts=[]
+// Les indices sont inclusifs, commencent à 1 et portent sur les mots, jamais sur les lignes.
+function plagesWeb(u,rs){
+  const mots=[...u.text.matchAll(/[^•\s]+/gu)]
+  const lire=(a,b)=>u.text.slice(mots[a-1].index,mots[b-1].index+mots[b-1][0].length)
+  const erreur={statut:'limites',rubrique:'revoir'}
+  const complet=()=>[[lire(1,mots.length),erreur]]
+  const plages=[]
+  let pos=1
   for(const r of rs){
-    const pos=r.extrait?.trim()?full.indexOf(r.extrait,debut):-1
-    if(pos<0)return [[full,{}]]
-    const gap=full.slice(debut,pos).trim()
-    if(/[\p{L}\d]/u.test(gap))parts.push([gap,{}])
-    parts.push([r.extrait.trim(),r]);debut=pos+r.extrait.length
+    if(!Number.isInteger(r.debut)||!Number.isInteger(r.fin)||r.debut<pos||r.fin<r.debut||r.fin>mots.length)return complet()
+    // Préserver les mots oubliés avec leur contexte, sans les valider automatiquement.
+    if(r.debut!==pos){
+      if(!plages.length)plages.push({debut:1,fin:r.fin,...erreur})
+      else Object.assign(plages.at(-1),{fin:r.debut-1,...erreur})
+    }
+    if(!plages.length||plages.at(-1).fin<r.debut)plages.push({...r})
+    pos=r.fin+1
   }
-  if(/[\p{L}\d]/u.test(full.slice(debut)))parts.push([full.slice(debut).trim(),{}])
-  return parts
+  if(!plages.length)return complet()
+  if(pos<=mots.length)Object.assign(plages.at(-1),{fin:mots.length,...erreur})
+  const morceaux=[]
+  for(const r of plages){
+    const t=lire(r.debut,r.fin),avant=morceaux.at(-1)
+    if(avant&&precisionLiee(avant[0],t)){
+      avant[0]=lire(avant[1].debut,r.fin)
+      avant[1].fin=r.fin
+      if(avant[1].rubrique!==r.rubrique||r.statut!=='fait')avant[1].statut='limites'
+    }else morceaux.push([t,r])
+  }
+  return morceaux
+}
+function precisionLiee(avant,t){
+  const n=norm(t).trim()
+  return /^(?:[.,!?…;:)\]]+$|\([^()]*\)[.,;!?]?$|\[[^\[\]]*\][.,;!?]?$)/u.test(n)||
+    /^(?:(?:ce qui (?:est|semble) )?(?:habituel|normal|attendu|classique|frequent|adapte|coherent|courant)e?s? (?:a|pour|vu|compte tenu de) (?:cet |son |l[' ]|leur )?age\b|(?:ce qui|notamment|en particulier|c'est.a.dire)\b)/.test(n)||
+    (avant.match(/\(/g)||[]).length>(avant.match(/\)/g)||[]).length
 }
 function verifierWeb(quote,src,r,contexte){
+  quote=quote.replace(/[•\s]+/gu,' ').trim()
   const t=norm(quote),local=repereWeb(quote,src)
   let k=Object.hasOwn(rubriques,r.rubrique)?r.rubrique:'revoir',statut=r.statut,issue=''
-  if(!permis(k,src)||(!permis(local,src)&&['revoir','passation','entretien','posture','dynamique','regulation','modulation','habillage','jeu','graphisme','communication'].includes(k)))return ['revoir',wr.hors]
+  if(!permis(k,src)||(!permis(local,src)&&!(k==='entretien'&&/\bentretien\b/.test(t))&&['revoir','passation','entretien','posture','dynamique','regulation','modulation','habillage','jeu','graphisme','communication'].includes(k)))return ['revoir',wr.hors]
+  if(statut==='limites')return [k,'Découpage incertain · vérifier le passage complet']
   if(k==='posture'&&pref.test(t)&&!/appui|axial|axe|stabil|voute|pieds|genoux|tronc/.test(t))k='passation'
   if(statut==='sans'&&k===local&&absent.test(t))statut='fait'
   if(src===4)issue='Trame mixte · confirmer que ce passage concerne l’enfant'
   else if(risque.test(t)||/\b(ou bien|a choisir|reussi ou|echoue ou|a trancher|(?:im)?mature ou|(?:non )?acquis ou|present ou|bon ou|stable ou|droite ou gauche)\b/.test(t))issue='Question, option ou texte à vérifier'
   else if(rubriques[k]?.manual||reserve.test(t))issue=wr.motifs.clinique
   else if(statut!=='fait'||k==='revoir')issue=wr.motifs[statut]||wr.motifs.sans
+  else if(src===1&&k==='soins'&&suiviCourant.test(t))issue=wr.avisSuivi
   else if(quote.length>600)issue='Passage long à scinder'
   else if(src===0&&/\b(ecg|courrier au medecin)\b/.test(t))issue=wr.motifs.dossier
   else if(src===1&&'dynamique statique habillage jeu modulation ballon oculo lateralite graphisme fond action soutien gnosies imitation dexterite regulation'.split(' ').includes(k))issue='Distinguer ce qui est rapporté de ce qui est observé'
@@ -116,12 +151,13 @@ function verifierWeb(quote,src,r,contexte){
 function conflitsWeb(rows){
   const vus=new Set(),tests=new Map()
   for(const r of rows){
-    const t=norm(r.quote).replace(/[.; ]+$/g,'')
+    const t=norm(r.quote.replace(/[•\s]+/gu,' ')).replace(/[.; ]+$/g,'')
     if(vus.has(t))r.issue=wr.motifs.doublon
     vus.add(t)
     for(const [pat,nom] of [[/\bplan\b/,'plan'],[/\b(doigts?|mains?|distale?)\b.*\d+\s*\/|\b(imit|gest)\w*.*\d+\s*\/.*doigts/,'doigts'],[/\bbras\b.*\d+\s*\//,'bras'],[/\b(balle|rebond)\b/,'balle'],[/\bsac leste\b/,'sac'],[/oeil (directeur|dominant)/,'œil']]){
       if(!pat.test(t))continue
       const val=(t.match(/\b\d+\s*\/\s*\d+\b/g)||[]).join(',').replaceAll(' ','')
+      if(new Set(val.split(',')).size>1)r.issue='Plusieurs scores à comparer · '+nom
       const cote=nom==='œil'?(t.match(/\b(d|g|droite?|gauche)\b/g)||[]).join(','):''
       const sens=/sans erreur/.test(t)?'+':/echou|echec|erreur|ne .*pas|non (acqui|reussi)|rate/.test(t)?'-':/reuss|sans faute|acqui|correct|parfait/.test(t)?'+':''
       if(!tests.has(nom))tests.set(nom,[])
@@ -132,27 +168,25 @@ function conflitsWeb(rows){
   for(const r of rows)if(r.issue)r.section='revoir'
 }
 async function classerWeb(p){
-  const units=unites(p.blocks),answer=new Map(),rows=[]
+  const units=unites(p.blocks,p.ai),answer=new Map(),rows=[]
   if(p.ai)for(const parents of [true,false]){
-    const lot=units.filter(u=>(u.source===1)===parents)
-    for(let i=0;i<lot.length;i+=85){
-      const groupe=lot.slice(i,i+85)
-      const notes=groupe.map((u,j)=>({...donner(u,p),id:j+1}))
-      const result=await envoyerIA({task:'sort',parents,notes,confirmed:p.confirmed})
-      for(const r of result.extraits){
-        const id=groupe[r.id-1]?.id
-        if(id)answer.set(id,[...(answer.get(id)||[]),r])
-      }
+    const groupe=units.filter(u=>(u.source===1)===parents)
+    if(!groupe.length)continue
+    const notes=groupe.map((u,j)=>({...documentWeb(u,p),id:j+1}))
+    const result=await envoyerIA({task:'sort',parents,notes,confirmed:p.confirmed})
+    if(!Array.isArray(result.extraits)||result.extraits.some(r=>!r||!Number.isInteger(r.id)||!groupe[r.id-1]))continue
+    for(const r of result.extraits){
+      const id=groupe[r.id-1].id
+      if(!answer.has(id))answer.set(id,[])
+      answer.get(id).push(r)
     }
   }
-  const voisins=new Map()
-  for(let n=0;n<units.length;n++){
-    const u=units[n]
-    voisins.set(u.id,norm(units.slice(Math.max(0,n-4),n+5).filter(x=>x.source===u.source).map(x=>x.text).join(' ')))
-  }
-  for(const u of units)for(const [quote,r] of morceauxWeb(u,p.ai?answer.get(u.id)||[]:segmentsWeb(u),p)){
-    const [suggested,issue]=verifierWeb(quote,u.source,r,voisins.get(u.id))
-    rows.push({id:'n'+(rows.length+1),unit:u.id,source:u.source,text:quote,quote,issue,section:suggested,suggested})
+  for(const u of units){
+    const morceaux=p.ai?plagesWeb(u,answer.get(u.id)||[]):segmentsWeb(u).map(r=>[r.extrait,r])
+    for(const [quote,r] of morceaux){
+      const [suggested,issue]=verifierWeb(quote,u.source,r,norm(quote.replace(/[•\s]+/gu,' ')))
+      rows.push({id:'n'+(rows.length+1),unit:u.id,source:u.source,text:quote,quote,issue,section:suggested,suggested})
+    }
   }
   for(const a of [false,true])conflitsWeb(rows.filter(r=>(r.source===1)===a))
   return rows
@@ -250,6 +284,6 @@ async function post(route,p){
   if(route==='word')return wordWeb(p.identity,p.texts)
   if(route==='sort')return classerWeb(p)
   if(route==='write')return redigerWeb(p)
-  if(route==='preview')return p.blocks?unites(p.blocks).map(u=>donner(u,p)):Object.entries(p.parts).filter(([id])=>!rubriques[id].manual).flatMap(([k,fs])=>contenuWeb(k,fs,p))
+  if(route==='preview')return p.blocks?unites(p.blocks,true).map(u=>documentWeb(u,p)):Object.entries(p.parts).filter(([id])=>!rubriques[id].manual).flatMap(([k,fs])=>contenuWeb(k,fs,p))
   throw Error('Fonction inconnue.')
 }

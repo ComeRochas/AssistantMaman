@@ -1,4 +1,4 @@
-PLUME 3  •  Bilans psychomoteurs
+PLUME 4  •  Bilans psychomoteurs
 
 UTILISATION SUR LE SITE PRIVÉ
 
@@ -7,8 +7,16 @@ saisir. Vérifiez le mode en haut de la page. « OpenAI activé » indique
 que le site a reçu sa configuration. La disponibilité des crédits
 se vérifie à part. L’exemple et les dossiers rouverts démarrent en mode local.
 
+Pour une dictée, gardez les notes de l’entretien dans Anamnèse et les
+autres observations dans Notes libres. Aucun besoin de passer à la ligne.
+Cliquez sur Classer mes notes. Vérifiez le contenu avant envoi.
+Les notes à vérifier suivent l’ordre du bilan. Celles sans proposition
+se trouvent en bas. Le bouton de découpage permet aussi de réunir deux
+extraits voisins non modifiés. Pour refaire un classement, activez OpenAI
+puis choisissez Reclasser avec OpenAI dans Classement.
+
 Après avoir collé un texte avec titres, cliquez sur Classer mes notes
-et gardez « Reprendre les titres du document » coché. Vérifiez le classement.
+et cochez « Reprendre les titres du document ». Vérifiez le classement.
 « Conserver le texte » garde les formulations et ne coûte rien.
 « Réviser avec l’IA » demande une révision légère sur le site configuré.
 Les paragraphes déjà créés restent disponibles. Utilisez Reformuler pour

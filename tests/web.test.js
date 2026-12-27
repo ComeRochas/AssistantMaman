@@ -23,7 +23,7 @@ test('les huit dossiers passent dans la version autonome',async()=>{
   let n=0,nok=0
   for(const dossier of readdirSync(base)){
     const ref=JSON.parse(readFileSync(new URL(dossier+'/attendu.json',base)))
-    const blocks=[0,1,2,3,4].map(i=>ref.filter(x=>x.source===i).map(x=>x.note).join('\n'))
+    const blocks=[0,1,2,3,4].map(i=>ref.filter(x=>x.source===i).map(x=>x.note).join(' • '))
     const res=await moteur.classerWeb({blocks})
     for(const [j,gold] of ref.entries()){
       const sel=res.filter(r=>r.unit===j+1)

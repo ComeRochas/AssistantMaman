@@ -10,9 +10,17 @@ Application de préparation et de relecture de bilans psychomoteurs. Le dépôt 
 | Ordinateur avec API | Lanceur Mac ou Windows | Même interface, rédaction par modèle et vérifications complémentaires en Python, clé de session facultative. |
 | Site privé | URL délivrée au propriétaire | Traitement dans l’onglet en mode local. Relais API activable avec un secret serveur et authentification. |
 
-## Version 3
+## Version 4
 
-Les trois versions repèrent les titres des textes déjà rédigés avant de proposer le tri habituel. Le découpage par titres est facultatif. Un texte sans titre ou sous un titre inconnu peut rester sous le dernier titre reconnu. Vérifier les frontières de chaque paragraphe, notamment les rubriques facultatives. En cas de doute, décocher cette option ou déplacer les extraits. **Conserver le texte** laisse les phrases en l’état. Le rapprochement des lignes modifie les espaces et les sauts de paragraphe.
+Pour classer une dictée, vérifiez que le bouton en haut de la page affiche **OpenAI activé**. Renseignez **Anamnèse** puis **Notes libres**. Une dictée continue convient. Vous pouvez aussi distinguer les séances dans les autres onglets. Cliquez sur **Classer mes notes**, contrôlez l’aperçu masqué, puis confirmez. Pour reprendre un dossier déjà classé, ouvrez le classement puis choisissez **Reclasser avec OpenAI**. Seules les corrections encore rattachables à un extrait identique sont réutilisables.
+
+La file **À vérifier** suit le plan affiché du bilan, à égalité dans l’ordre des sources. Les extraits sans proposition viennent en dernier. Utilisez le menu pour décider, même si Plume suggère une rubrique. Le bouton de découpage permet de scinder. Avec deux citations voisines non réécrites d’une même source classée par l’IA, il permet aussi de les réunir ou de déplacer la séparation. L’aperçu utilise l’ordre de la dictée d’origine, même si les deux éléments ont été classés dans des rubriques éloignées. Les éléments corrigés reviennent dans **À vérifier**. Ces corrections sont locales et sans appel payant.
+
+Le [guide du classement](docs/Classement.md) explique le format de la requête, le rôle de chaque instruction, les contrôles et les limites des mesures. La version sans IA utilise toujours un lexique et la ponctuation. Elle n’offre pas la même compréhension du contexte.
+
+## Reprendre un bilan déjà rédigé
+
+Les trois versions repèrent les titres des textes déjà rédigés avant de proposer le tri habituel. Le découpage par titres est facultatif. Un texte sans titre ou sous un titre inconnu peut rester sous le dernier titre reconnu. Vérifier les frontières de chaque paragraphe, notamment les rubriques facultatives. Pour utiliser les titres, cochez explicitement la case proposée. Laissez-la décochée pour une dictée. **Conserver le texte** laisse les phrases en l’état. Le rapprochement des lignes modifie les espaces et les sauts de paragraphe.
 
 Sur le site privé avec IA, **Réviser avec l’IA** applique une consigne de révision légère à chaque nouvelle rubrique. Chaque phrase doit être rattachée à une source unique, dans l’ordre du texte. Le prénom renseigné peut être remis localement à la place du marqueur de l’enfant. Les autres noms masqués peuvent disparaître. Utiliser **Restaurer** pour revenir à la version d’origine. Un crédit insuffisant interrompt la file et le mode de révision maintient la version d’origine des rubriques non traitées. Le lanceur Python utilise son mode de reformulation habituel pour la rédaction assistée.
 
@@ -60,7 +68,7 @@ Les modèles par défaut sont modifiables dans les variables d’environnement o
 
 | Fonction | Modèle | Choix |
 | --- | --- | --- |
-| Classement | gpt-6.3-astra | Comparer les contextes proches, attribuer des extraits et relever les incertitudes. Lots de 85 unités au plus, effort moyen. |
+| Classement | gpt-6.3-astra | Délimiter et classer dans le même appel, effort moyen. Un appel pour le bloc parental et un pour les autres sources. Seuls les lots renseignés sont envoyés. |
 | Rédaction | gpt-6.2-sol | Un appel par sous-partie renseignée et non réservée, effort faible. Deux sous-parties au plus en parallèle. |
 | Seconde lecture | gpt-6.2-sol | Appel distinct et facultatif sur les phrases et leurs sources. Les deux appels peuvent commettre la même erreur. |
 
@@ -68,7 +76,7 @@ Le nombre d’appels est indiqué avant confirmation. Réessai unique sur certai
 
 ### Pourquoi une étape de classement séparée
 
-Dans la première version, certains champs obligatoires pouvaient recevoir une formulation en l’absence de constat. La rédaction se faisait à partir de valeurs reformulées. Une erreur d’extraction devenait alors difficile à identifier. Ici le modèle propose une rubrique et une citation. Le programme récupère le texte de la source. Une omission, une citation introuvable, une ambiguïté ou un conflit détecté entraîne une demande de vérification. Un lot ne voit pas les autres lots. Les règles globales sur les doublons et quelques contradictions ne couvrent pas tous les cas.
+Dans la première version, certains champs obligatoires pouvaient recevoir une formulation en l’absence de constat. La rédaction se faisait à partir de valeurs reformulées. Une erreur d’extraction devenait alors difficile à identifier. Ici le modèle propose une rubrique et deux indices de mots. Le programme récupère le texte de la source. Une omission, un intervalle invalide, une ambiguïté ou un conflit détecté entraîne une demande de vérification. Un lot ne voit pas les autres lots. Les règles globales sur les doublons et quelques contradictions ne couvrent pas tous les cas.
 
 Chaque phrase générée référence les observations autorisées. Les identifiants inconnus bloquent le paragraphe. Des règles signalent notamment les nombres modifiés, quelques différences de côté, de personne et d’unité, les négations et certaines interprétations. Une référence valide ne prouve pas qu’une phrase est exacte.
 
@@ -77,7 +85,7 @@ Chaque phrase générée référence les observations autorisées. Les identifia
     python3 web/construire.py dist/server
     python3 web/construire.py . --offline
 
-La première commande assemble le Worker ES module dans dist/server/index.js. La seconde reconstruit Essayer-Plume.html. Les rôles, les exemples et les schémas viennent de Python. La version web exécute ses contrôles lexicaux dans le navigateur, avec des règles plus courtes pour la rédaction. Comparer les résultats avant de changer de version. Les relevés d’API proviennent de la version Python. Le site appelle uniquement le relais de même origine après aperçu et confirmation. Les données d’identité et les exports restent dans le navigateur. Les requêtes confirmées ne contiennent que les textes prétraités, leur origine, les paramètres de la tâche et, si nécessaire, les phrases à contrôler.
+La première commande assemble le Worker ES module dans dist/server/index.js. La seconde reconstruit Essayer-Plume.html. Les rôles, les exemples et les schémas viennent de Python. La version web exécute ses contrôles lexicaux dans le navigateur, avec des règles plus courtes pour la rédaction. Comparer les résultats avant de changer de version. Les anciens relevés de tests fictifs proviennent de la version Python précédente. Le site appelle uniquement le relais de même origine après aperçu et confirmation. Les données d’identité et les exports restent dans le navigateur. Les requêtes confirmées ne contiennent que les textes prétraités, leur origine, les paramètres de la tâche et, si nécessaire, les phrases à contrôler.
 
 Le Worker est prévu pour un site privé avec authentification ChatGPT. Le relais utilise l’identité fournie par la plateforme et le secret serveur OPENAI_API_KEY. Ne pas déployer sur un serveur qui relaie un en-tête d’identité fourni par l’appelant. Ne pas servir app.py sur Internet. GitHub Pages peut seulement servir la démonstration autonome sans IA. Les modifications de cette branche ne déploient pas automatiquement le site privé.
 

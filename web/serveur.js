@@ -14,8 +14,9 @@ function preparerRequete(p){
   const donnees=notes.map(({id,origine,texte})=>({id,origine,texte}))
   let input,instructions,schema
   if(task==='sort'){
-    if(typeof parents!=='boolean'||notes.length>85||notes.some((n,i)=>n.id!==i+1||(n.origine===IA.plan.sources[1])!==parents))throw Error()
-    instructions=IA.sort[+parents];schema=IA.schemas[+parents];input=donnees
+    if(typeof parents!=='boolean'||notes.length>4||new Set(notes.map(n=>n.origine)).size!==notes.length||notes.some(n=>!IA.plan.sources.includes(n.origine))||notes.some((n,i)=>n.id!==i+1||(n.origine===IA.plan.sources[1])!==parents))throw Error()
+    instructions=IA.sort[+parents];schema=IA.schemas[+parents];input=donnees.map(n=>({...n,
+      texte:n.texte.trim().split(/\s+/u).map((w,i)=>(i+1)+':'+w).join(' ')}))
   }else if(task==='write'||task==='audit'){
     if(!Object.hasOwn(items,section)||items[section].manual||notes.some(n=>typeof n.id!=='string'||!/^[a-z0-9-]{1,60}$/.test(n.id)||
        (items[section].anamnese&&n.origine!==IA.plan.sources[1])))throw Error()

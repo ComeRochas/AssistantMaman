@@ -5,7 +5,7 @@ WEB=Path(__file__).resolve().parent
 BASE=WEB.parent
 sys.path.insert(0,str(BASE))
 from trame import PLAN, INDICES, RUBRIQUES, SOURCES, MANUEL
-from classement import CONSIGNES, DIRECTIVES, TRI, TRI_SEANCES, MOTIFS, HORS, PRIORITES, RISK, PROTEGE, PREFERENCE, NON_PASSE
+from classement import SUIVI_COURANT, SUIVI_MESSAGE, CONSIGNES, DIRECTIVES, TRI, TRI_SEANCES, MOTIFS, HORS, PRIORITES, RISK, PROTEGE, PREFERENCE, NON_PASSE
 from redaction import STYLE, AUDIT, VERIF, ABREV
 from style import GUIDES, consigne, REVISION
 from word import docx
@@ -22,7 +22,7 @@ def assemble(target,offline=False):
     pieces["word/document.xml"]=re.sub('<w:body>.*?<w:sectPr>','<w:body>PLUMEBODY<w:sectPr>',pieces["word/document.xml"],flags=re.S)
     plan=dict(plan=PLAN,sources=SOURCES,web=True,offline=offline,ready=False,models=dict(sort="gpt-6.3-astra",write="gpt-6.2-sol",audit="gpt-6.2-sol"))
     rules=dict(vigilance=MOTIFS_SEMANTIQUES,indices={k:v.pattern for k,v in INDICES.items()},priorites=PRIORITES,
-               motifs=MOTIFS,hors=HORS,abrev=ABREV,risk=RISK.pattern,protege=PROTEGE.pattern,
+               motifs=MOTIFS,hors=HORS,suivi=SUIVI_COURANT.pattern,avisSuivi=SUIVI_MESSAGE,abrev=ABREV,risk=RISK.pattern,protege=PROTEGE.pattern,
                pref=PREFERENCE.pattern,absent=NON_PASSE.pattern,word=pieces)
     ui=read('static/plume.js')
     ui=ui[:ui.index('async function post(')]+ui[ui.index('function modal('):]

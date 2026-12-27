@@ -74,7 +74,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise Erreur("Confirmez l’envoi à OpenAI.")
             if self.path == "/api/preview":
                 if "blocks" in p:
-                    return self.send(preparer(decouper(p["blocks"]), prive))
+                    return self.send(preparer(decouper(p["blocks"], documents=True), prive))
                 for k, fs in p["parts"].items():
                     verifier_origine(k, fs, p.get("anamnese"))
                 return self.send([item for k, fs in p["parts"].items() if k not in MANUEL

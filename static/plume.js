@@ -1,6 +1,6 @@
 import {planCabinet,analyserBilan,texteConserve} from './reprise.js'
 import {produirePDF} from './pdf.js'
-import {empreinte,fusion,scission} from './etat.js'
+import {empreinte,fusion,scission,citationsVoisines,corrigerLimite} from './etat.js'
 import {ic,h,$,all,btn,saveBlob,chiffrer,ouvrir} from './lib.js'
 
 let config, rubriques, etat, ai=false, audit=true, change=false, timer, rec=null
@@ -98,7 +98,7 @@ function field(key,title,placeholder='',long=false){
 }
 function notes(){
   const exemples=[
-    'Ex. Marche sur la ligne précise. Réception du ballon contre le buste. Une observation par ligne si possible.',
+    'Ex. Marche sur la ligne précise. Réception du ballon contre le buste. Dictez à la suite, même sans retour à la ligne.',
     'Ce que les parents rapportent, les premières acquisitions, la vie à la maison et à l’école…',
     'Consignes, observations et résultats de la première passation…',
     'Évolutions, remarques et résultats de la deuxième passation…',
@@ -144,22 +144,28 @@ function select(section,attr,skip=true,source=5){
     config.plan.filter(g=>g.items.some(r=>permis(r.id,source))).map(g=>'<optgroup label="'+h(g.label)+'">'+g.items.map(r=>'<option '+(r.id===section?'selected':'')+' value="'+r.id+'">'+h(r.label)+'</option>').join('')+'</optgroup>').join('')+'</select>'
 }
 const origin=r=>config.sources[r.source]||'Ajout manuel'
+// Trier une copie pour conserver les citations, corrections et paragraphes dans leur ordre d'origine.
+function aVerifier(){
+  const rang=new Map(Object.keys(rubriques).map((id,i)=>[id,i]))
+  const cle=r=>permis(r.suggested,r.source)?(rang.get(r.suggested)??rang.size):rang.size
+  return facts('revoir').sort((a,b)=>cle(a)-cle(b))
+}
 function rowHTML(r){
-  const unsure=r.section==='revoir', target=r.suggested!=='revoir'&&permis(r.suggested,r.source)&&rubriques[r.suggested]
+  const unsure=r.section==='revoir', target=Object.hasOwn(rubriques,r.suggested)&&r.suggested!=='revoir'&&permis(r.suggested,r.source)&&rubriques[r.suggested]
   return '<div class="fact '+(unsure?'uncertain':'')+'"><div class="meta"><span class="tag">'+h(origin(r))+'</span>'+
     (r.issue?'<span class="issue">'+h(r.issue)+'</span>':'')+'</div>'+
     '<textarea class="grow" rows="1" autocomplete="off" spellcheck="false" '+(r.source===1?'readonly title="Corriger dans le bloc Anamnèse de la page Notes" ':'')+'data-fact="'+r.id+'" aria-label="Observation">'+h(r.text)+'</textarea>'+
     '<div class="facttools">'+select(r.section,'data-move="'+r.id+'"',true,r.source)+btn('source','','eye','icon',r.id,'title="Voir la note d’origine" aria-label="Voir la note d’origine"')+
-    btn('split','','split','icon',r.id,'title="Scinder cette observation" aria-label="Scinder cette observation"')+
+    btn('split','','split','icon',r.id,'title="Scinder ou ajuster cette observation" aria-label="Scinder ou ajuster cette observation"')+
     (r.section!=='ignore'?btn('ignore','','trash','icon',r.id,'title="Écarter du bilan" aria-label="Écarter du bilan"'):'')+'</div>'+
-    (unsure&&target?btn('accept','Confirmer · '+target.label,'check','link',r.id):'')+'</div>'
+    (unsure&&target?btn('accept','Confirmer · '+(target.id.startsWith('retenir_')?config.plan.find(g=>g.items.includes(target)).label+' · ':'')+target.label,'check','link',r.id):'')+'</div>'
 }
 function review(){
   const n=pending(), ignores=facts('ignore'), ok=etat.rows.length-n-ignores.length
   const head=intro('Classement des notes','Déplacez les extraits avec le menu. Pour corriger l’anamnèse, revenez à la page Notes.',mode())
   const fbtn=(id,t,total)=>btn('filter',t+'  ·  '+total,'',filtre===id?'selected':'text',id)
   const tools='<div class="filters">'+fbtn('tout','Toutes',etat.rows.length)+fbtn('revoir','À vérifier',n)+fbtn('classe','Classées',ok)+fbtn('ignore','Écartées',ignores.length)+'</div>'
-  const rev=(n&&['tout','revoir'].includes(filtre))?'<section id="pending" class="groupe"><h2>'+ic('warn')+' À vérifier</h2>'+facts('revoir').map(rowHTML).join('')+'</section>':''
+  const rev=(n&&['tout','revoir'].includes(filtre))?'<section id="pending" class="groupe"><h2>'+ic('warn')+' À vérifier</h2><p class="explain">Dans l’ordre du bilan. Les extraits sans rubrique proposée sont à la fin.</p>'+aVerifier().map(rowHTML).join('')+'</section>':''
   const idx=navSommaire('review')
   const body=['tout','classe'].includes(filtre)?config.plan.map(g=>group(g,g.items.filter(r=>facts(r.id).length).map(r=>
     '<h3>'+h(r.label)+'</h3><p class="explain">'+h(r.rule)+'</p>'+facts(r.id).map(rowHTML).join('')))).join(''):''
@@ -169,7 +175,7 @@ function review(){
   const aide=reprise?'<p class="notice">Titres reconnus sur cet appareil. Vérifiez le début et la fin de chaque rubrique. Les textes déjà travaillés sont conservés.</p>':''
   return head+aide+tools+'<div class="layout"><aside class="index"><div class="toolsvert">'+btn('add','Ajouter une observation','add','soft')+
     btn('undo','Annuler la dernière action','undo','text','',''+(annuler.length?'':'disabled'))+
-    (etat.sortMode!=='ia'&&ai?btn('retry','Reclasser avec OpenAI','wand','link'):'')+
+    (ai?btn('retry','Reclasser avec OpenAI','wand','link'):'')+
     '</div>'+idx+'</aside><div class="sections">'+(rev+body+excl||'<p class="empty">Aucune observation dans cette sélection.</p>')+'</div></div>'+
     '<div class="dock"><div class="wrap">'+btn('nav','Notes','back','text',0)+
     (n?btn('filter',dot(n,'extrait')+' à vérifier','warn','amber','revoir'):'<span class="tiny">'+dot(ok,'observation')+' · '+Object.keys(parts()).length+' rubriques</span>')+
@@ -266,7 +272,7 @@ async function options(){
 async function preview(p,action,n){
   const items=await post('preview',{...p,reprise:!!p.parts&&etat.sortMode==='reprise'&&!!config.web,private:identifiants(),anamnese:etat.blocks[1]})
   if(!items.length)return true
-  if(!n){const a=items.filter(x=>x.origine===config.sources[1]).length;n=Math.ceil(a/85)+Math.ceil((items.length-a)/85)}
+  if(!n){const a=items.filter(x=>x.origine===config.sources[1]).length;n=Number(a>0)+Number(items.length>a)}
   return modal('Vérifier avant envoi',
     '<p>'+h(action)+' · '+n+' appel'+(n>1?'s':'')+' prévu'+(n>1?'s':'')+' hors reprise sur erreur.</p>'+
     '<p>Vérifiez que les extraits ci-dessous peuvent être transmis à OpenAI. Le masquage automatique est partiel. Les corrections doivent être faites dans la page précédente.</p>'+
@@ -280,13 +286,13 @@ async function tri(force=false){
   if(!force&&!isDirty()&&etat.classified)return display(1,true)
   if(etat.blocks.join('').length>95000)return message('Le dossier dépasse 95 000 caractères.',true)
   if(etat.classified&&!await modal('Actualiser le classement',
-     '<p>Les corrections des extraits inchangés seront conservées. Les notes modifiées seront reclassées. Les paragraphes déjà rédigés resteront disponibles pour comparaison.</p>'+
+     '<p>Les corrections des extraits identiques seront conservées. Si le nouveau découpage change, vérifiez de nouveau les limites et les rubriques. Les paragraphes déjà rédigés resteront disponibles pour comparaison.</p>'+
      (force?'<p>Les suggestions non corrigées seront réévaluées.</p>':''),'Actualiser'))return
   const scan=analyserBilan(etat.blocks,rubriques)
   if(scan.detecte&&!force){
     if(!await modal('Des titres ont été repérés',
       '<p>'+scan.meta.nombre+' titres reconnus. Plume peut garder les paragraphes sous leurs titres, sans appel à OpenAI. Les extraits sans rubrique resteront à vérifier.</p>'+
-      '<label class="choice"><input id="reprendre" type="checkbox" checked>Reprendre les titres du document</label><p>Décochez cette option pour classer des notes libres.</p>','Continuer'))return
+      '<label class="choice"><input id="reprendre" type="checkbox" >Reprendre les titres du document</label><p>Laissez cette option décochée pour classer des notes libres.</p>','Continuer'))return
     if($('#reprendre').checked){
       etat.rows=fusion(etat,scan.rows,true);proteger();isolerBrouillons()
       etat.classified=[...etat.blocks];etat.sortMode='reprise'
@@ -297,7 +303,7 @@ async function tri(force=false){
   if(ai&&!await preview(p,'Classement'))return
   spinner(ai?'Classement avec OpenAI…':'Classement local…')
   const rows=await post('sort',{...p,private:identifiants(),ai,confirmed:ai})
-  etat.rows=fusion(etat,rows,force||etat.sortMode==='reprise');proteger();isolerBrouillons()
+  etat.rows=fusion(etat,rows,force||etat.sortMode==='reprise'||etat.sortMode!==(ai?'ia':'local'));proteger();isolerBrouillons()
   etat.classified=[...etat.blocks];etat.sortMode=ai?'ia':'local'
   changed();annuler=[];filtre='tout';done();display(1,true)
 }
@@ -383,6 +389,36 @@ async function add(){
   }
 }
 async function scinder(r){
+  const duo=citationsVoisines(etat,r)
+  if(duo){
+    const choix=modal('Ajuster le découpage',
+      '<p>La note suivante est celle qui vient juste après dans la dictée d’origine. Les extraits modifiés seront à confirmer.</p>'+
+      '<label>Modification<select id="typeCoupe"><option value="split">Scinder cette observation</option><option value="move">Déplacer la séparation avec la suivante</option><option value="join">Réunir avec l’observation suivante</option></select></label>'+
+      '<label id="coupeLabel">Placez le curseur entre deux mots.</label><textarea rows="7" id="cut" spellcheck="false" aria-label="Passage source" readonly></textarea><p id="cutHint" role="status"></p>',
+      'Appliquer',{wide:true,check:()=>{
+        const el=$('#cut'),j=el.selectionStart
+        if($('#typeCoupe').value==='join')return true
+        if(!/[^•\s]/u.test(el.value.slice(0,j))||!/[^•\s]/u.test(el.value.slice(j))||!/[•\s]/u.test(el.value.slice(j-1,j+1))){
+          $('#cutHint').textContent='Placez le curseur à la séparation souhaitée, entre deux mots.';return false
+        }
+        return true
+      }})
+    const update=()=>{
+      const k=$('#typeCoupe').value,el=$('#cut')
+      el.value=k==='split'?r.text:duo.text
+      $('#coupeLabel').textContent=k==='join'?'Observation réunie':k==='move'?'Déplacez le curseur à la nouvelle séparation.':'Placez le curseur entre deux mots.'
+      $('#cutHint').textContent=''
+      if(k==='move'){el.focus();el.setSelectionRange(r.text.length,r.text.length)}
+    }
+    $('#typeCoupe').onchange=update;update()
+    if(!await choix)return
+    const mode=$('#typeCoupe').value,j=$('#cut').selectionStart
+    record()
+    if(mode==='split')etat.rows.splice(etat.rows.indexOf(r),1,...scission(etat,r,j))
+    else corrigerLimite(etat,r,mode==='join'?null:j)
+    proteger();isolerBrouillons();filtre='revoir';display(1,true)
+    return
+  }
   if(!await modal('Scinder cette note','<p>Placez le curseur à la séparation souhaitée. Les deux parties seront à reclasser.</p><textarea id="cut" rows="6" readonly>'+h(r.text)+'</textarea><p id="cutHint"></p>',
     'Scinder',{check:()=>{const p=$('#cut').selectionStart
       if(!r.text.slice(0,p).trim()||!r.text.slice(p).trim()){$('#cutHint').textContent='Placez le curseur entre deux mots.';return false}return true}}))return

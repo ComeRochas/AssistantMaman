@@ -3,7 +3,9 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 import evaluer
-from classement import classer
+import sys
+sys.path.insert(0,str(Path(__file__).parent/"tests"))
+from captures_v2 import classer
 from redaction import rediger, chiffres, cotes
 from trame import ANAMNESE
 
@@ -53,7 +55,7 @@ def main():
     controle=[]
     for nom,x in json.loads((F/"mesures-api/isolation.json").read_text(encoding="utf-8")).items():
         client,reste=client_rejeu(LECTURE["v2"][nom])
-        out=classer(x["blocs"],ia=True,client=client)
+        out=classer([" • ".join(b.splitlines()) for b in x["blocs"]],ia=True,client=client)
         assert not reste
         assert all(r["source"]==1 for r in out if r["section"] in ANAMNESE)
         controle.append([(r["section"],r["text"]) for r in out if r["source"]==1])

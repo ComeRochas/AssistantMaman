@@ -1,4 +1,10 @@
-## Version 3
+## Version 4
+
+Les tests de structuration sont dans `test_structuration.py` et `structure.test.js`. Ils utilisent des dossiers fictifs, des réponses simulées et le véritable code assemblé pour le site. Ils vérifient les limites, le masquage, les appels, le tri stable de la file, les corrections et les cas de réponse incomplète. Le moteur ne reçoit aucun découpage présumé. Les notes des anciennes séries, annotées séparément, sont reliées par des puces. L’IA ne voit ni ces puces ni les sauts de ligne. Le mode local conserve les puces comme ponctuation. Les évaluations alignent les mots de la source, indépendamment des identifiants de lignes.
+
+L’utilitaire de rejeu utilise un lecteur isolé dans `tests/captures_v2.py` pour les seules captures historiques. Il n’est jamais chargé dans le site ni dans le serveur local. Les mesures de la génération 2 ne décrivent pas les performances de la version 4. Aucune note réelle ni sortie d’un dossier clinique n’est livrée dans le code.
+
+## Reprise des bilans
 
 La commande `node --test tests/*.test.js` inclut les cas de reprise des titres, la séparation entre les sources, les options ambiguës, les trames, la pagination, les offsets du fichier PDF et l’absence de signature du brouillon. Reconstruire la démonstration après intervention sur le code web avec `python3 web/construire.py . --offline`.
 

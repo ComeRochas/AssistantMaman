@@ -24,7 +24,7 @@ def blocs(txt,source=0):
 
 
 def faux_tri(*r):
-    return lambda *args: {"extraits":[dict(id=i,extrait=t,rubrique=k,statut="fait") for i,t,k in r]}
+    return lambda *args: {"extraits":[dict(id=i,debut=a,fin=b,rubrique=k,statut="fait") for i,a,b,k in r]}
 
 
 def obs(txt,section="ballon",id="r1"):
@@ -80,10 +80,10 @@ class Tri(unittest.TestCase):
 
     def test_aucun_remplissage_automatique(self):
         with self.assertRaises(Erreur):classer(blocs(" \n "))
-        self.assertEqual(self.tri("RAS\nPrénom s’habille seul\nTonus de fond :\nTester à nouveau ?"),["revoir"]*4)
+        self.assertEqual(self.tri("RAS • Prénom s’habille seul • Tonus de fond : • Tester à nouveau ?"),["revoir"]*4)
 
     def test_trame_bloquee_meme_si_modele_confiant(self):
-        r=classer(blocs("Équilibre stable",4),ia=True,client=faux_tri((1,"","statique")))
+        r=classer(blocs("Équilibre stable",4),ia=True,client=faux_tri((1,1,2,"statique")))
         self.assertEqual(r[0]["section"],"revoir")
 
     def test_contradiction_plan(self):
@@ -99,18 +99,18 @@ class Tri(unittest.TestCase):
 
     def test_reponse_inventee_et_oubli(self):
         out=classer(blocs("Jetons visée imprécise\nSommeil non abordé"),ia=True,
-                    client=faux_tri((1,"Jetons précis","oculo"),(55,"inventé","fond")))
-        self.assertEqual([r["quote"] for r in out],["Jetons visée imprécise","Sommeil non abordé"])
-        self.assertEqual([r["section"] for r in out],["revoir","revoir"])
+                    client=faux_tri((1,1,2,"oculo"),(55,3,9,"fond")))
+        self.assertEqual([r["quote"] for r in out],["Jetons visée imprécise\nSommeil non abordé"])
+        self.assertEqual([r["section"] for r in out],["revoir"])
 
     def test_couverture_partielle(self):
         out=classer(blocs("Crayon MD, pas de douleur, sommeil perturbé"),ia=True,
-                    client=faux_tri((1,"Crayon MD","graphisme"),(1,"sommeil perturbé","sommeil")))
-        self.assertEqual([r["section"] for r in out],["graphisme","revoir","revoir"])
-        self.assertIn("pas de douleur",out[1]["quote"])
+                    client=faux_tri((1,1,2,"graphisme"),(1,6,7,"sommeil")))
+        self.assertEqual([r["section"] for r in out],["revoir","revoir"])
+        self.assertEqual(out[0]["quote"],"Crayon MD, pas de douleur,")
 
     def test_modele_confond(self):
-        out=classer(blocs("Attrape la balle facilement."),ia=True,client=faux_tri((1,"","oculo")))
+        out=classer(blocs("Attrape la balle facilement."),ia=True,client=faux_tri((1,1,4,"oculo")))
         self.assertEqual(out[0]["section"],"revoir")
 
     def test_pas_double(self):
@@ -120,7 +120,7 @@ class Tri(unittest.TestCase):
         def fake(t,ins,d,s):
             self.assertNotIn("Zélie",str(d))
             self.assertNotIn("Dupuis",str(d))
-            return faux_tri((1,"","sommeil"))()
+            return faux_tri((1,1,4,"sommeil"))()
         out=classer(blocs("Zélie Dupuis sommeil stable",1),{"name":"Zélie","surname":"Dupuis"},True,fake)
         self.assertIn("Zélie",out[0]["quote"])
 
@@ -273,7 +273,7 @@ class Isolation(unittest.TestCase):
         from trame import ANAMNESE
         for key in ANAMNESE:
             for src in [0,2,3,4]:
-                r=classer(blocs("Texte inattendu",src),ia=True,client=faux_tri((1,"",key)))[0]
+                r=classer(blocs("Texte inattendu",src),ia=True,client=faux_tri((1,1,2,key)))[0]
                 self.assertEqual([r["section"],r["suggested"]],["revoir","revoir"])
                 with self.assertRaises(Erreur):
                     rediger(key,[dict(obs("Test",section=key),source=src)],ia=True,client=lambda *_:self.fail("envoi"))
@@ -283,7 +283,7 @@ class Isolation(unittest.TestCase):
         appels=[]
         def espion(task,instr,data,schema):
             appels.append((data,schema))
-            return faux_tri((1,"","sommeil"),(2,"","motif"))()
+            return faux_tri((1,1,2,"sommeil"),(1,3,7,"motif"))() if len(data)==1 else faux_tri((1,1,1,"motif"),(2,1,1,"passation"))()
         out=classer(["SECRET","Sommeil régulier\nDemande de bilan pour lenteur","SECRET","",""],ia=True,client=espion)
         self.assertEqual(len(appels),2)
         self.assertNotIn("SECRET",str(appels[0]))
@@ -297,8 +297,8 @@ class Isolation(unittest.TestCase):
         self.assertEqual((a["section"],b["section"]),("revoir","sommeil"))
 
     def test_non_passation_gardee(self):
-        def sans(*a):
-            return dict(extraits=[dict(id=1,extrait="",statut="sans",rubrique="attention")])
+        def sans(*args):
+            return dict(extraits=[dict(id=1,debut=1,fin=len(args[2][0]["texte"].split()),statut="sans",rubrique="attention")])
         r=classer(blocs("Attention auditive non évaluée",3),ia=True,client=sans)
         self.assertEqual(r[0]["section"],"attention")
         self.assertEqual(classer(blocs("Attention auditive non évaluée ?",3),ia=True,client=sans)[0]["section"],"revoir")

@@ -31,3 +31,35 @@ export function scission(state,r,position){
     parentIssue:r.parentIssue??r.issue,splitKey:r.splitKey||r.id,quote:t,section:'revoir',
     issue:'Extrait scindé',touched:true}))
 }
+
+// Permettre une correction de frontière uniquement entre deux citations voisines non réécrites.
+export function citationsVoisines(state,r){
+  const i=state.rows.indexOf(r),b=state.rows[i+1]
+  if(i<0||!b||state.sortMode!=='ia'||r.source>=5||r.source!==b.source||
+    [r,b].some(x=>x.text!==x.quote||x.section==='ignore'||x.splitKey||!x.quote))return null
+  const raw=state.blocks[r.source]
+  let start=0
+  for(const x of state.rows.slice(0,i)){
+    if(x.source!==r.source)continue
+    const pos=raw.indexOf(x.quote,start)
+    if(pos<0)return null
+    start=pos+x.quote.length
+  }
+  const a=raw.indexOf(r.quote,start)
+  if(a<0)return null
+  const fin=a+r.quote.length,c=raw.indexOf(b.quote,fin)
+  if(c<fin||/[^•\s]/u.test(raw.slice(fin,c)))return null
+  return {text:raw.slice(a,c+b.quote.length),next:b}
+}
+export function corrigerLimite(state,r,position=null){
+  const pair=citationsVoisines(state,r)
+  if(!pair)throw Error('Les extraits ne sont plus voisins.')
+  const base={source:r.source,unit:r.unit,section:'revoir',issue:'Découpage corrigé',touched:true}
+  const parties=position===null?[pair.text]:[pair.text.slice(0,position).replace(/[•\s]+$/u,''),pair.text.slice(position).replace(/^[•\s]+/u,'')]
+  if(parties.some(x=>!x)||position!==null&&!/[•\s]/u.test(pair.text.slice(position-1,position+1)))throw Error('Placez le curseur entre deux mots.')
+  const voisins=[r,pair.next]
+  const rows=parties.map((text,i)=>({...base,quote:text,text,id:'r'+(++state.seq),
+    suggested:parties.length===1&&r.suggested!==pair.next.suggested?'revoir':voisins[i].suggested}))
+  state.rows.splice(state.rows.indexOf(r),2,...rows)
+  return rows
+}

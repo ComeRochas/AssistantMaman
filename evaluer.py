@@ -35,7 +35,7 @@ def dictee(ia):
             # La dictée de stress est entièrement dans « Notes libres ».
             if attendu in ANAMNESE:
                 attendu = "revoir"
-            matches = [r for r in res if r["unit"] == i and note in r["quote"]]
+            matches = [r for r in res if note in r["quote"]]
             pred = matches[0]["section"] if len(matches)==1 else "fragmenté"
             if matches and any(other != note and other in matches[0]["quote"] for other, _ in ligne):
                 pred = "fusionné"
@@ -44,14 +44,34 @@ def dictee(ia):
 
 
 def classement(rows, ia):
-    blocks = ["\n".join(r["note"] for r in rows if r["source"] == i) for i in range(5)]
+    blocks = [" • ".join(r["note"] for r in rows if r["source"] == i) for i in range(5)]
     out = classer(blocks, ia=ia)
     detail = []
-    for i,row in enumerate(rows, 1):
-        dests = [x for x in out if x["unit"] == i]
-        key = dests[0]["section"] if len(dests)==1 else "fragmenté"
-        detail.append(dict(note=row["note"],attendu=row["section"],obtenu=key,
-                           correct=key==row["section"],motifs=[x["issue"] for x in dests if x["issue"]]))
+    # Aligner par occurrence dans la source. Une unité du modèle ne porte plus
+    # l'identifiant de la ligne du jeu artificiel. Signaler fusions et fragments.
+    mots = lambda t: re.findall(r"\w+", t)
+    for src in range(5):
+        seq = [r for r in rows if r["source"] == src]
+        preds = [r for r in out if r["source"] == src]
+        ref = [w for r in seq for w in mots(r["note"])]
+        obs = [w for r in preds for w in mots(r["quote"])]
+        if ref != obs:
+            raise ValueError("Mots perdus ou modifiés pendant le tri")
+        def indexer(elements, cle):
+            debut = 0
+            for r in elements:
+                fin = debut + len(mots(r[cle]))
+                yield debut, fin, r
+                debut = fin
+        spans = list(indexer(preds, "quote"))
+        for a,b,row in indexer(seq, "note"):
+            dests = [(i,j,x) for i,j,x in spans if i < b and j > a]
+            key = "fragmenté"
+            if len(dests) == 1:
+                i,j,x = dests[0]
+                key = x["section"] if (i,j) == (a,b) else "fusionné"
+            detail.append(dict(note=row["note"],attendu=row["section"],obtenu=key,
+                           correct=key==row["section"],motifs=[x["issue"] for _,_,x in dests if x["issue"]]))
     return detail
 
 

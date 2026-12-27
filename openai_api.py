@@ -54,7 +54,7 @@ class SansRedirection(urllib.request.HTTPRedirectHandler):
 def request_payload(task, instructions, data, schema):
     return {"model": options()[task], "store": False,
             "reasoning": {"effort": "medium" if task == "sort" else "low"},
-            "instructions": instructions, "input": json.dumps(data, ensure_ascii=False),
+            "instructions": instructions, "input": json.dumps(data, ensure_ascii=False, separators=(",", ":")),
             "text": {"format": {"type": "json_schema", "name": "plume_" + task,
                                  "strict": True, "schema": schema}}}
 
@@ -101,12 +101,18 @@ def appel(task, instructions, data, schema):
             raise Erreur("Connexion à OpenAI impossible ou interrompue. Vérifiez le réseau et les certificats.") from None
 
 
-def masquer(text, prive):
+def masquer(text, prive, positions=False):
     """Minimisation complémentaire, jamais une garantie d'anonymisation."""
     tokens = re.findall(r"[\wÀ-ÿ’-]{2,}", (prive.get("name") or "") + " " + (prive.get("surname") or ""))
     tokens += [x.strip() for x in (prive.get("mask") or "").splitlines() if x.strip()]
+    def cacher(valeur):
+        return (lambda m: re.sub(r"\S+", valeur, m[0])) if positions else valeur
     for token in sorted(set(tokens), key=len, reverse=True):
-        text = re.sub(r"(?<!\w)" + re.escape(token) + r"(?!\w)", "[PERSONNE]", text, flags=re.I)
-    text = re.sub(r"\S+@\S+\.\S+", "[COURRIEL]", text)
-    text = re.sub(r"(?<!\d)(?:\+33\s?|0)[1-9](?:[ .-]?\d{2}){4}(?!\d)", "[TÉLÉPHONE]", text)
-    return re.sub(r"(?<!\d)\d{1,2}[./-]\d{1,2}[./-](?:\d{4}|\d{2})(?!\d)", "[DATE]", text)
+        if positions:
+            token = re.sub(r"[•\s]+", " ", token).strip()
+            if not token:
+                continue
+        text = re.sub(r"(?<!\w)" + re.escape(token) + r"(?!\w)", cacher("[PERSONNE]"), text, flags=re.I)
+    text = re.sub(r"\S+@\S+\.\S+", cacher("[COURRIEL]"), text)
+    text = re.sub(r"(?<!\d)(?:\+33\s?|0)[1-9](?:[ .-]?\d{2}){4}(?!\d)", cacher("[TÉLÉPHONE]"), text)
+    return re.sub(r"(?<!\d)\d{1,2}[./-]\d{1,2}[./-](?:\d{4}|\d{2})(?!\d)", cacher("[DATE]"), text)
