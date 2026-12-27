@@ -1,6 +1,6 @@
-# Les 59 rubriques du bilan
+# Les 57 rubriques du bilan
 
-Les mentions « Praticienne » signalent les textes repris directement, sans reformulation automatique.
+Les mentions « Praticienne » signalent les textes repris directement, sans reformulation automatique. La page « Principes du bilan psychomoteur » est ajoutée automatiquement après la signature. Elle ne figure pas parmi les rubriques à classer ou à rédiger.
 
 ## Demande et contexte
 
@@ -64,7 +64,7 @@ Les mentions « Praticienne » signalent les textes repris directement, sans ref
 | --- | --- | --- |
 | Modulation sensorielle | Réactions sensorielles mises en évidence au bilan ou analyse sensorielle explicite. | Assistée |
 
-## Compétences posturo-motrices et coordinations globales
+## Motricité globale · Compétences posturo-motrices et coordinations globales
 
 | Rubrique | Périmètre | Rédaction |
 | --- | --- | --- |
@@ -143,10 +143,3 @@ Les mentions « Praticienne » signalent les textes repris directement, sans ref
 | --- | --- | --- |
 | Projet de soin psychomoteur | Objectifs et modalités de soin explicitement formulés par la praticienne. | Praticienne |
 | Orientations | Préconisations et orientations explicitement dictées. | Praticienne |
-
-## Principes du bilan psychomoteur
-
-| Rubrique | Périmètre | Rédaction |
-| --- | --- | --- |
-| Principes du bilan psychomoteur | Notice générale de la praticienne. | Praticienne |
-| Épreuves utilisées pour ce bilan | Liste confirmée par la praticienne, sans déduire une batterie d’un exercice. | Praticienne |

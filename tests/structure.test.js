@@ -51,7 +51,7 @@ test('ordre strict du cabinet dans À vérifier, tri stable et sans effet sur la
   const keys=['revoir','fond','posture','famille','sante','sommeil','motif','famille','revoir',undefined]
   const rows=keys.map((suggested,i)=>({suggested,section:'revoir',id:'r'+i,source:1,text:'note'+i,quote:'note'+i,issue:'Doute'}))
   init(rows)
-  const expected=['r6','r3','r7','r5','r4','r2','r1','r0','r8','r9']
+  const expected=['r6','r3','r7','r5','r4','r1','r2','r0','r8','r9']
   assert.deepEqual(ui.aVerifier().map(x=>x.id),expected)
   const html=ui.review()
   assert.deepEqual([...html.matchAll(/data-fact="(r\d+)"/g)].map(m=>m[1]),expected)

@@ -14,7 +14,8 @@ test('respect des titres, des définitions et des sauts de ligne',()=>{
   assert.match(meta.intro,/entretien/);assert.match(meta.defs.fond,/tension/)
   assert.equal(texteConserve(rows.filter(r=>r.section==='posture')).text,'Le ramper alterné est réalisé sur le tapis.')
   for(const r of rows)assert.ok(rapport[r.source].includes(r.quote))
-  assert.deepEqual(planCabinet(plan)[2].items.map(r=>r.id),['posture','fond'])
+  assert.deepEqual(planCabinet(plan)[2].items.map(r=>r.id),['fond'])
+  assert.deepEqual(planCabinet(plan)[3].items.map(r=>r.id),['posture','dynamique'])
   assert.deepEqual(planCabinet(planCabinet(plan)),planCabinet(plan))
 })
 test('un titre familial hors entretien ne permet aucune attribution parentale',()=>{

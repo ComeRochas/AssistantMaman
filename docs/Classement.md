@@ -1,5 +1,11 @@
 # Comment Plume classe les notes
 
+## Corrections dans le classement
+
+Chaque suggestion mentionne la partie et le paragraphe. **Organisation posturale** figure dans **Motricité globale**. Pour compléter l’anamnèse, choisissez un paragraphe de ce groupe dans **Ajouter une observation**. La saisie est inscrite dans le bloc Anamnèse. Une correction de la fiche y remplace la citation correspondante. Les observations des séances restent exclues des rubriques de l’anamnèse.
+
+La page fixe de fin est extérieure au plan et aux schémas de sortie. Si un texte collé se termine par une copie complète de l’une des deux versions connues de cette annexe, Plume écarte cette copie du classement. Si le texte diffère, vérifiez les passages conservés afin d’éviter un doublon.
+
 ## De la dictée à l’API
 
 Le bouton **Classer mes notes** utilise la dictée libre par défaut. Une reprise par titres reste possible sur demande pour un document déjà structuré. Sans IA, le moteur lexical local utilise la ponctuation et les puces. Un simple saut de ligne ne découpe pas une observation.

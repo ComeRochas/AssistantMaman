@@ -44,8 +44,9 @@ class Tri(unittest.TestCase):
         return [r["section"] for r in classer(blocs(s))]
 
     def test_ordre(self):
-        self.assertEqual(len(RUBRIQUES),59)
-        self.assertTrue({"projet","synthese","orientations","epreuves"}.issubset(MANUEL))
+        self.assertEqual(len(RUBRIQUES),57)
+        self.assertTrue({"projet","synthese","orientations"}.issubset(MANUEL))
+        self.assertFalse({"principes","epreuves"}.intersection(RUBRIQUES))
         self.assertEqual(list(RUBRIQUES),[r["id"] for g in PLAN for r in g["items"]])
         self.assertLess(list(RUBRIQUES).index("ballon"),list(RUBRIQUES).index("oculo"))
 

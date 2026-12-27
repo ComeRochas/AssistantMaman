@@ -1,3 +1,4 @@
+import {sansAnnexe} from './annexe.js'
 // Les repères ne contiennent ni valeurs d'exemple ni contenu clinique.
 // Lire la hiérarchie AVANT d'appliquer un tri sémantique à des lignes isolées.
 const formeCabinet=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/œ/g,'oe').replace(/[^a-z0-9]+/g,' ').trim()
@@ -15,30 +16,31 @@ export const nomsCabinet={
 }
 export const groupesCabinet={
   entretien:'OBSERVATIONS TRANSVERSALES AU COURS DU BILAN',
-  posture:'REGULATION TONIQUE et POSTURALE',corps:'INTEGRATION du SCHEMA CORPOREL',
-  dynamique:'COMPETENCES POSTURO-MOTRICES – COORDINATIONS GLOBALES',
+  fond:'REGULATION TONIQUE et POSTURALE',corps:'INTEGRATION du SCHEMA CORPOREL',
+  posture:'COMPETENCES POSTURO-MOTRICES – COORDINATIONS GLOBALES',
   dexterite:'HABILETES OCULO-MANUELLES - MOTRICITE FINE',lateralite:'LATERALITE',
   espace:'ORGANISATION SPATIALE',temps:'ORGANISATION TEMPORELLE',
-  synthese:'SYNTHESE et HYPOTHESES de COMPREHENSION',projet:'PROJET DE SOIN PSYCHOMOTEUR',
-  principes:'PRINCIPES DU BILAN PSYCHOMOTEUR'
+  synthese:'SYNTHESE et HYPOTHESES de COMPREHENSION',projet:'PROJET DE SOIN PSYCHOMOTEUR'
 }
 export function planCabinet(plan){
   const copie=plan.map(g=>({...g,items:g.items.map(r=>({...r}))}))
   const pour=id=>copie.find(g=>g.items.some(r=>r.id===id))
-  const mot=pour('posture'),ton=pour('fond'),ana=pour('famille')
-  if(!mot||!ton||!ana)return copie
-  if(mot!==ton){
-    ton.items.unshift(mot.items.find(r=>r.id==='posture'));mot.items=mot.items.filter(r=>r.id!=='posture')
+  const mot=pour('dynamique'),pose=pour('posture'),ana=pour('famille')
+  // Les anciens plans plaçaient parfois la posture avant le tonus.
+  if(mot&&pose&&mot!==pose){
+    mot.items.unshift(pose.items.find(r=>r.id==='posture'))
+    pose.items=pose.items.filter(r=>r.id!=='posture')
   }
   const ordre=Object.keys(nomsCabinet)
-  ana.items.sort((a,b)=>ordre.indexOf(a.id)-ordre.indexOf(b.id))
+  if(ana)ana.items.sort((a,b)=>ordre.indexOf(a.id)-ordre.indexOf(b.id))
   for(const g of copie){
     const nom=groupesCabinet[g.items[0]?.id]
     if(nom)g.title=nom
   }
-  return copie
+  return copie.filter(g=>g.items.length)
 }
-const communes={grossesseetnaissance:'naissance',santegenerale:'sante',expressionemotionnelle:'emotions',
+const communes={regulationtoniqueetposturale:'fond',competencesposturomotricescoordinationsglobales:'posture',
+  grossesseetnaissance:'naissance',santegenerale:'sante',expressionemotionnelle:'emotions',
   activitesextrascolaires:'loisirs',relationsaveclespairs:'social',maitrisesphincterienne:'proprete',
   observationsdurantlentretien:'entretien',aucoursdesepreuves:'passation',
   soins:'soins',motif:'motif',dessindubonhomme:'dessin',organisationposturale:'posture',
@@ -61,6 +63,10 @@ export function analyserBilan(blocks,rubriques){
   for(const r of Object.values(rubriques))if(!r.id.startsWith('retenir_'))index.set(cle(r.label),r.id)
   for(const [k,s] of [...Object.entries(groupesCabinet),...Object.entries(nomsCabinet)])index.set(cle(s),k)
   for(const [s,k] of Object.entries(communes))index.set(s,k)
+  // Un intertitre de groupe seul ne doit pas créer de contenu ni doubler son sous-titre.
+  index.set('principesdubilanpsychomoteur','noticeImportee')
+  index.set('epreuvesutilisespourcebilan','noticeImportee')
+  index.set('epreuvesutiliseespourcebilan','noticeImportee')
   function ajouter(text,id,source,issue='',role='corps'){
     const brut=text.trim()
     if(!brut)return
@@ -73,6 +79,7 @@ export function analyserBilan(blocks,rubriques){
     rows.push({id:'n'+unit,unit,text:brut,quote:brut,source,issue,role,section:issue?'revoir':id,suggested:id,originalSection:id})
   }
   blocks.forEach((b,source)=>{
+    b=sansAnnexe(b)
     if(!b.trim())return
     const lignes=b.split(/\r?\n/),segs=[]
     let segment={k:null,lines:[]}

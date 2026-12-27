@@ -116,12 +116,6 @@ groupe("Projet de soin psychomoteur", "Projet de soin", r"""
 *projet | Projet de soin psychomoteur | Objectifs et modalités de soin explicitement formulés par la praticienne. | projet de soin|axes? de (?:soin|travail)|je propose un suivi
 *orientations | Orientations | Préconisations et orientations explicitement dictées. | recommand|je conseille|preconis|orientation vers
 """)
-groupe("Principes du bilan psychomoteur", "Annexe", r"""
-*principes | Principes du bilan psychomoteur | Notice générale de la praticienne. | principes du bilan
-*epreuves | Épreuves utilisées pour ce bilan | Liste confirmée par la praticienne, sans déduire une batterie d’un exercice. | epreuves utilisees|tests utilises|batteries utilisees
-""")
-
-
 SOURCE_ANAMNESE = 1
 ANAMNESE = frozenset(r["id"] for r in PLAN[1]["items"])
 for r in RUBRIQUES.values():

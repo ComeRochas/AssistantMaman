@@ -1,3 +1,4 @@
+import {pageFixePDF} from './page-fixe.js'
 import {policesPDF} from './polices.js'
 import {nomsCabinet,groupesCabinet,planCabinet} from './reprise.js'
 
@@ -78,7 +79,7 @@ export function produirePDF(info,textes,plan,cadre={},brouillon=false){
   const morceaux=t=>forme(t).split(/\r?\n/).map(x=>x.trim()).filter(Boolean)
   const chaine=id=>typeof textes[id]==='string'?textes[id].trim():''
   function chapitre(titre,definition='',sous=false){
-    const decal=definition?34:titre===groupesCabinet.synthese?43:sous&&titre!==groupesCabinet.posture?51:60
+    const decal=definition?34:titre===groupesCabinet.synthese?43:sous&&titre!==groupesCabinet.fond?51:60
     place(decal+pas+(sous?28:0)+5)
     const haut=page?y+5:71
     page+='0.5 w 65.04 '+arr(hauteur-haut-20.16)+' 465.12 20.16 re S\n'
@@ -142,20 +143,12 @@ export function produirePDF(info,textes,plan,cadre={},brouillon=false){
     place(signature.length*16+12);y+=10
     for(const s of signature)para(s,{aligner:true,gap:4,juste:false})
   }
-  if(chaine('principes')||chaine('epreuves')){
-    suivante()
-    ligne(172);centre(groupesCabinet.principes,188,11.9);y=205
-    for(const s of morceaux(chaine('principes')))para(s,{f:2,gap:4})
-    for(const s of morceaux(chaine('epreuves'))){
-      const mention=/^Ce compte[- ]rendu/i.test(s)
-      if(mention)y+=40
-      const label=s.match(/^(Échelle NP-MOT|Test M-ABC 2|Test EMG|Somatognosie|Epreuve graphique|Observation clinique)\b/i)?.[0]
-      para(label?s.slice(label.length):s,{titre:label||'',deux:false,trait:false,f:2,gap:4,mini:mention?65:0})
-    }
-    if(y<bas)ligne(y+3)
-  }
+  // Un feuillet unique, hors classement. Le brouillon conserve le rappel sur chaque page.
   suivante()
-  const objets=['','<< /Type /Catalog /Pages 2 0 R >>','']
+  page='q /Annexe Do Q\n'
+  suivante()
+  const objets=['','<< /Type /Catalog /Pages 2 0 R >>','',...pageFixePDF.map(s=>atob(s))]
+  const formulaire=objets.length-1
   const ajouter=o=>objets.push(o)-1
   const flux=(s,extra='')=>'<< /Length '+s.length+' '+extra+' >>\nstream\n'+s+'\nendstream'
   const ressources=policesPDF.map((p,i)=>{
@@ -164,9 +157,10 @@ export function produirePDF(info,textes,plan,cadre={},brouillon=false){
     const ref=ajouter('<< /Type /Font /Subtype /TrueType /BaseFont /'+p.name+' /FirstChar 32 /LastChar 255 /Encoding /WinAnsiEncoding /Widths ['+p.widths.join(' ')+'] /FontDescriptor '+desc+' 0 R >>')
     return '/F'+i+' '+ref+' 0 R'
   }).join(' ')
-  const refs=pages.map(s=>{
+  const refs=pages.map((s,i)=>{
+    const fixe=i===pages.length-1?' /XObject << /Annexe '+formulaire+' 0 R >>':''
     const n=ajouter(flux(s))
-    return ajouter('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+largeur+' '+hauteur+'] /Resources << /Font << '+ressources+' >> >> /Contents '+n+' 0 R >>')+' 0 R'
+    return ajouter('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+largeur+' '+hauteur+'] /Resources << /Font << '+ressources+' >>'+fixe+' >> /Contents '+n+' 0 R >>')+' 0 R'
   })
   objets[2]='<< /Type /Pages /Count '+pages.length+' /Kids ['+refs.join(' ')+'] >>'
   let pdf='%PDF-1.6\n%\xe2\xe3\xcf\xd3\n',index='xref\n0 '+objets.length+'\n0000000000 65535 f \n'

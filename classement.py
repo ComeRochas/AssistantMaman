@@ -1,6 +1,7 @@
 """Seules des positions dans les notes initiales peuvent devenir des observations."""
 import re
 from collections import defaultdict
+from annexe import sans_annexe
 from trame import PLAN, INDICES, SOURCES, RUBRIQUES, MANUEL, simple, ANAMNESE, SOURCE_ANAMNESE
 from openai_api import Erreur, appel, obj, liste, choix, STR, INT, masquer
 
@@ -38,7 +39,7 @@ CLASSEMENT
 Utilise la tâche, la personne qui rapporte et le moment, puis le contexte des deux côtés. L'ordre habituel du bilan est un indice faible, les notes peuvent être mélangées. Évite le classement sur un mot isolé. Ne transforme pas une hypothèse en fait. Ne crée ni diagnostic, ni score, ni conclusion.
 Donne la rubrique la plus probable même si validation nécessaire. 'revoir' uniquement sans destination plausible.
 Statuts : fait si consigné et attribuable, y compris une épreuve explicitement non passée (pas un échec) ou un fait négatif. ambigu si incertitude, trame si choix préimprimé, consigne si action à faire, conflit pour les deux versions contradictoires, dossier si origine douteuse, doublon pour répétition, clinique pour interprétation, conclusion ou décision de la praticienne, sans si inclassable. Ne choisis jamais entre deux options.
-Une interprétation qui précise un geste reste avec l'épreuve, en statut clinique si besoin. Un récapitulatif explicite portant sur PLUSIEURS épreuves d'un domaine relève de retenir_* s'il existe. Ne fabrique aucune synthèse. Une liste d'instruments utilisés va dans epreuves. Les objectifs thérapeutiques, même sur plusieurs phrases et domaines, restent dans projet. Orientations = adressage à un autre professionnel.
+Une interprétation qui précise un geste reste avec l'épreuve, en statut clinique si besoin. Un récapitulatif explicite portant sur PLUSIEURS épreuves d'un domaine relève de retenir_* s'il existe. Ne fabrique aucune synthèse. La notice standard et le catalogue des épreuves sont ajoutés hors rédaction. Si une liste seule demeure sans observation, renvoie 'revoir', statut trame. Classe chaque résultat concret sous sa tâche. Les objectifs thérapeutiques, même sur plusieurs phrases et domaines, restent dans projet. Orientations = adressage à un autre professionnel.
 
 DISTINCTIONS
 - Contexte âge / classe et signalement à l'origine de la demande → motif. Examens antérieurs, avis, bilans et contrôles spécialisés → soins, y compris les éléments motivant le contrôle.
@@ -102,7 +103,7 @@ SUIVI_COURANT = re.compile(
     r".{0,80}\b(?:pediatr\w*|medecin (?:generaliste|traitant)|generaliste)\b")
 SUIVI_MESSAGE = "Suivi de routine · vérifier Santé ou Autres bilans et soins"
 PRIORITES = [
-    ("motif", "soins", "synthese", "orientations", "projet", "epreuves"),
+    ("motif", "soins", "synthese", "orientations", "projet"),
     ("entretien", "regulation", "modulation", "rythme", "puzzle", "postures", "gnosies", "dessin"),
     ("soutien", "action", "fond", "reflexes", "attention", "imitation", "dissociation"),
     ("developpement", "habillage", "jeu", "ballon", "graphisme", "orientation"),
@@ -117,6 +118,7 @@ def decouper(blocks, documents=False):
         raise Erreur("Le dossier dépasse 95 000 caractères. Retirez les pages de trame vierges.")
     units = []
     for source, block in enumerate(blocks):
+        block = sans_annexe(block)
         for phrase in ([block] if documents else FRONTIERE.split(block)):
             phrase = phrase.strip()
             if MOT.search(phrase):

@@ -4,7 +4,7 @@ export function fusion(state,rows,force=false){
   const key=r=>JSON.stringify([r.source,r.parentQuote||r.quote])
   const index=new Map()
   for(const old of state.rows){
-    if(old.source===5||force&&!old.touched)continue
+    if(old.source===5)continue
     const k=key(old)
     if(!index.has(k))index.set(k,[])
     const queue=index.get(k)
@@ -14,12 +14,15 @@ export function fusion(state,rows,force=false){
   }
   const next=[]
   for(const r of rows){
-    const same=index.get(key(r))?.shift()
+    // Même un extrait non retouché occupe sa place parmi les doublons.
+    const occurrence=index.get(key(r))?.shift()
+    const same=force&&!occurrence?.[0].touched?undefined:occurrence
     if(same?.[0]?.splitKey&&(!r.issue||r.issue===same[0].parentIssue)){
       next.push(...same)
     }else if(same&&(same[0].issue===r.issue||(!r.issue&&same[0].touched))){
       const old=same[0]
-      next.push({...r,section:old.section,text:old.text,touched:old.touched,id:old.id})
+      const origine=old.source===1?{initialQuote:old.initialQuote,ajout:old.ajout}:{}
+      next.push({...r,...origine,section:old.section,text:old.text,touched:old.touched,id:old.id})
     }else next.push({...r,id:'r'+(++state.seq)})
   }
   return [...next,...state.rows.filter(f=>f.source===5)]
@@ -62,4 +65,73 @@ export function corrigerLimite(state,r,position=null){
     suggested:parties.length===1&&r.suggested!==pair.next.suggested?'revoir':voisins[i].suggested}))
   state.rows.splice(state.rows.indexOf(r),2,...rows)
   return rows
+}
+
+// Les lignes sont conservées dans l’ordre des sources, quelle que soit la vue affichée.
+// Rechercher chaque occurrence dans cet ordre pour distinguer deux citations identiques.
+function positionParent(s,r){
+  const brut=s.blocks[1]
+  let curseur=0
+  for(const x of s.rows){
+    if(x.source!==1)continue
+    const ancre=Number.isInteger(x.anaDebut)&&x.anaDebut>=curseur&&brut.startsWith(x.quote,x.anaDebut)
+    const debut=ancre?x.anaDebut:brut.indexOf(x.quote,curseur)
+    if(debut<0)break
+    if(x===r)return debut
+    curseur=debut+x.quote.length
+  }
+  throw Error('Extrait introuvable dans l’anamnèse. Vérifiez le bloc dans Notes.')
+}
+function actualiserParent(s,texte){
+  if(s.classified&&s.classified[1]!==s.blocks[1])throw Error('Actualisez le classement des notes avant de modifier l’anamnèse.')
+  if(s.blocks.reduce((n,t,i)=>n+(i===1?texte:t).length,0)>95000)throw Error('Le dossier dépasse 95 000 caractères.')
+  s.blocks[1]=texte
+  if(s.classified)s.classified[1]=texte
+}
+export function modifierObservation(s,r,texte){
+  if(!s.rows.includes(r))throw Error('Observation introuvable.')
+  if(r.source===1){
+    const brut=s.blocks[1],a=positionParent(s,r),fin=a+r.quote.length
+    const delta=texte.length-r.quote.length
+    actualiserParent(s,brut.slice(0,a)+texte+brut.slice(fin))
+    r.initialQuote??=r.quote
+    r.anaDebut=a
+    for(const x of s.rows.slice(s.rows.indexOf(r)+1)){
+      if(x.source===1&&Number.isInteger(x.anaDebut))x.anaDebut+=delta
+    }
+    r.quote=texte
+    // Les anciennes citations parentes ne représentent plus le passage corrigé.
+    if(r.splitKey){
+      const cle=r.splitKey
+      for(const x of s.rows.filter(y=>y.splitKey===cle)){
+        delete x.splitKey;delete x.parentQuote;delete x.parentIssue
+      }
+    }
+  }
+  r.text=texte
+  r.touched=true
+}
+export function ajouterObservation(s,rubrique,valeur){
+  const text=valeur.trim()
+  if(!text||!rubrique?.id)throw Error('Choisissez une rubrique et saisissez un texte.')
+  const source=rubrique.anamnese?1:5
+  const row={section:rubrique.id,source,quote:text,text,issue:'',suggested:rubrique.id,touched:true,ajout:true}
+  if(source===1){
+    const bloc=s.blocks[1]
+    const debut=bloc+(bloc&&!bloc.endsWith('\n')?'\n':'')+(s.sortMode==='reprise'?rubrique.label+' : ':'• ')
+    row.anaDebut=debut.length
+    actualiserParent(s,debut+text)
+  }
+  row.id='r'+(++s.seq)
+  s.rows.push(row)
+  return row
+}
+export function memoriserClassement(s){
+  return JSON.stringify({rows:s.rows,anamnese:s.blocks[1],classe:s.classified?.[1]})
+}
+export function retablirClassement(s,precedent){
+  const copie=JSON.parse(precedent)
+  s.rows=copie.rows
+  s.blocks[1]=copie.anamnese
+  if(s.classified)s.classified[1]=copie.classe
 }

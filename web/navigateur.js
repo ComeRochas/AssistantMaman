@@ -25,6 +25,7 @@ function unites(blocs,documents=false){
   const u=[]
   if(blocs.join('').length>95000)throw Error('Le dossier dépasse 95 000 caractères.')
   blocs.forEach((b,source)=>{
+    b=sansAnnexe(b)
     // Aucune coupure en mode IA. Le mode de secours hors ligne reste ponctuation + lexique.
     const fragments=documents?[b]:b.split(/(?<=[;!?…])\s+|(?<=\.)\s+(?=[A-ZÀ-ÜŒ0-9])|[•]+/)
     for(const text of fragments.map(x=>x.trim()).filter(x=>/[^•\s]/u.test(x)))
@@ -256,15 +257,17 @@ function wordWeb(info,texts){
   const para=(str,style='Normal')=>str?.trim()?'<w:p><w:pPr><w:pStyle w:val="'+style+'"/></w:pPr><w:r>'+str.split(/\r?\n/).map(x=>'<w:t xml:space="preserve">'+h(x.replace(/[\x00-\x08\x0b-\x1f]/g,''))+'</w:t>').join('<w:br/>')+'</w:r></w:p>':''
   let corps=para(info.practice,'Petit')+para('Bilan psychomoteur','Title')+para(info.date,'Centre')+para([info.name,info.surname].filter(Boolean).join(' '),'Identite')+para([info.birth,info.age,info.school].filter(Boolean).join('  ·  '),'Centre')+para(info.to?'Destinataires — '+info.to:'','Petit')
   for(const g of config.plan){
-    const annexe=g===config.plan.at(-1),sel=g.items.filter(r=>texts[r.id]?.trim())
-    if(annexe)corps+=para(info.signature,'Signature')
+    const sel=g.items.filter(r=>texts[r.id]?.trim())
     if(!sel.length)continue
-    corps+=para(g.title,annexe?'Annexe':'Heading1')
+    corps+=para(g.title,'Heading1')
     for(const r of sel){
       if(r.label!==g.title&&g.items.length>1)corps+=para(r.label,'Heading2')
       corps+=texts[r.id].split(/\r?\n/).map(x=>para(x)).join('')
     }
   }
+  corps+=para(info.signature,'Signature')
+  const finCorps=corps.lastIndexOf('</w:pPr>')
+  corps=corps.slice(0,finCorps)+wr.finDocument+corps.slice(finCorps)
   const dec=n=>[n&255,n>>>8&255],ent=n=>[...dec(n),...dec(n>>>16)]
   const local=[],central=[]
   let pos=0,taille=0

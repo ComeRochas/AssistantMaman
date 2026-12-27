@@ -38,10 +38,10 @@ test('Word autonome lisible, caractères spéciaux, pas de notes cachées',async
   const dir=mkdtempSync(join(tmpdir(),'plume-'))
   try{
     const path=join(dir,'exemple.docx')
-    const blob=moteur.wordWeb({name:'Test & École'},{motif:'Mouvement',sommeil:'Serein.',revoir:'SECRET'})
+    const blob=moteur.wordWeb({name:'Test & École',signature:'TestSignature'},{motif:'Mouvement',sommeil:'Serein.',revoir:'SECRET'})
     writeFileSync(path,new Uint8Array(await blob.arrayBuffer()))
     const r=spawnSync(process.env.PYTHON||(process.platform==='win32'?'python':'python3'),['-c',
-      'import sys,zipfile,xml.etree.ElementTree as ET\nz=zipfile.ZipFile(sys.argv[1]);assert z.testzip() is None\nfor n in z.namelist():ET.fromstring(z.read(n))\nt=z.read("word/document.xml").decode();assert "Test &amp; École" in t and "SECRET" not in t and t.index("Mouvement")<t.index("Serein.")',path],{encoding:'utf8'})
+      'import sys,zipfile,xml.etree.ElementTree as ET\nz=zipfile.ZipFile(sys.argv[1]);assert z.testzip() is None\nfor n in z.namelist():ET.fromstring(z.read(n))\nt=z.read("word/document.xml").decode();assert "Test &amp; École" in t and "SECRET" not in t and t.index("Mouvement")<t.index("Serein.")<t.index("TestSignature")<t.index("PRINCIPES DU BILAN");assert t.count("<w:sectPr>")==2 and t.count("Échelle DF-MOT")==1 and t.count("Bender/Santucci")==1 and t.count("PRINCIPES DU BILAN")==1 and "Calibri" in t',path],{encoding:'utf8'})
     assert.equal(r.status,0,r.stderr)
   }finally{rmSync(dir,{recursive:true,force:true})}
 })

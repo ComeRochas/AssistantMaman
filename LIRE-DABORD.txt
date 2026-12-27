@@ -1,4 +1,4 @@
-PLUME 4  •  Bilans psychomoteurs
+PLUME 5  •  Bilans psychomoteurs
 
 UTILISATION SUR LE SITE PRIVÉ
 
@@ -15,13 +15,21 @@ se trouvent en bas. Le bouton de découpage permet aussi de réunir deux
 extraits voisins non modifiés. Pour refaire un classement, activez OpenAI
 puis choisissez Reclasser avec OpenAI dans Classement.
 
+Dans Classement, cliquez sur « Ajouter une observation » et choisissez un
+paragraphe dans Anamnèse. Tapez directement dans une fiche pour la corriger.
+Les ajouts et corrections d’anamnèse se retrouvent aussi dans Notes.
+Les suggestions indiquent la partie et le paragraphe. Vous retrouverez
+Organisation posturale dans Motricité globale.
+
 Après avoir collé un texte avec titres, cliquez sur Classer mes notes
 et cochez « Reprendre les titres du document ». Vérifiez le classement.
 « Conserver le texte » garde les formulations et ne coûte rien.
 « Réviser avec l’IA » demande une révision légère sur le site configuré.
 Les paragraphes déjà créés restent disponibles. Utilisez Reformuler pour
 en reprendre un seul. Exporter en PDF donne un brouillon non signé tant
-que toutes les rubriques ne sont pas marquées relues.
+que toutes les rubriques ne sont pas marquées relues. La page des principes
+est automatiquement ajoutée à la fin. Vérifiez que ses huit épreuves
+correspondent au dossier. Le bouton Exporter en PDF reproduit le modèle.
 
 ESSAI SANS INSTALLATION
 

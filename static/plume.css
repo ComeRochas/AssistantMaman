@@ -172,7 +172,7 @@ dialog .topline .icon{border:none}
   #paper .groupe h2{font:600 14pt Arial,sans-serif;color:#18554e}
   #paper .groupe h3{font-size:12pt;margin-top:10pt}
   #paper .groupe+.groupe{margin-top:18pt}
-  #g-principes{break-before:page}
+
 }
 .noteStack{display:flex;flex-direction:column;gap:18px;min-width:0}
 .noteStack .work{min-height:0}
@@ -190,9 +190,21 @@ dialog .topline .icon{border:none}
 .noteStack #notes,#anamnese{min-height:110px;resize:vertical;flex:1;line-height:30px;font-size:16px;border:0;border-radius:0;padding:0 2px;background:repeating-linear-gradient(transparent 0,transparent 29px,#e6eee9 29px,#e6eee9 30px);background-attachment:local}
 .noteStack #notes{min-height:150px}
 #interimA{color:var(--mute);font-style:italic}
-textarea[readonly].grow{background:#f7faf8}
+
 @media(max-width:600px){.noteStack .pad,.parents .topline{padding:12px 15px}.parents .topline{padding-bottom:0}.hint{margin-inline:15px}.noteStack .inputtools{padding:7px}.parents .origin{font-size:12px}.noteStack .inputtools span[id^=counter]{font-size:12px}.tabs{gap:0}.observations .tabs button{padding-inline:7px}}
 .dock .wrap{flex-wrap:wrap;row-gap:6px;padding:8px 0}
 .dock button{flex-shrink:0}
 .document .archives{margin:18px 0;line-height:1.55}
 @media (max-width:740px){.dock .wrap{gap:5px}.dock .wrap button{padding:9px;font-size:13px}.dock .wrap button[data-act=print]{display:none}.dock .wrap #relus,.dock .wrap .tiny{font-size:12px}.dock .wrap .tiny{display:none}main:has(.dock){padding-bottom:144px}}
+.fact .link{max-width:100%;text-align:left;white-space:normal;line-height:1.45;text-decoration:underline;text-underline-offset:.18em}
+.fact .link span{overflow-wrap:anywhere}
+.fact .link svg{flex-shrink:0}
+.document .page-fixe,#paper .page-fixe{border-block:.5pt solid black;padding:4pt 1.44pt 18pt;font:10.08pt/12.24pt Calibri,Carlito,Arial,sans-serif;color:black;margin-top:18pt}
+.document .page-fixe h2,#paper .page-fixe h2{color:black;background:none;border:none;padding:0;text-align:center;font:bold 12pt/15pt Calibri,Carlito,Arial,sans-serif;margin:0 0 4pt;letter-spacing:normal}
+.document .page-fixe p,#paper .page-fixe p{font:inherit;margin:0 0 4pt;white-space:normal;text-align:left}
+.document .page-fixe .cadreIntro,#paper .page-fixe .cadreIntro{font-style:italic;text-align:justify;margin-bottom:20pt}
+.document .page-fixe .cadreLegende,#paper .page-fixe .cadreLegende{font-weight:bold}
+.document .page-fixe .cadreMention,#paper .page-fixe .cadreMention{font-style:italic;text-align:justify;margin:35pt 0 0}
+@media print{
+  #paper .page-fixe{break-before:page;break-inside:avoid;margin:0 12.66pt;position:relative;top:86.5pt}
+}

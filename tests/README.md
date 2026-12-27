@@ -1,8 +1,10 @@
-## Version 4
+## Version 5
+
+Les tests de `edition.test.js` et de `test_annexe.py` vérifient les corrections d’anamnèse, les citations répétées, l’annulation, les propositions, le plan et l’annexe fixe. La suite couvre aussi la réouverture des dossiers de la version précédente et les exports.
 
 Les tests de structuration sont dans `test_structuration.py` et `structure.test.js`. Ils utilisent des dossiers fictifs, des réponses simulées et le véritable code assemblé pour le site. Ils vérifient les limites, le masquage, les appels, le tri stable de la file, les corrections et les cas de réponse incomplète. Le moteur ne reçoit aucun découpage présumé. Les notes des anciennes séries, annotées séparément, sont reliées par des puces. L’IA ne voit ni ces puces ni les sauts de ligne. Le mode local conserve les puces comme ponctuation. Les évaluations alignent les mots de la source, indépendamment des identifiants de lignes.
 
-L’utilitaire de rejeu utilise un lecteur isolé dans `tests/captures_v2.py` pour les seules captures historiques. Il n’est jamais chargé dans le site ni dans le serveur local. Les mesures de la génération 2 ne décrivent pas les performances de la version 4. Aucune note réelle ni sortie d’un dossier clinique n’est livrée dans le code.
+L’utilitaire de rejeu utilise un lecteur isolé dans `tests/captures_v2.py` pour les seules captures historiques. Il n’est jamais chargé dans le site ni dans le serveur local. Les mesures de la génération 2 ne décrivent pas les performances de la version 5. Aucune note réelle ni sortie d’un dossier clinique n’est livrée dans le code.
 
 ## Reprise des bilans
 
