@@ -136,11 +136,11 @@ Les six paragraphes « Ce que l’on retient » peuvent être reformulés après
 
 | Rubrique | Périmètre | Rédaction |
 | --- | --- | --- |
-| Synthèse et hypothèses de compréhension | Texte de synthèse explicitement fourni par la praticienne. | Praticienne |
+| Synthèse et hypothèses de compréhension | Fonctionnement global, ressources et hypothèses étayées par le bilan relu. | Manuelle ou assistée à l’étape 4 |
 
 ## Projet de soin psychomoteur
 
 | Rubrique | Périmètre | Rédaction |
 | --- | --- | --- |
-| Projet de soin psychomoteur | Objectifs et modalités de soin explicitement formulés par la praticienne. | Praticienne |
+| Projet de soin psychomoteur | Axes liés aux besoins du bilan, selon l’indication de la praticienne. | Manuelle ou assistée après validation de la synthèse |
 | Orientations | Préconisations et orientations explicitement dictées. | Praticienne |

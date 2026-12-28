@@ -12,7 +12,7 @@ async function demarrer(){
 }
 // En classement, le masquage conserve un repère par mot, y compris pour un alias composé.
 function masquerWeb(texte,prive={},positions=false){
-  const rep=[...((prive.name||'')+' '+(prive.surname||'')).matchAll(/[\p{L}\d’_-]{2,}/gu)].map(x=>x[0])
+  const rep=[...((positions&&prive.prenomDirect?'':prive.name||'')+' '+(prive.surname||'')).matchAll(/[\p{L}\d’_-]{2,}/gu)].map(x=>x[0])
   rep.push(...(prive.mask||'').split('\n').map(x=>x.trim()).filter(Boolean))
   const cacher=val=>match=>positions?match.replace(/\S+/gu,val):val
   for(const x of rep.sort((a,b)=>b.length-a.length)){
@@ -204,7 +204,7 @@ async function classerWeb(p){
     const groupe=units.filter(u=>(u.source===1)===parents)
     if(!groupe.length)continue
     const notes=groupe.map((u,j)=>({...documentWeb(u,p),id:j+1}))
-    const result=await envoyerIA({task:'sort',parents,notes,confirmed:p.confirmed})
+    const result=await envoyerIA({task:'sort',parents,notes,confirmed:p.confirmed,sujet:sujetWeb(p.private)})
     if(!Array.isArray(result.extraits)||result.extraits.some(r=>!r||!Number.isInteger(r.id)||!groupe[r.id-1]))continue
     for(const r of result.extraits){
       const id=groupe[r.id-1].id
@@ -314,6 +314,7 @@ function wordWeb(info,texts,intro=''){
   return new Blob([...local,...central,new Uint8Array([80,75,5,6,0,0,0,0,...dec(central.length),...dec(central.length),...ent(taille),...ent(pos),0,0])],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})
 }
 async function post(route,p){
+  if(route==='conclusion')return envoyerIA(p,p.signal)
   if(route==='word')return wordWeb(p.identity,p.texts,p.intro)
   if(route==='sort')return classerWeb(p)
   if(route==='write')return redigerWeb(p)

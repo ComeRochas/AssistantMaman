@@ -9,6 +9,7 @@ import threading
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from conclusions import conclure, THEMES, NATURES
 from classement import classer, decouper, preparer
 from openai_api import Erreur, options
 from redaction import rediger, contenu, verifier_origine, pour_redaction
@@ -16,7 +17,7 @@ from trame import PLAN, SOURCES, MANUEL
 from word import docx, CABINET
 
 STATIC = Path(__file__).parent / "static"
-MIME = {**{"/"+f+".js":"text/javascript" for f in ("modele","mise-en-page","zoom","historique")},
+MIME = {**{"/"+f+".js":"text/javascript" for f in ("modele","mise-en-page","zoom","historique","final","dossier-final")},
         "/annexe.js": "text/javascript", "/page-fixe.js": "text/javascript", "/": "text/html", "/plume.css": "text/css", "/plume.js": "text/javascript",
         "/polices.js": "text/javascript", "/pdf.js": "text/javascript", "/reprise.js": "text/javascript",
         "/etat.js": "text/javascript", "/lib.js": "text/javascript", "/carnet.svg": "image/svg+xml", "/plume.svg": "image/svg+xml"}
@@ -55,7 +56,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/config":
             conf = options()
             return self.send(dict(plan=PLAN, sources=SOURCES, token=TOKEN, cabinet=CABINET,
-                                  ready=bool(conf.pop("key")), models=conf))
+                                  ready=bool(conf.pop("key")), models=conf, fiche=dict(themes=THEMES,natures=NATURES)))
         if self.path in MIME:
             file = STATIC / (self.path[1:] or "index.html")
             return self.send(file.read_bytes(), MIME[self.path] + "; charset=utf-8")
@@ -89,6 +90,8 @@ class Handler(BaseHTTPRequestHandler):
                 verifier_origine(p["section"], p["facts"], p.get("anamnese"))
                 return self.send(rediger(p["section"], p["facts"], prive, ia, p.get("audit") is not False,
                                          actuel=p.get("actuel",""),reprise=p.get("reprise") is True))
+            if self.path == "/api/conclusion":
+                return self.send(conclure(p))
             if self.path == "/api/word":
                 return self.send(docx(p["identity"], p["texts"], p.get("intro","")),
                                  "application/vnd.openxmlformats-officedocument.wordprocessingml.document")

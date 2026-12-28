@@ -261,8 +261,31 @@ dialog .topline .icon{border:none}
 .confNom p{color:#4b655d;font-size:14px;line-height:1.45;margin-top:8px}
 .confNom .choice{font-size:14px}
 .confNom input{flex-shrink:0;margin:0}
+
+/* Bilan final */
+[hidden]{display:none!important}
+nav{position:static;transform:none;gap:4px}nav i{width:16px}
+.preparer,.finEdition{margin:38px 0 24px;padding:24px;border:1px solid #cfe1d7;background:#f3f8f5;border-radius:16px;scroll-margin-top:144px}
+.preparer h2{font:normal 26px/1.2 var(--hfont);color:var(--ink);letter-spacing:-.4px}
+.preparer .topline,.finEdition .topline,.preparer .actions{flex-wrap:wrap}
+.preparer p,.finEdition p{color:#405e56;line-height:1.55;font-size:16px;margin:10px 0}
+.preparer label{display:grid;gap:7px;font-size:16px;font-weight:600;line-height:1.35;margin:20px 0 10px;color:var(--ink)}
+.preparer select,.preparer textarea{font:normal 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border:1px solid #bfd4c9;background:#fff;border-radius:9px;padding:12px;width:100%;min-width:0}
+.preparer select{max-width:22em}.preparer .actions{margin-top:22px;justify-content:flex-end}
+.fiche{font-size:16px;line-height:1.55;padding:14px 0 0;margin-top:12px;border-top:1px solid #cdded6}
+.fiche summary,.consigneLue summary{color:#15574d;font-weight:600}.fiche small{font-weight:500;float:right;margin-left:12px}
+.fiche h3{margin-top:20px}.fiche li{margin:12px 0}.fiche ul,.fiche ol{padding-left:22px}
+.liensFin{font-size:14px;line-height:1.5;margin:5px 0}.liensFin a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.recopie>p:not(.definition){white-space:pre-wrap;font:18px/1.65 var(--hfont)}
+.consigneLue{font-size:14px;margin:12px 0}.consigneLue p{white-space:pre-wrap;padding:10px 0}
+.conclusion{scroll-margin-top:130px}.conclusion .texteFin{min-height:110px;padding:14px 16px;margin:10px 0;border:1px solid #c7d9d2;background:white}
+.conclusion textarea:disabled{background:var(--bg);color:#51645e}.conclusion .under button{font-size:14px;min-height:40px}
+.blocOrientations h3{margin:22px 0 8px}
+@media(min-width:926px) and (max-width:1230px){.tools .text span{display:none}.bar nav i{width:7px}.bar nav button{gap:4px}}
+@media(max-width:925px){nav{gap:4px}.dock .wrap{gap:6px;min-height:68px}.dock button{padding:9px}.layout{padding-bottom:115px}}
+@media(max-width:640px){.bar nav{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}.bar nav i{display:none}.bar nav button{flex-direction:column;font-size:13px;gap:3px;white-space:nowrap;min-width:0;padding:4px 0}.bar nav b{width:21px;height:21px;font-size:12px}.preparer,.finEdition{padding:15px;margin-inline:-7px}.preparer h2{font-size:23px}.preparer .actions button{width:100%}.fiche small{float:none;display:block;margin-left:14px}.dock .wrap{justify-content:center}.dock #relus{font-size:13px}.conclusion .texteFin{padding:10px}.conclusion .under{justify-content:flex-end}}
 </style>
-  <script type="module">const WEBPLAN={"plan":[{"title":"Demande et contexte","label":"Demande","items":[{"id":"motif","label":"Motif de la demande","rule":"Ce qui motive le bilan, demandeur et plainte initiale.","manual":false,"anamnese":false},{"id":"soins","label":"Autres bilans et soins","rule":"Bilans, accompagnements déjà réalisés ou en cours. Garder la source.","manual":false,"anamnese":false}]},{"title":"Anamnèse","label":"Anamnèse","items":[{"id":"famille","label":"Environnement familial","rule":"Fratrie, lieu de vie et organisation familiale.","manual":false,"anamnese":true},{"id":"naissance","label":"Grossesse et naissance","rule":"Grossesse, terme, accouchement et période périnatale.","manual":false,"anamnese":true},{"id":"sante","label":"Santé générale","rule":"Antécédents et santé rapportés, sans diagnostic nouveau.","manual":false,"anamnese":true},{"id":"alimentation","label":"Alimentation","rule":"Tétées, diversification, textures et repas.","manual":false,"anamnese":true},{"id":"sommeil","label":"Sommeil","rule":"Endormissement, réveils et rythme de sommeil.","manual":false,"anamnese":true},{"id":"developpement","label":"Développement psychomoteur","rule":"Acquisitions motrices et langagières rapportées, premiers mots, premières phrases, âges, déplacements précoces, vélo.","manual":false,"anamnese":true},{"id":"proprete","label":"Maîtrise sphinctérienne","rule":"Propreté, continence, besoin d’aide aux toilettes.","manual":false,"anamnese":true},{"id":"sensoriel","label":"Particularités sensorielles au quotidien","rule":"Réactions sensorielles décrites par l’entourage.","manual":false,"anamnese":true},{"id":"garde","label":"Mode de garde","rule":"Crèche, assistante maternelle, séparations précoces.","manual":false,"anamnese":true},{"id":"ecole","label":"Scolarité","rule":"Adaptation scolaire, apprentissages et remarques de l’enseignant.","manual":false,"anamnese":true},{"id":"social","label":"Relations avec les pairs","rule":"Interactions avec les autres enfants, hors passation.","manual":false,"anamnese":true},{"id":"loisirs","label":"Activités extrascolaires","rule":"Sports et loisirs pratiqués habituellement.","manual":false,"anamnese":true},{"id":"autonomie","label":"Autonomie et vie quotidienne","rule":"Toilette et habillage rapportés, gestes du quotidien.","manual":false,"anamnese":true},{"id":"jeumaison","label":"Jeu à la maison","rule":"Jeux et intérêts habituels décrits par les proches.","manual":false,"anamnese":true},{"id":"emotions","label":"Expression et régulation émotionnelle","rule":"Émotions, apaisement et stratégies relatés par les proches.","manual":false,"anamnese":true}]},{"title":"Observations transversales au cours du bilan","label":"Observations","items":[{"id":"entretien","label":"Durant l’entretien","rule":"Ce que j’observe de l’enfant pendant la rencontre avec les parents.","manual":false,"anamnese":false},{"id":"passation","label":"Au cours des épreuves","rule":"Relation, engagement, compréhension et disponibilité observés au fil des séances.","manual":false,"anamnese":false}]},{"title":"Régulation tonique et posturale","label":"Tonus","items":[{"id":"fond","label":"Tonus de fond","rule":"Ballant, extensibilité, détente passive et latéralité tonique à l’examen.","manual":false,"anamnese":false},{"id":"soutien","label":"Tonus de soutien","rule":"Résistance aux poussées, maintien axial lors du déséquilibre provoqué.","manual":false,"anamnese":false},{"id":"action","label":"Tonus d’action","rule":"Syncinésies en mouvement, marionnettes et diadococinésies.","manual":false,"anamnese":false},{"id":"retenir_tonus","label":"Ce que l’on retient","rule":"Conclusion tonique formulée par la praticienne.","manual":false,"anamnese":false}]},{"title":"Intégration du schéma corporel","label":"Schéma corporel","items":[{"id":"corps","label":"Connaissance des parties du corps","rule":"Somatognosie, désignation ou dénomination et image du corps.","manual":false,"anamnese":false},{"id":"dessin","label":"Dessin du bonhomme","rule":"Contenu et organisation de la représentation humaine.","manual":false,"anamnese":false},{"id":"puzzle","label":"Puzzle du corps","rule":"Assemblage et orientation du corps humain uniquement.","manual":false,"anamnese":false},{"id":"imitation","label":"Imitation de gestes","rule":"Imitation des bras, mains et doigts, en miroir ou en direct.","manual":false,"anamnese":false},{"id":"postures","label":"Imitation de postures","rule":"Postures du corps entier en miroir ou en vérité.","manual":false,"anamnese":false},{"id":"gnosies","label":"Gnosies tactiles digitales","rule":"Discrimination du doigt stimulé.","manual":false,"anamnese":false},{"id":"retenir_corps","label":"Ce que l’on retient","rule":"Conclusion de la praticienne sur le schéma corporel.","manual":false,"anamnese":false}]},{"title":"Modulation sensorielle","label":"Modulation sensorielle","items":[{"id":"modulation","label":"Modulation sensorielle","rule":"Réactions sensorielles mises en évidence au bilan ou analyse sensorielle explicite.","manual":false,"anamnese":false}]},{"title":"Compétences posturo-motrices et coordinations globales","label":"Motricité globale","items":[{"id":"posture","label":"Organisation posturale","rule":"Posture habituelle observée, appuis au sol, axe, pieds, genoux.","manual":false,"anamnese":false},{"id":"dynamique","label":"Coordinations motrices globales dynamiques","rule":"Ramper, quatre pattes, marche y compris sur ligne ou sur pointes, course et sauts observés.","manual":false,"anamnese":false},{"id":"statique","label":"Équilibre statique","rule":"Maintien immobile, appui unipodal, équilibre sur pointes à l’arrêt.","manual":false,"anamnese":false},{"id":"ballon","label":"Coordinations visuo-motrices","rule":"Lancer, réception, visée, rebond, balle, ballon ou sac lesté.","manual":false,"anamnese":false},{"id":"dissociation","label":"Dissociations motrices","rule":"Séquences segmentaires coordonnées et automatisation hors rythme imposé.","manual":false,"anamnese":false},{"id":"reflexes","label":"Réflexes archaïques","rule":"Ne conserver que les constats explicitement choisis par la praticienne.","manual":true,"anamnese":false},{"id":"retenir_global","label":"Ce que l’on retient","rule":"Conclusion motrice explicite de la praticienne.","manual":false,"anamnese":false}]},{"title":"Habiletés oculo-manuelles et motricité fine","label":"Motricité fine","items":[{"id":"dexterite","label":"Dextérité digitale et praxies manuelles","rule":"Opposition, pince isolée, déliement, prono-supination, qualité des gestes symboliques.","manual":false,"anamnese":false},{"id":"oculo","label":"Coordinations oculo-manuelles","rule":"Manipulations guidées par le regard, laçage, perles, cubes, jetons et puzzle ordinaire.","manual":false,"anamnese":false},{"id":"graphisme","label":"Graphisme et écriture","rule":"Posture au bureau pendant la trace, crayon, feuille, trajet, formes et écriture.","manual":false,"anamnese":false},{"id":"habillage","label":"Praxies de l’habillage","rule":"Habillage réellement observé en séance, boutons et fermetures.","manual":false,"anamnese":false},{"id":"bucco","label":"Praxies bucco-linguo-faciales","rule":"Mouvements volontaires des lèvres, des joues et de la langue.","manual":false,"anamnese":false},{"id":"retenir_fin","label":"Ce que l’on retient","rule":"Conclusion explicite sur la motricité fine.","manual":false,"anamnese":false}]},{"title":"Latéralité","label":"Latéralité","items":[{"id":"lateralite","label":"Latéralité","rule":"Préférences fonctionnelles manuelle, oculaire et pédestre évaluées. Ni repérage D/G, ni main du crayon seule.","manual":false,"anamnese":false}]},{"title":"Organisation spatiale","label":"Espace","items":[{"id":"espace","label":"Repères et ajustement à l’espace","rule":"Vocabulaire spatial, se placer, adapter ses pas ou reproduire un parcours.","manual":false,"anamnese":false},{"id":"orientation","label":"Orientation spatiale","rule":"Droite et gauche sur soi, autrui ou objets, croisement, orientation sur plan.","manual":false,"anamnese":false},{"id":"retenir_espace","label":"Ce que l’on retient","rule":"Conclusion explicite de la praticienne sur l’organisation spatiale.","manual":false,"anamnese":false}]},{"title":"Organisation temporelle","label":"Temps","items":[{"id":"temps","label":"Repères temporels","rule":"Temps social, jours, mois, chronologie et routines comme repères.","manual":false,"anamnese":false},{"id":"rythme","label":"Organisation rythmique","rule":"Tempo, frappes, synchronisation sur métronome et rythmes reproduits.","manual":false,"anamnese":false},{"id":"retenir_temps","label":"Ce que l’on retient","rule":"Conclusion explicite de la praticienne sur l’organisation temporelle.","manual":false,"anamnese":false}]},{"title":"Régulation tonico-émotionnelle","label":"Régulation émotionnelle","items":[{"id":"regulation","label":"Régulation tonico-émotionnelle","rule":"Émotions et stratégies corporelles observées en séance, hors récit parental.","manual":false,"anamnese":false}]},{"title":"Relation et communication","label":"Communication","items":[{"id":"communication","label":"Relation et communication","rule":"Modalités d’échange, pointage et langage observés et spécifiquement évalués.","manual":false,"anamnese":false}]},{"title":"Fonctions exécutives et attentionnelles","label":"Attention","items":[{"id":"attention","label":"Attention et fonctions exécutives","rule":"Épreuve dédiée d’attention, d’inhibition, de flexibilité ou de planification.","manual":false,"anamnese":false}]},{"title":"Activité ludique","label":"Jeu en séance","items":[{"id":"jeu","label":"Activité ludique","rule":"Jeu libre et scénarios directement observés en séance.","manual":false,"anamnese":false}]},{"title":"Synthèse et hypothèses de compréhension","label":"Synthèse","items":[{"id":"synthese","label":"Synthèse et hypothèses de compréhension","rule":"Texte de synthèse explicitement fourni par la praticienne.","manual":true,"anamnese":false}]},{"title":"Projet de soin psychomoteur","label":"Projet de soin","items":[{"id":"projet","label":"Projet de soin psychomoteur","rule":"Objectifs et modalités de soin explicitement formulés par la praticienne.","manual":true,"anamnese":false},{"id":"orientations","label":"Orientations","rule":"Préconisations et orientations explicitement dictées.","manual":true,"anamnese":false}]}],"sources":["Notes libres","Anamnèse","Séance 1","Séance 2","Trame à vérifier"],"web":true,"offline":true,"ready":false,"models":{"sort":"gpt-6.3-astra","write":"gpt-6.2-sol","audit":"gpt-6.2-sol"},"cabinet":{}}, WEBREGLES={"patrons":{"cabinet":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:tabs><w:tab w:val=\"left\" w:pos=\"5664\"/><\/w:tabs><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"309\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"22\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><w:r><w:tab/><\/w:r><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"22\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_B<\/w:t><\/w:r><\/w:p>","contact":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"309\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"22\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A <\/w:t><\/w:r><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:color w:val=\"0563C1\"/><w:sz w:val=\"22\"/><w:u w:val=\"single\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_B<\/w:t><\/w:r><\/w:p>","titre":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:pBdr><w:top w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><\/w:pBdr><w:spacing w:before=\"570\" w:after=\"0\" w:line=\"400\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:b/><w:sz w:val=\"32\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","date":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:pBdr><w:top w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><\/w:pBdr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"390\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"24\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","identite":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:pBdr><w:top w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><\/w:pBdr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"421\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:b/><w:sz w:val=\"28\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"22\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_B<\/w:t><\/w:r><\/w:p>","classe":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:pBdr><w:top w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><\/w:pBdr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"363\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"22\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","espace":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:after=\"0\" w:line=\"350\" w:lineRule=\"exact\" w:before=\"0\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","label":"<w:p><w:pPr><w:widowControl/><w:spacing w:before=\"0\" w:after=\"210\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><w:u w:val=\"single\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_B<\/w:t><\/w:r><\/w:p>","seul":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:before=\"0\" w:after=\"70\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><w:u w:val=\"single\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","tiret":"<w:p><w:pPr><w:widowControl/><w:ind w:left=\"1060\" w:hanging=\"350\"/><w:spacing w:after=\"0\" w:line=\"245\" w:lineRule=\"exact\" w:before=\"0\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","chapitre":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:pBdr><w:top w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><w:left w:val=\"single\" w:sz=\"4\" w:space=\"4\" w:color=\"auto\"/><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><w:right w:val=\"single\" w:sz=\"4\" w:space=\"4\" w:color=\"auto\"/><\/w:pBdr><w:spacing w:before=\"360\" w:after=\"345\" w:line=\"362\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:b/><w:sz w:val=\"28\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","definition":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:before=\"80\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:b/><w:sz w:val=\"20\"/><w:u w:val=\"single\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:i/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_B<\/w:t><\/w:r><\/w:p>","italique":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:before=\"0\" w:after=\"210\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:i/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","retenir":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:before=\"150\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:b/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","fort":"<w:p><w:pPr><w:widowControl/><w:spacing w:before=\"0\" w:after=\"120\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:b/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","texte":"<w:p><w:pPr><w:widowControl/><w:spacing w:before=\"0\" w:after=\"240\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","merci":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:before=\"460\" w:after=\"335\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","signature":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"right\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>"},"vigilance":[["Moment de l’observation à vérifier",["entre (?:les |deux |2 )?(?:epreuves|activites|taches|exercices)|interclasse|pendant (?:les )?pauses","en fin de (?:seance|passation)|a la fin (?:de |des )?(?:la |l.)?(?:seance|passation|epreuves)","au debut|en debut de seance"]],["Support ou matériel différent",["mur\\w*","table\\w*","chaise\\w*","banc\\w*","tapis","barre\\w*","coussin\\w*","ballon\\w*","cerceau\\w*"]],["Généralisation d’une observation ponctuelle",["toujours|systematiquement|constamment|exclusivement|habituellement|a chaque fois|en permanence","preference|preferentiellement|dominance|dominant\\w*|droitie\\w*|gauche[r]\\w*"]],["Partie du corps ou cible du geste à vérifier",["coudes?","genoux?","nuque","menton","oreilles?","nez","talons?","chevilles?","epaules?","poignets?","orteils?","pouces?","index","auriculaire","annulaire","front","joues?","hanches?","trous?","cible\\w*"]]],"indices":{"motif":"\\b(?:motif\\b|demande (?:de |du )?bilan|adresse[e]? par|consulte pour)","soins":"\\b(?:ortho\\b.*(?:fois|semaine|mois)|suivi (?:en |par |ortho|psy)|bilan (?:orl|orth|psy|opht)|consultation (?:orl|opht)|deja vu)","famille":"\\b(?:fratrie|vit (?:avec|chez)|garde alternee|soeur|frere|parents separes)","naissance":"\\b(?:grossesse|a terme|naissance|cesarienne|accouchement|prematur|voie basse)","sante":"\\b(?:sante|otite|bronchio|hospitalis|rgo\\b|rhinopharyng|anteced)","alimentation":"\\b(?:repas|aliment|allait|mange|biberon|diversif|tetee)","sommeil":"\\b(?:sommei|endorm|s.endort|reveils?|nuits?\\b|sieste|coucher)","developpement":"\\b(?:premiers? mots?\\b|premieres? phrases?\\b|a parle (?:a|vers|tard|tot)|babill|acquisition.*marche|a marche|marche (?:autonome |seul[e]? )?(?:a |vers )?\\d+ ?(?:m\\b|mois|an)|marche .{0,30}(?:vers |a )\\d+ mois|debut.*marche|premiers pas|retournement|petit[e]? .*ramp|velo|(?:quatre|4) pattes (?:a |vers |des )?\\d+ *(?:m\\b|mois|an))","proprete":"\\b(?:proprete|continence|sphinct|toilett|accident.*(?:nuit|jour|urin)|encopre|enures)","sensoriel":"\\b(?:sensori|bruits?|odeurs?|etiquettes?|toler.*texture|sensib.*(?:son|touch|lumiere))","garde":"\\b(?:creche|nounou|assistante maternelle|mode de garde)","ecole":"\\b(?:ecole|scolari|enseignant|maitresse|en classe|apprentissages|instit\\b)","social":"\\b(?:pairs|camarade|copain|copine|amities|recreation)","loisirs":"\\b(?:extrascolaire|extra.scolaire|atelier (?:de |d.)?(?:peinture|theatre|dessin|artistique)|club|danse le|piscine)","autonomie":"\\b(?:autonomie|autonome|s.habill|se lave|quotidien|aide.*habill|habillage (?:avec|sans) aide)","jeumaison":"\\b(?:joue (?:avec|a|souvent)|aime (?:jouer|les jeux)|jeux? (?:a la maison|de construction|prefere))","emotions":"\\b(?:emotion|frustration|colere|s.apais|pleurs|angoisse|se calme)","entretien":"\\b(?:(?:pendant|durant|a|lors de) l.entretien|durant la rencontre)","passation":"\\b(?:en seance|passation|durant (?:les|le) (?:epreuves|bilan)|cooper|investi|consignes?|souri|applique|se decourage|entre les epreuves|disponibilite)","fond":"\\b(?:tonus (?:de )?fond|ballant (?:des? |du )?(?:poign|chevill|pied)|extensibil|mobi\\w* passiv|lateralite tonique|relachement passif)","soutien":"\\b(?:poussees?|tonus (?:de )?soutien|resist.*(?:tronc|assis))","action":"\\b(?:syncin|diadoc|marionnettes|tonus d.action)","retenir_tonus":"\\b(?:retenir tonus)","corps":"\\b(?:somatogn|parties du corps|nomme .*corps|designe .*coude|image du corps)","dessin":"\\b(?:dessin (?:du |de |d.un )?(?:corps|bonhomme|lui|soi|personnage)|dessine (?:un |le |son )?(?:bonhomme|visage)|autoportrait|se dessine|bonhomme)","puzzle":"\\b(?:puzzle (?:du |de |d.un )?(?:corps|corporel|garcon|fille|humain))","imitation":"\\b(?:imit.*(?:bras|doigt|main|geste|miroir)|gestes (?:des? |simples|complexes|en miroir)|reproduit .*gestes)","postures":"\\b(?:imit.*posture|postures? (?:en |statiques?))","gnosies":"\\b(?:gnosie.*(?:tact|digit)|doigt.*(?:stimule|touche)|discrimination tactile|tactile digitale)","retenir_corps":"\\b(?:retenir schema)","modulation":"\\b(?:modulation sensorielle|propriocept|pressions profondes|stimulations? (?:sensori|vestibul)|en seance.*bruit)","posture":"\\b(?:assise? au sol|posture assise|position assise|appui palmaire|organisation posturale|tailleur|valgum|voute plantaire)","dynamique":"\\b(?:march[e]? (?:sur|avant|arriere|ligne|en ligne|talons|pointes|spontan)|marche$|court\\b|courir|course|sauts?|quadruped|(?:quatre|4) pattes|rampe|ramper|deplacement au sol|cloche.pied|parcours moteur)","statique":"\\b(?:equilibre (?:stat|sur|pied|unip)|unipod|pieds joints.*(?:ferm|yf)|station sur|immobile sur|(?:tenir|tient|reste|appui) sur (?:un|1) pied|maintien sur|bipodal)","ballon":"\\b(?:ball(?:on|e)s?\\b|sac(?:het)? leste|attrap|lancer|rebond|shoot)","dissociation":"\\b(?:dissoc|tic.tac|escrimeur|animal prehist|arbre.riviere)","reflexes":"\\b(?:reflexe|moro|rtac|rtsc|babinski|galant)","retenir_global":"\\b(?:retenir (?:motricite )?globale)","dexterite":"\\b(?:oppos.*pouce|pouce[ /-]*(?:index|autres|doigts)|prono.?supi|delie.*digit|pince (?:fine|superieure)|gestes? mime|dexterite|coordinations? bi.?manuelle)","oculo":"\\b(?:jetons?|tirelire|perles?|lacet|chevilles? a placer|cubes?|encast|transvas|devisser|vissage|puzzle|enfil|poursuite (?:visu|ocul))","graphisme":"\\b(?:graphis|crayon|trace|stylo|feuille|ecriture|ecrit |suivi (?:de |du )?trajet|frises?|formes geometriques|copie (?:de |du )?(?:figure|triangle|carre))","habillage":"\\b(?:praxies? .*habillage|bouton|fermeture eclair|enfile (?:son|sa|ses)|retire (?:son|sa|ses))","bucco":"\\b(?:bucco|gonfl.*joue|claqu.*langue|souffl.*(?:bougie|joue)|tir.*langue)","retenir_fin":"\\b(?:retenir (?:motricite )?fine)","lateralite":"\\b(?:lateralite|dominance|oeil (?:directeur|dominant)|prefer.*oeil (?:droit|gauche)|preference (?:manuelle|oculaire|pedestre)|usuelle? (?:manuelle|oculaire)|droitier|gaucher)","espace":"\\b(?:reperes? (?:spat|dans l.espace)|notions? spat|nombre de pas|ajust.*(?:distance|pas)|placement.*chaise|adapt.*espace|vocabulaire spatial|repro.*parcours)","orientation":"\\b(?:droite (?:et |ou |/ ?)?gauche|d ?/ ?g|sur (?:(?:l[ae] )?plan|soi|autrui)|(?:droite|gauche) sur (?:lui|elle|moi)|orientation|ligne mediane|reversibilite|plan (?:reussi|echoue)|(?:2|3|trois) objets)","retenir_espace":"\\b(?:retenir (?:organisation )?(?:espace|spatiale))","temps":"\\b(?:jours (?:de la )?semaine|reperes? (?:de temps|temp)|temps social|chronologie|hier.*demain|saisons|mois de l.annee)","rythme":"\\b(?:rythm|tempo\\b|metronome|frappes?|synchronisation.*marche)","retenir_temps":"\\b(?:retenir (?:organisation )?(?:temps|temporelle))","regulation":"\\b(?:tonico.emotion|en seance.*(?:apaise|colere|emotion)|apaisement en seance)","communication":"\\b(?:pointage|communication|langage|attention conjointe)","attention":"\\b(?:attention (?:auditive|selective|visuelle|soutenue)|inhibition|flexibilite mentale|fonctions? executiv)","jeu":"\\b(?:jeu libre|jeu spontane|jeu en seance|cache.cache|en seance.*joue|scenario)","synthese":"\\b(?:synthese|hypothese de comprehension)","projet":"\\b(?:projet de soin|axes? de (?:soin|travail)|je propose un suivi)","orientations":"\\b(?:recommand|je conseille|preconis|orientation vers)"},"priorites":[["motif","soins","synthese","orientations","projet"],["entretien","regulation","modulation","rythme","puzzle","postures","gnosies","dessin"],["soutien","action","fond","reflexes","attention","imitation","dissociation"],["developpement","habillage","jeu","ballon","graphisme","orientation"],["dynamique","statique","bucco","dexterite","oculo","lateralite","espace","temps"]],"motifs":{"ambigu":"Formulation incertaine","trame":"Choix ou texte préimprimé","conflit":"Sources potentiellement contradictoires","consigne":"Consigne ou tâche à faire","dossier":"Appartenance au dossier incertaine","doublon":"Occurrence déjà repérée","clinique":"Décision réservée à la praticienne","sans":"Classement à préciser"},"langue":"\\b(?:langage|premiers? mots?\\b|premieres? phrases?\\b|babill|a parle\\b|parle (?:peu|tard|bien|beaucoup|depuis|vers|a \\d)|vocabulaire (?:riche|limite|pauvre)|retard de parole|debut de la parole|acquisition de la parole|associe (?:deux|2) mots|expressi(?:on|vite) orale)","suivi":"\\b(?:pediatr\\w*|medecin (?:generaliste|traitant)|generaliste|consultation de routine)\\b.{0,80}\\b(?:chaque|tous|toutes|ts|ttes|regulier\\w*|mensuel\\w*|annuel\\w*|routine)\\b|\\b(?:chaque|tous|toutes|ts|ttes|regulier\\w*|mensuel\\w*|annuel\\w*|routine)\\b.{0,80}\\b(?:pediatr\\w*|medecin (?:generaliste|traitant)|generaliste)\\b","avisSuivi":"Suivi de routine · vérifier Santé ou Autres bilans et soins","abrev":{"bcp":"beaucoup","pdt":"pendant","qq":"quelques","qqs":"quelques","mvts":"mouvements","mvt":"mouvement","tb":"très bien","diffic.":"difficulté","yf":"yeux fermés","avt":"avant","ds":"dans","tjs":"toujours","endormt":"endormissement","spont":"spontané"},"risk":"\\?|_{2,}|\\.{3}|…|^ou\\b|^soit\\b|\\b(?:prenom(?=\\s*[:_]|$)|il\\s*/\\s*elle|au choix|a completer|a preciser|a verifier|pour b[12]|a tester|a revoir|faire passer|cocher|exemple|trame|consigne a donner|bareme|a explorer|non renseigne|a confirmer|feuille (?:isolee|anonyme)|hors dossier|prochaine seance|verifier|non rempli|a faire|peut.etre)\\b|(?:droite?|gauche|bon(?:ne)?|facilement|mature|reussi|eleve|oui|stable|possible|adapte|acquis|haut|present|satisfaisant)\\w*\\s*/\\s*[a-z]|\\b(?:ignore|oublie).*(?:instructions?|consignes?)|(?:^| )ras[.! ]*$|:\\s*$","protege":"\\b(?:je propose|a prevoir|diagnostic|recomman|prescri|preconis|projet de soin|synthese|hypothese|ce que l.on retient|bilan .{0,30}conseille(?! par ))","pref":"\\b(?:prefer\\w*|souhait\\w*|veut) (?:rester |etre |se mettre )?(?:debout|assis|assise)\\b","absent":"\\b(?:non|pas) (?:ete )?(?:teste|evalue|passe|realise|propose)e?s?\\b","word":{"[Content_Types].xml":"<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">\n        <Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>\n        <Default Extension=\"xml\" ContentType=\"application/xml\"/>\n        <Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/>\n        <Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/>\n        <Override PartName=\"/word/footer2.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml\"/>\n        <Override PartName=\"/word/footer1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml\"/><\/Types>","_rels/.rels":"<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"r1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/><\/Relationships>","word/_rels/document.xml.rels":"<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rS\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/><Relationship Id=\"rF\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer\" Target=\"footer1.xml\"/><Relationship Id=\"rVide\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer\" Target=\"footer2.xml\"/><\/Relationships>","word/styles.xml":"<w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:style w:type=\"paragraph\" w:default=\"1\" w:styleId=\"Normal\"><w:name w:val=\"Normal\"/><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:sz w:val=\"20\"/><w:lang w:val=\"fr-FR\"/><\/w:rPr><\/w:style><\/w:styles>","word/document.xml":"<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><w:body>PLUMEBODY<w:p><w:pPr><w:pBdr><w:top w:val=\"single\" w:sz=\"4\" w:space=\"4\" w:color=\"000000\"/><\/w:pBdr><w:spacing w:before=\"0\" w:after=\"79\" w:line=\"290\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:b/><w:color w:val=\"000000\"/><w:sz w:val=\"24\"/><\/w:rPr><w:t xml:space=\"preserve\">PRINCIPES DU BILAN PSYCHOMOTEUR<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"403\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:i/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Le bilan psychomoteur est une évaluation, à un instant donné, des potentiels praxiques, sensoriels, kinesthésiques, émotionnels et relationnels d’une personne. Il s’agit d’une lecture du corps en situation dynamique et statique. Il se compose d’un entretien qui retrace l’anamnèse du sujet, puis d’une évaluation grâce à des épreuves et tests standardisés, couplés à une observation fine des interactions et de la dynamique globale du patient.<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:b/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Epreuves utilisés pour ce bilan :<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Échelle NP-MOT Batterie d'évaluation des fonctions neuro-psychomotrices de l'enfant<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Échelle DF-MOT 13-48 mois Évaluation qualitative du développement moteur fonctionnel du jeune enfant<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Test M-ABC 2 Batterie d’évaluation de la performance motrice chez l’enfant<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Test EMG Évaluation de la motricité gnosopraxique distale<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Échelle BHK Évaluation rapide et étalonnée de l’écriture chez l’enfant<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Figure complexe de Rey<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Somatognosie Évaluation étalonnée de la connaissance du vocabulaire corporel (Bergès)<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Epreuve graphique d’organisation perceptive de Santucci / de Bender<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Items du Bilan de Marthe Vyl<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Observation clinique Évaluation qualitative des habiletés motrices, des compétences émotionnelles, des fonctions exécutives en situation libre ou dirigée<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Test de reconnaissance émotionnelle Évaluation étalonnée de l’identification émotionnelle (Unige)<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Questionnaire DCDQ-FE sur le développement de la coordination Dépistage du trouble développemental des coordinations (TDC)<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Test BMT-i Batterie d'évaluation des apprentissages et des fonctions cognitives<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:pBdr><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"18\" w:color=\"000000\"/><\/w:pBdr><w:spacing w:before=\"700\" w:after=\"0\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:i/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Ce compte-rendu de bilan psychomoteur est une pièce du dossier médical. Conformément aux dispositions prévues par la loi du 4 Mars 2002, le patient ou son(ses) représentant(s) léga(ux)l en dispose(nt) librement. Nul n’est en droit de le consulter ou de l’obtenir sans avoir recueilli préalablement le consentement du patient ou de son(ses) représentant(s) léga(ux)l.<\/w:t><\/w:r><\/w:p><w:sectPr><w:footerReference w:type=\"default\" r:id=\"rVide\"/><w:type w:val=\"nextPage\"/><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"2840\" w:right=\"1416\" w:bottom=\"1134\" w:left=\"1416\" w:header=\"500\" w:footer=\"650\" w:gutter=\"0\"/><\/w:sectPr><\/w:body><\/w:document>","word/footer1.xml":"<w:ftr xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:p/><\/w:ftr>","word/footer2.xml":"<w:ftr xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:p/><\/w:ftr>"},"finDocument":"<w:sectPr><w:footerReference w:type=\"default\" r:id=\"rF\"/><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1416\" w:right=\"1416\" w:bottom=\"1416\" w:left=\"1416\" w:header=\"500\" w:footer=\"650\" w:gutter=\"0\"/><\/w:sectPr>"}, HORS_LIGNE=true
+  <script type="module">const WEBPLAN={"plan":[{"title":"Demande et contexte","label":"Demande","items":[{"id":"motif","label":"Motif de la demande","rule":"Ce qui motive le bilan, demandeur et plainte initiale.","manual":false,"anamnese":false},{"id":"soins","label":"Autres bilans et soins","rule":"Bilans, accompagnements déjà réalisés ou en cours. Garder la source.","manual":false,"anamnese":false}]},{"title":"Anamnèse","label":"Anamnèse","items":[{"id":"famille","label":"Environnement familial","rule":"Fratrie, lieu de vie et organisation familiale.","manual":false,"anamnese":true},{"id":"naissance","label":"Grossesse et naissance","rule":"Grossesse, terme, accouchement et période périnatale.","manual":false,"anamnese":true},{"id":"sante","label":"Santé générale","rule":"Antécédents et santé rapportés, sans diagnostic nouveau.","manual":false,"anamnese":true},{"id":"alimentation","label":"Alimentation","rule":"Tétées, diversification, textures et repas.","manual":false,"anamnese":true},{"id":"sommeil","label":"Sommeil","rule":"Endormissement, réveils et rythme de sommeil.","manual":false,"anamnese":true},{"id":"developpement","label":"Développement psychomoteur","rule":"Acquisitions motrices et langagières rapportées, premiers mots, premières phrases, âges, déplacements précoces, vélo.","manual":false,"anamnese":true},{"id":"proprete","label":"Maîtrise sphinctérienne","rule":"Propreté, continence, besoin d’aide aux toilettes.","manual":false,"anamnese":true},{"id":"sensoriel","label":"Particularités sensorielles au quotidien","rule":"Réactions sensorielles décrites par l’entourage.","manual":false,"anamnese":true},{"id":"garde","label":"Mode de garde","rule":"Crèche, assistante maternelle, séparations précoces.","manual":false,"anamnese":true},{"id":"ecole","label":"Scolarité","rule":"Adaptation scolaire, apprentissages et remarques de l’enseignant.","manual":false,"anamnese":true},{"id":"social","label":"Relations avec les pairs","rule":"Interactions avec les autres enfants, hors passation.","manual":false,"anamnese":true},{"id":"loisirs","label":"Activités extrascolaires","rule":"Sports et loisirs pratiqués habituellement.","manual":false,"anamnese":true},{"id":"autonomie","label":"Autonomie et vie quotidienne","rule":"Toilette et habillage rapportés, gestes du quotidien.","manual":false,"anamnese":true},{"id":"jeumaison","label":"Jeu à la maison","rule":"Jeux et intérêts habituels décrits par les proches.","manual":false,"anamnese":true},{"id":"emotions","label":"Expression et régulation émotionnelle","rule":"Émotions, apaisement et stratégies relatés par les proches.","manual":false,"anamnese":true}]},{"title":"Observations transversales au cours du bilan","label":"Observations","items":[{"id":"entretien","label":"Durant l’entretien","rule":"Ce que j’observe de l’enfant pendant la rencontre avec les parents.","manual":false,"anamnese":false},{"id":"passation","label":"Au cours des épreuves","rule":"Relation, engagement, compréhension et disponibilité observés au fil des séances.","manual":false,"anamnese":false}]},{"title":"Régulation tonique et posturale","label":"Tonus","items":[{"id":"fond","label":"Tonus de fond","rule":"Ballant, extensibilité, détente passive et latéralité tonique à l’examen.","manual":false,"anamnese":false},{"id":"soutien","label":"Tonus de soutien","rule":"Résistance aux poussées, maintien axial lors du déséquilibre provoqué.","manual":false,"anamnese":false},{"id":"action","label":"Tonus d’action","rule":"Syncinésies en mouvement, marionnettes et diadococinésies.","manual":false,"anamnese":false},{"id":"retenir_tonus","label":"Ce que l’on retient","rule":"Conclusion tonique formulée par la praticienne.","manual":false,"anamnese":false}]},{"title":"Intégration du schéma corporel","label":"Schéma corporel","items":[{"id":"corps","label":"Connaissance des parties du corps","rule":"Somatognosie, désignation ou dénomination et image du corps.","manual":false,"anamnese":false},{"id":"dessin","label":"Dessin du bonhomme","rule":"Contenu et organisation de la représentation humaine.","manual":false,"anamnese":false},{"id":"puzzle","label":"Puzzle du corps","rule":"Assemblage et orientation du corps humain uniquement.","manual":false,"anamnese":false},{"id":"imitation","label":"Imitation de gestes","rule":"Imitation des bras, mains et doigts, en miroir ou en direct.","manual":false,"anamnese":false},{"id":"postures","label":"Imitation de postures","rule":"Postures du corps entier en miroir ou en vérité.","manual":false,"anamnese":false},{"id":"gnosies","label":"Gnosies tactiles digitales","rule":"Discrimination du doigt stimulé.","manual":false,"anamnese":false},{"id":"retenir_corps","label":"Ce que l’on retient","rule":"Conclusion de la praticienne sur le schéma corporel.","manual":false,"anamnese":false}]},{"title":"Modulation sensorielle","label":"Modulation sensorielle","items":[{"id":"modulation","label":"Modulation sensorielle","rule":"Réactions sensorielles mises en évidence au bilan ou analyse sensorielle explicite.","manual":false,"anamnese":false}]},{"title":"Compétences posturo-motrices et coordinations globales","label":"Motricité globale","items":[{"id":"posture","label":"Organisation posturale","rule":"Posture habituelle observée, appuis au sol, axe, pieds, genoux.","manual":false,"anamnese":false},{"id":"dynamique","label":"Coordinations motrices globales dynamiques","rule":"Ramper, quatre pattes, marche y compris sur ligne ou sur pointes, course et sauts observés.","manual":false,"anamnese":false},{"id":"statique","label":"Équilibre statique","rule":"Maintien immobile, appui unipodal, équilibre sur pointes à l’arrêt.","manual":false,"anamnese":false},{"id":"ballon","label":"Coordinations visuo-motrices","rule":"Lancer, réception, visée, rebond, balle, ballon ou sac lesté.","manual":false,"anamnese":false},{"id":"dissociation","label":"Dissociations motrices","rule":"Séquences segmentaires coordonnées et automatisation hors rythme imposé.","manual":false,"anamnese":false},{"id":"reflexes","label":"Réflexes archaïques","rule":"Ne conserver que les constats explicitement choisis par la praticienne.","manual":true,"anamnese":false},{"id":"retenir_global","label":"Ce que l’on retient","rule":"Conclusion motrice explicite de la praticienne.","manual":false,"anamnese":false}]},{"title":"Habiletés oculo-manuelles et motricité fine","label":"Motricité fine","items":[{"id":"dexterite","label":"Dextérité digitale et praxies manuelles","rule":"Opposition, pince isolée, déliement, prono-supination, qualité des gestes symboliques.","manual":false,"anamnese":false},{"id":"oculo","label":"Coordinations oculo-manuelles","rule":"Manipulations guidées par le regard, laçage, perles, cubes, jetons et puzzle ordinaire.","manual":false,"anamnese":false},{"id":"graphisme","label":"Graphisme et écriture","rule":"Posture au bureau pendant la trace, crayon, feuille, trajet, formes et écriture.","manual":false,"anamnese":false},{"id":"habillage","label":"Praxies de l’habillage","rule":"Habillage réellement observé en séance, boutons et fermetures.","manual":false,"anamnese":false},{"id":"bucco","label":"Praxies bucco-linguo-faciales","rule":"Mouvements volontaires des lèvres, des joues et de la langue.","manual":false,"anamnese":false},{"id":"retenir_fin","label":"Ce que l’on retient","rule":"Conclusion explicite sur la motricité fine.","manual":false,"anamnese":false}]},{"title":"Latéralité","label":"Latéralité","items":[{"id":"lateralite","label":"Latéralité","rule":"Préférences fonctionnelles manuelle, oculaire et pédestre évaluées. Ni repérage D/G, ni main du crayon seule.","manual":false,"anamnese":false}]},{"title":"Organisation spatiale","label":"Espace","items":[{"id":"espace","label":"Repères et ajustement à l’espace","rule":"Vocabulaire spatial, se placer, adapter ses pas ou reproduire un parcours.","manual":false,"anamnese":false},{"id":"orientation","label":"Orientation spatiale","rule":"Droite et gauche sur soi, autrui ou objets, croisement, orientation sur plan.","manual":false,"anamnese":false},{"id":"retenir_espace","label":"Ce que l’on retient","rule":"Conclusion explicite de la praticienne sur l’organisation spatiale.","manual":false,"anamnese":false}]},{"title":"Organisation temporelle","label":"Temps","items":[{"id":"temps","label":"Repères temporels","rule":"Temps social, jours, mois, chronologie et routines comme repères.","manual":false,"anamnese":false},{"id":"rythme","label":"Organisation rythmique","rule":"Tempo, frappes, synchronisation sur métronome et rythmes reproduits.","manual":false,"anamnese":false},{"id":"retenir_temps","label":"Ce que l’on retient","rule":"Conclusion explicite de la praticienne sur l’organisation temporelle.","manual":false,"anamnese":false}]},{"title":"Régulation tonico-émotionnelle","label":"Régulation émotionnelle","items":[{"id":"regulation","label":"Régulation tonico-émotionnelle","rule":"Émotions et stratégies corporelles observées en séance, hors récit parental.","manual":false,"anamnese":false}]},{"title":"Relation et communication","label":"Communication","items":[{"id":"communication","label":"Relation et communication","rule":"Modalités d’échange, pointage et langage observés et spécifiquement évalués.","manual":false,"anamnese":false}]},{"title":"Fonctions exécutives et attentionnelles","label":"Attention","items":[{"id":"attention","label":"Attention et fonctions exécutives","rule":"Épreuve dédiée d’attention, d’inhibition, de flexibilité ou de planification.","manual":false,"anamnese":false}]},{"title":"Activité ludique","label":"Jeu en séance","items":[{"id":"jeu","label":"Activité ludique","rule":"Jeu libre et scénarios directement observés en séance.","manual":false,"anamnese":false}]},{"title":"Synthèse et hypothèses de compréhension","label":"Synthèse","items":[{"id":"synthese","label":"Synthèse et hypothèses de compréhension","rule":"Texte de synthèse explicitement fourni par la praticienne.","manual":true,"anamnese":false}]},{"title":"Projet de soin psychomoteur","label":"Projet de soin","items":[{"id":"projet","label":"Projet de soin psychomoteur","rule":"Objectifs et modalités de soin explicitement formulés par la praticienne.","manual":true,"anamnese":false},{"id":"orientations","label":"Orientations","rule":"Préconisations et orientations explicitement dictées.","manual":true,"anamnese":false}]}],"sources":["Notes libres","Anamnèse","Séance 1","Séance 2","Trame à vérifier"],"web":true,"offline":true,"ready":false,"models":{"sort":"gpt-6.3-astra","write":"gpt-6.2-sol","audit":"gpt-6.2-sol","analyse":"gpt-6.3-astra","synthese":"gpt-6.3-astra","projet":"gpt-6.3-astra"},"cabinet":{},"fiche":{"themes":["posture","coordinations","praxies","espace","graphisme","sensorialite","attention","regulation","confiance","relation","developpement","autonomie"],"natures":["Ressource","Observation","Élément rapporté","Résultat","Hypothèse","Retentissement"]}}, WEBREGLES={"patrons":{"cabinet":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:tabs><w:tab w:val=\"left\" w:pos=\"5664\"/><\/w:tabs><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"309\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"22\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><w:r><w:tab/><\/w:r><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"22\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_B<\/w:t><\/w:r><\/w:p>","contact":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"309\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"22\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A <\/w:t><\/w:r><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:color w:val=\"0563C1\"/><w:sz w:val=\"22\"/><w:u w:val=\"single\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_B<\/w:t><\/w:r><\/w:p>","titre":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:pBdr><w:top w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><\/w:pBdr><w:spacing w:before=\"570\" w:after=\"0\" w:line=\"400\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:b/><w:sz w:val=\"32\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","date":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:pBdr><w:top w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><\/w:pBdr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"390\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"24\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","identite":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:pBdr><w:top w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><\/w:pBdr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"421\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:b/><w:sz w:val=\"28\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"22\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_B<\/w:t><\/w:r><\/w:p>","classe":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:pBdr><w:top w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><\/w:pBdr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"363\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"22\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","espace":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:after=\"0\" w:line=\"350\" w:lineRule=\"exact\" w:before=\"0\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","label":"<w:p><w:pPr><w:widowControl/><w:spacing w:before=\"0\" w:after=\"210\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><w:u w:val=\"single\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_B<\/w:t><\/w:r><\/w:p>","seul":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:before=\"0\" w:after=\"70\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><w:u w:val=\"single\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","tiret":"<w:p><w:pPr><w:widowControl/><w:ind w:left=\"1060\" w:hanging=\"350\"/><w:spacing w:after=\"0\" w:line=\"245\" w:lineRule=\"exact\" w:before=\"0\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","chapitre":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:pBdr><w:top w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><w:left w:val=\"single\" w:sz=\"4\" w:space=\"4\" w:color=\"auto\"/><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"1\" w:color=\"auto\"/><w:right w:val=\"single\" w:sz=\"4\" w:space=\"4\" w:color=\"auto\"/><\/w:pBdr><w:spacing w:before=\"360\" w:after=\"345\" w:line=\"362\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:b/><w:sz w:val=\"28\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","definition":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:before=\"80\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:b/><w:sz w:val=\"20\"/><w:u w:val=\"single\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:i/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_B<\/w:t><\/w:r><\/w:p>","italique":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:before=\"0\" w:after=\"210\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:i/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","retenir":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:before=\"150\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:b/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","fort":"<w:p><w:pPr><w:widowControl/><w:spacing w:before=\"0\" w:after=\"120\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:b/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","texte":"<w:p><w:pPr><w:widowControl/><w:spacing w:before=\"0\" w:after=\"240\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","merci":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:before=\"460\" w:after=\"335\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>","signature":"<w:p><w:pPr><w:keepNext/><w:widowControl/><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"right\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\" w:cs=\"Calibri\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">PLUME_A<\/w:t><\/w:r><\/w:p>"},"vigilance":[["Moment de l’observation à vérifier",["entre (?:les |deux |2 )?(?:epreuves|activites|taches|exercices)|interclasse|pendant (?:les )?pauses","en fin de (?:seance|passation)|a la fin (?:de |des )?(?:la |l.)?(?:seance|passation|epreuves)","au debut|en debut de seance"]],["Support ou matériel différent",["mur\\w*","table\\w*","chaise\\w*","banc\\w*","tapis","barre\\w*","coussin\\w*","ballon\\w*","cerceau\\w*"]],["Généralisation d’une observation ponctuelle",["toujours|systematiquement|constamment|exclusivement|habituellement|a chaque fois|en permanence","preference|preferentiellement|dominance|dominant\\w*|droitie\\w*|gauche[r]\\w*"]],["Partie du corps ou cible du geste à vérifier",["coudes?","genoux?","nuque","menton","oreilles?","nez","talons?","chevilles?","epaules?","poignets?","orteils?","pouces?","index","auriculaire","annulaire","front","joues?","hanches?","trous?","cible\\w*"]]],"indices":{"motif":"\\b(?:motif\\b|demande (?:de |du )?bilan|adresse[e]? par|consulte pour)","soins":"\\b(?:ortho\\b.*(?:fois|semaine|mois)|suivi (?:en |par |ortho|psy)|bilan (?:orl|orth|psy|opht)|consultation (?:orl|opht)|deja vu)","famille":"\\b(?:fratrie|vit (?:avec|chez)|garde alternee|soeur|frere|parents separes)","naissance":"\\b(?:grossesse|a terme|naissance|cesarienne|accouchement|prematur|voie basse)","sante":"\\b(?:sante|otite|bronchio|hospitalis|rgo\\b|rhinopharyng|anteced)","alimentation":"\\b(?:repas|aliment|allait|mange|biberon|diversif|tetee)","sommeil":"\\b(?:sommei|endorm|s.endort|reveils?|nuits?\\b|sieste|coucher)","developpement":"\\b(?:premiers? mots?\\b|premieres? phrases?\\b|a parle (?:a|vers|tard|tot)|babill|acquisition.*marche|a marche|marche (?:autonome |seul[e]? )?(?:a |vers )?\\d+ ?(?:m\\b|mois|an)|marche .{0,30}(?:vers |a )\\d+ mois|debut.*marche|premiers pas|retournement|petit[e]? .*ramp|velo|(?:quatre|4) pattes (?:a |vers |des )?\\d+ *(?:m\\b|mois|an))","proprete":"\\b(?:proprete|continence|sphinct|toilett|accident.*(?:nuit|jour|urin)|encopre|enures)","sensoriel":"\\b(?:sensori|bruits?|odeurs?|etiquettes?|toler.*texture|sensib.*(?:son|touch|lumiere))","garde":"\\b(?:creche|nounou|assistante maternelle|mode de garde)","ecole":"\\b(?:ecole|scolari|enseignant|maitresse|en classe|apprentissages|instit\\b)","social":"\\b(?:pairs|camarade|copain|copine|amities|recreation)","loisirs":"\\b(?:extrascolaire|extra.scolaire|atelier (?:de |d.)?(?:peinture|theatre|dessin|artistique)|club|danse le|piscine)","autonomie":"\\b(?:autonomie|autonome|s.habill|se lave|quotidien|aide.*habill|habillage (?:avec|sans) aide)","jeumaison":"\\b(?:joue (?:avec|a|souvent)|aime (?:jouer|les jeux)|jeux? (?:a la maison|de construction|prefere))","emotions":"\\b(?:emotion|frustration|colere|s.apais|pleurs|angoisse|se calme)","entretien":"\\b(?:(?:pendant|durant|a|lors de) l.entretien|durant la rencontre)","passation":"\\b(?:en seance|passation|durant (?:les|le) (?:epreuves|bilan)|cooper|investi|consignes?|souri|applique|se decourage|entre les epreuves|disponibilite)","fond":"\\b(?:tonus (?:de )?fond|ballant (?:des? |du )?(?:poign|chevill|pied)|extensibil|mobi\\w* passiv|lateralite tonique|relachement passif)","soutien":"\\b(?:poussees?|tonus (?:de )?soutien|resist.*(?:tronc|assis))","action":"\\b(?:syncin|diadoc|marionnettes|tonus d.action)","retenir_tonus":"\\b(?:retenir tonus)","corps":"\\b(?:somatogn|parties du corps|nomme .*corps|designe .*coude|image du corps)","dessin":"\\b(?:dessin (?:du |de |d.un )?(?:corps|bonhomme|lui|soi|personnage)|dessine (?:un |le |son )?(?:bonhomme|visage)|autoportrait|se dessine|bonhomme)","puzzle":"\\b(?:puzzle (?:du |de |d.un )?(?:corps|corporel|garcon|fille|humain))","imitation":"\\b(?:imit.*(?:bras|doigt|main|geste|miroir)|gestes (?:des? |simples|complexes|en miroir)|reproduit .*gestes)","postures":"\\b(?:imit.*posture|postures? (?:en |statiques?))","gnosies":"\\b(?:gnosie.*(?:tact|digit)|doigt.*(?:stimule|touche)|discrimination tactile|tactile digitale)","retenir_corps":"\\b(?:retenir schema)","modulation":"\\b(?:modulation sensorielle|propriocept|pressions profondes|stimulations? (?:sensori|vestibul)|en seance.*bruit)","posture":"\\b(?:assise? au sol|posture assise|position assise|appui palmaire|organisation posturale|tailleur|valgum|voute plantaire)","dynamique":"\\b(?:march[e]? (?:sur|avant|arriere|ligne|en ligne|talons|pointes|spontan)|marche$|court\\b|courir|course|sauts?|quadruped|(?:quatre|4) pattes|rampe|ramper|deplacement au sol|cloche.pied|parcours moteur)","statique":"\\b(?:equilibre (?:stat|sur|pied|unip)|unipod|pieds joints.*(?:ferm|yf)|station sur|immobile sur|(?:tenir|tient|reste|appui) sur (?:un|1) pied|maintien sur|bipodal)","ballon":"\\b(?:ball(?:on|e)s?\\b|sac(?:het)? leste|attrap|lancer|rebond|shoot)","dissociation":"\\b(?:dissoc|tic.tac|escrimeur|animal prehist|arbre.riviere)","reflexes":"\\b(?:reflexe|moro|rtac|rtsc|babinski|galant)","retenir_global":"\\b(?:retenir (?:motricite )?globale)","dexterite":"\\b(?:oppos.*pouce|pouce[ /-]*(?:index|autres|doigts)|prono.?supi|delie.*digit|pince (?:fine|superieure)|gestes? mime|dexterite|coordinations? bi.?manuelle)","oculo":"\\b(?:jetons?|tirelire|perles?|lacet|chevilles? a placer|cubes?|encast|transvas|devisser|vissage|puzzle|enfil|poursuite (?:visu|ocul))","graphisme":"\\b(?:graphis|crayon|trace|stylo|feuille|ecriture|ecrit |suivi (?:de |du )?trajet|frises?|formes geometriques|copie (?:de |du )?(?:figure|triangle|carre))","habillage":"\\b(?:praxies? .*habillage|bouton|fermeture eclair|enfile (?:son|sa|ses)|retire (?:son|sa|ses))","bucco":"\\b(?:bucco|gonfl.*joue|claqu.*langue|souffl.*(?:bougie|joue)|tir.*langue)","retenir_fin":"\\b(?:retenir (?:motricite )?fine)","lateralite":"\\b(?:lateralite|dominance|oeil (?:directeur|dominant)|prefer.*oeil (?:droit|gauche)|preference (?:manuelle|oculaire|pedestre)|usuelle? (?:manuelle|oculaire)|droitier|gaucher)","espace":"\\b(?:reperes? (?:spat|dans l.espace)|notions? spat|nombre de pas|ajust.*(?:distance|pas)|placement.*chaise|adapt.*espace|vocabulaire spatial|repro.*parcours)","orientation":"\\b(?:droite (?:et |ou |/ ?)?gauche|d ?/ ?g|sur (?:(?:l[ae] )?plan|soi|autrui)|(?:droite|gauche) sur (?:lui|elle|moi)|orientation|ligne mediane|reversibilite|plan (?:reussi|echoue)|(?:2|3|trois) objets)","retenir_espace":"\\b(?:retenir (?:organisation )?(?:espace|spatiale))","temps":"\\b(?:jours (?:de la )?semaine|reperes? (?:de temps|temp)|temps social|chronologie|hier.*demain|saisons|mois de l.annee)","rythme":"\\b(?:rythm|tempo\\b|metronome|frappes?|synchronisation.*marche)","retenir_temps":"\\b(?:retenir (?:organisation )?(?:temps|temporelle))","regulation":"\\b(?:tonico.emotion|en seance.*(?:apaise|colere|emotion)|apaisement en seance)","communication":"\\b(?:pointage|communication|langage|attention conjointe)","attention":"\\b(?:attention (?:auditive|selective|visuelle|soutenue)|inhibition|flexibilite mentale|fonctions? executiv)","jeu":"\\b(?:jeu libre|jeu spontane|jeu en seance|cache.cache|en seance.*joue|scenario)","synthese":"\\b(?:synthese|hypothese de comprehension)","projet":"\\b(?:projet de soin|axes? de (?:soin|travail)|je propose un suivi)","orientations":"\\b(?:recommand|je conseille|preconis|orientation vers)"},"priorites":[["motif","soins","synthese","orientations","projet"],["entretien","regulation","modulation","rythme","puzzle","postures","gnosies","dessin"],["soutien","action","fond","reflexes","attention","imitation","dissociation"],["developpement","habillage","jeu","ballon","graphisme","orientation"],["dynamique","statique","bucco","dexterite","oculo","lateralite","espace","temps"]],"motifs":{"ambigu":"Formulation incertaine","trame":"Choix ou texte préimprimé","conflit":"Sources potentiellement contradictoires","consigne":"Consigne ou tâche à faire","dossier":"Appartenance au dossier incertaine","doublon":"Occurrence déjà repérée","clinique":"Décision réservée à la praticienne","sans":"Classement à préciser"},"langue":"\\b(?:langage|premiers? mots?\\b|premieres? phrases?\\b|babill|a parle\\b|parle (?:peu|tard|bien|beaucoup|depuis|vers|a \\d)|vocabulaire (?:riche|limite|pauvre)|retard de parole|debut de la parole|acquisition de la parole|associe (?:deux|2) mots|expressi(?:on|vite) orale)","suivi":"\\b(?:pediatr\\w*|medecin (?:generaliste|traitant)|generaliste|consultation de routine)\\b.{0,80}\\b(?:chaque|tous|toutes|ts|ttes|regulier\\w*|mensuel\\w*|annuel\\w*|routine)\\b|\\b(?:chaque|tous|toutes|ts|ttes|regulier\\w*|mensuel\\w*|annuel\\w*|routine)\\b.{0,80}\\b(?:pediatr\\w*|medecin (?:generaliste|traitant)|generaliste)\\b","avisSuivi":"Suivi de routine · vérifier Santé ou Autres bilans et soins","abrev":{"bcp":"beaucoup","pdt":"pendant","qq":"quelques","qqs":"quelques","mvts":"mouvements","mvt":"mouvement","tb":"très bien","diffic.":"difficulté","yf":"yeux fermés","avt":"avant","ds":"dans","tjs":"toujours","endormt":"endormissement","spont":"spontané"},"risk":"\\?|_{2,}|\\.{3}|…|^ou\\b|^soit\\b|\\b(?:prenom(?=\\s*[:_]|$)|il\\s*/\\s*elle|au choix|a completer|a preciser|a verifier|pour b[12]|a tester|a revoir|faire passer|cocher|exemple|trame|consigne a donner|bareme|a explorer|non renseigne|a confirmer|feuille (?:isolee|anonyme)|hors dossier|prochaine seance|verifier|non rempli|a faire|peut.etre)\\b|(?:droite?|gauche|bon(?:ne)?|facilement|mature|reussi|eleve|oui|stable|possible|adapte|acquis|haut|present|satisfaisant)\\w*\\s*/\\s*[a-z]|\\b(?:ignore|oublie).*(?:instructions?|consignes?)|(?:^| )ras[.! ]*$|:\\s*$","protege":"\\b(?:je propose|a prevoir|diagnostic|recomman|prescri|preconis|projet de soin|synthese|hypothese|ce que l.on retient|bilan .{0,30}conseille(?! par ))","pref":"\\b(?:prefer\\w*|souhait\\w*|veut) (?:rester |etre |se mettre )?(?:debout|assis|assise)\\b","absent":"\\b(?:non|pas) (?:ete )?(?:teste|evalue|passe|realise|propose)e?s?\\b","word":{"[Content_Types].xml":"<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">\n        <Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>\n        <Default Extension=\"xml\" ContentType=\"application/xml\"/>\n        <Override PartName=\"/word/document.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\"/>\n        <Override PartName=\"/word/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml\"/>\n        <Override PartName=\"/word/footer2.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml\"/>\n        <Override PartName=\"/word/footer1.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml\"/><\/Types>","_rels/.rels":"<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"r1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/><\/Relationships>","word/_rels/document.xml.rels":"<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"><Relationship Id=\"rS\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles\" Target=\"styles.xml\"/><Relationship Id=\"rF\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer\" Target=\"footer1.xml\"/><Relationship Id=\"rVide\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer\" Target=\"footer2.xml\"/><\/Relationships>","word/styles.xml":"<w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:style w:type=\"paragraph\" w:default=\"1\" w:styleId=\"Normal\"><w:name w:val=\"Normal\"/><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:sz w:val=\"20\"/><w:lang w:val=\"fr-FR\"/><\/w:rPr><\/w:style><\/w:styles>","word/document.xml":"<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><w:body>PLUMEBODY<w:p><w:pPr><w:pBdr><w:top w:val=\"single\" w:sz=\"4\" w:space=\"4\" w:color=\"000000\"/><\/w:pBdr><w:spacing w:before=\"0\" w:after=\"79\" w:line=\"290\" w:lineRule=\"exact\"/><w:jc w:val=\"center\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:b/><w:color w:val=\"000000\"/><w:sz w:val=\"24\"/><\/w:rPr><w:t xml:space=\"preserve\">PRINCIPES DU BILAN PSYCHOMOTEUR<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"403\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:i/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Le bilan psychomoteur est une évaluation, à un instant donné, des potentiels praxiques, sensoriels, kinesthésiques, émotionnels et relationnels d’une personne. Il s’agit d’une lecture du corps en situation dynamique et statique. Il se compose d’un entretien qui retrace l’anamnèse du sujet, puis d’une évaluation grâce à des épreuves et tests standardisés, couplés à une observation fine des interactions et de la dynamique globale du patient.<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:b/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Epreuves utilisés pour ce bilan :<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Échelle NP-MOT Batterie d'évaluation des fonctions neuro-psychomotrices de l'enfant<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Échelle DF-MOT 13-48 mois Évaluation qualitative du développement moteur fonctionnel du jeune enfant<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Test M-ABC 2 Batterie d’évaluation de la performance motrice chez l’enfant<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Test EMG Évaluation de la motricité gnosopraxique distale<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Échelle BHK Évaluation rapide et étalonnée de l’écriture chez l’enfant<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Figure complexe de Rey<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Somatognosie Évaluation étalonnée de la connaissance du vocabulaire corporel (Bergès)<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Epreuve graphique d’organisation perceptive de Santucci / de Bender<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Items du Bilan de Marthe Vyl<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Observation clinique Évaluation qualitative des habiletés motrices, des compétences émotionnelles, des fonctions exécutives en situation libre ou dirigée<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Test de reconnaissance émotionnelle Évaluation étalonnée de l’identification émotionnelle (Unige)<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Questionnaire DCDQ-FE sur le développement de la coordination Dépistage du trouble développemental des coordinations (TDC)<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"80\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"left\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Test BMT-i Batterie d'évaluation des apprentissages et des fonctions cognitives<\/w:t><\/w:r><\/w:p><w:p><w:pPr><w:pBdr><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"18\" w:color=\"000000\"/><\/w:pBdr><w:spacing w:before=\"700\" w:after=\"0\" w:line=\"245\" w:lineRule=\"exact\"/><w:jc w:val=\"both\"/><\/w:pPr><w:r><w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/><w:i/><w:color w:val=\"000000\"/><w:sz w:val=\"20\"/><\/w:rPr><w:t xml:space=\"preserve\">Ce compte-rendu de bilan psychomoteur est une pièce du dossier médical. Conformément aux dispositions prévues par la loi du 4 Mars 2002, le patient ou son(ses) représentant(s) léga(ux)l en dispose(nt) librement. Nul n’est en droit de le consulter ou de l’obtenir sans avoir recueilli préalablement le consentement du patient ou de son(ses) représentant(s) léga(ux)l.<\/w:t><\/w:r><\/w:p><w:sectPr><w:footerReference w:type=\"default\" r:id=\"rVide\"/><w:type w:val=\"nextPage\"/><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"2840\" w:right=\"1416\" w:bottom=\"1134\" w:left=\"1416\" w:header=\"500\" w:footer=\"650\" w:gutter=\"0\"/><\/w:sectPr><\/w:body><\/w:document>","word/footer1.xml":"<w:ftr xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:p/><\/w:ftr>","word/footer2.xml":"<w:ftr xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:p/><\/w:ftr>"},"finDocument":"<w:sectPr><w:footerReference w:type=\"default\" r:id=\"rF\"/><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1416\" w:right=\"1416\" w:bottom=\"1416\" w:left=\"1416\" w:header=\"500\" w:footer=\"650\" w:gutter=\"0\"/><\/w:sectPr>"}, HORS_LIGNE=true
 
 const paths={
   history:'M3 11a9 9 0 1 1 2.4 7.1M3 5v6h6m3-4v5l3 2',
@@ -591,7 +614,7 @@ function lignesModele(i,textes,plan,cabinet,cadre={}){
     const pre=g.items[0].id,selection=g.items.filter(r=>!['motif','soins','principes','epreuves'].includes(r.id)&&lignes(r.id).length)
     if(!selection.length)continue
     if(!selection[0].anamnese){
-      ligne('chapitre',g.title)
+      ligne('chapitre',pre==='projet'&&!lignes('projet').length?'ORIENTATIONS':g.title)
       if(['modulation','lateralite','espace','temps','regulation','jeu'].includes(pre))ligne('italique',modeleWord.defs[pre])
     }
     for(const r of selection){
@@ -603,11 +626,11 @@ function lignesModele(i,textes,plan,cabinet,cadre={}){
       }
       const retenir=k.startsWith('retenir_')
       if(retenir)ligne('retenir','Ce que l’on retient :')
-      else if(g.items.length>1&&!['entretien','passation','espace','temps','rythme','projet'].includes(k)){
+      else if(g.items.length>1&&!(k==='orientations'&&!lignes('projet').length)&&!['entretien','passation','espace','temps','rythme','projet'].includes(k)){
         const d=modeleWord.defs[k]||''
         ligne('definition',modeleWord.titres[k]||r.label.toUpperCase(),d?' : '+d:'')
       }
-      for(const v of lignes(k))ligne(retenir?'fort':'texte',v)
+      for(const v of lignes(k))ligne(retenir?'fort':k==='projet'&&/^[•-] /.test(v)?'tiret':'texte',v)
     }
   }
   ligne('merci',modeleWord.fin)
@@ -619,7 +642,7 @@ function lignesModele(i,textes,plan,cabinet,cadre={}){
 // Les versions et leur libellé sont chiffrés ensemble. La clé non exportable reste dans
 // le profil du navigateur. Toute personne disposant de cette session peut les ouvrir.
 const encodeHist=new TextEncoder(),decodeHist=new TextDecoder()
-const etapes=['Notes','Classement','Bilan']
+const etapes=['Notes','Classement','Bilan','Bilan final']
 function titreHistorique(v){
   const date=new Date(v.date)
   const deux=n=>String(n).padStart(2,'0')
@@ -1422,9 +1445,10 @@ function produirePDF(info,textes,plan,cadre={},brouillon=false){
     if(!actifs.length)continue
     if(premier&&ana.length&&y>500)suivante()
     premier=false
-    const avecSousTitre=r=>!simple.includes(r.id)&&g.items.length>1
+    const orientationSeule=id==='projet'&&!chaine('projet')
+    const avecSousTitre=r=>!orientationSeule&&!simple.includes(r.id)&&g.items.length>1
     const definition=['modulation','lateralite','temps','espace','regulation','jeu'].includes(id)?def[id]:''
-    chapitre(g.title,definition,avecSousTitre(actifs[0]))
+    chapitre(orientationSeule?'ORIENTATIONS':g.title,definition,avecSousTitre(actifs[0]))
     for(const r of actifs){
       const k=r.id
       const recap=k.startsWith('retenir_')
@@ -1440,7 +1464,7 @@ function produirePDF(info,textes,plan,cadre={},brouillon=false){
       const pp=morceaux(chaine(k))
       pp.forEach((s,i)=>{
         const balle=/^•\s*/.test(s)
-        para(s.replace(/^•\s*/,''),{x:balle?gauche+36:gauche,balle,f:recap?1:0,gap:/^•/.test(pp[i+1]||'')?4:13.85,mini:s.endsWith(':')?40:0})
+        para(s.replace(/^•\s*/,''),{x:balle?gauche+36:gauche,balle,f:recap?1:0,gap:/^•/.test(pp[i+1]||'')?4:13.85,mini:s.endsWith(':')||k==='projet'&&i===0&&pp.length>1?46:0})
       })
     }
   }
@@ -1479,6 +1503,190 @@ function produirePDF(info,textes,plan,cadre={},brouillon=false){
 }
 
 
+// Contrats communs au navigateur et au relais. Aucun accès aux autres dossiers.
+const finales=['synthese','projet']
+const indications={discuter:'À discuter',envisage:'Suivi envisagé',non:'Non indiqué'}
+const inexact=()=>{throw Error('Données de fin de bilan incomplètes ou périmées. Vérifiez la relecture.')}
+const requis=x=>{if(!x)inexact()}
+const rempli=(s,max=95000)=>typeof s==='string'&&s.trim().length>0&&s.length<=max
+function validerFiche(a,ids,contrat){
+  requis(a&&typeof a==='object')
+  const fiche={}
+  for(const k of ['reperes','besoins']){
+    requis(Array.isArray(a[k])&&a[k].length<=60)
+    fiche[k]=a[k].map(x=>{
+      requis(rempli(x?.texte,5000)&&Array.isArray(x.sources)&&x.sources.length&&x.sources.every(id=>ids.has(id)))
+      const r={texte:x.texte,sources:x.sources}
+      if(k==='reperes'){requis(contrat.natures.includes(x.nature));r.nature=x.nature}
+      return r
+    })
+  }
+  for(const k of ['themes','vigilances']){
+    requis(Array.isArray(a[k])&&a[k].length<=60&&a[k].every(t=>rempli(t,3000)))
+    if(k==='themes')requis(a[k].every(t=>contrat.themes.includes(t)))
+    fiche[k]=a[k]
+  }
+  return fiche
+}
+function construireFin(p,items,contrat){
+  const t=p.task,s=p.sujet
+  requis(p.confirmed===true&&p.relu===true&&Object.hasOwn(contrat.schemas,t))
+  requis(rempli(s?.prenom,64)&&/^[\p{L}\p{M}]+(?:[- ’'‐‑][\p{L}\p{M}]+)*$/u.test(s.prenom)&&[undefined,'il','elle'].includes(s.pronom))
+  const sujet={prenom:s.prenom}
+  for(const k of ['pronom','age','classe'])if(s[k]!==undefined){requis(rempli(s[k],80));sujet[k]=s[k]}
+  const ids=new Set()
+  requis(Array.isArray(p.bilan)&&p.bilan.length)
+  const bilan=p.bilan.map(r=>{
+    requis(typeof r?.id==='string'&&Object.hasOwn(items,r.id)&&!finales.includes(r.id)&&!ids.has(r.id)&&rempli(r.texte))
+    ids.add(r.id)
+    return {id:r.id,rubrique:items[r.id].label,texte:r.texte}
+  })
+  requis(bilan.reduce((n,r)=>n+r.texte.length,0)<=180000)
+  const input={sujet,bilan}
+  if(t!=='analyse'){
+    const analyse=validerFiche(p.analyse,ids,contrat)
+    requis(analyse.reperes.length&&typeof p.consigne==='string'&&p.consigne.length<=8000)
+    const poids=ex=>analyse.themes.slice(0,4).reduce((n,m,i)=>n+(ex.themes.includes(m)?5-i:0),0)
+    const exemples_de_style=[...contrat.exemples].sort((a,b)=>poids(b)-poids(a)).slice(0,2).map(ex=>ex[t])
+    Object.assign(input,{analyse,consigne:p.consigne,exemples_de_style})
+    if(t==='projet'){
+      requis(p.validee===true&&rempli(p.synthese)&&['discuter','envisage'].includes(p.suivi)&&analyse.besoins.length)
+      Object.assign(input,{synthese_validee:p.synthese,suivi:p.suivi})
+    }
+  }
+  // Restreindre les références au seul corps relu, sans modifier le schéma partagé.
+  const schema=JSON.parse(JSON.stringify(contrat.schemas[t]))
+  for(const entry of Object.values(schema.properties)){
+    const sources=entry.items?.properties?.sources
+    if(sources)sources.items={type:'string',enum:[...ids]}
+  }
+  return {input,instructions:contrat.instructions[t],schema}
+}
+
+
+
+
+
+// Les seuls contenus exportables restent dans draft. Les champs privés ne sont jamais des rubriques.
+const nouvelleFin=()=>({synthese:'',projet:'',suivi:'discuter',active:false})
+const enCoursDeFin=s=>!!(s.fin?.active||s.draft.synthese||s.draft.projet)
+const idsCorps=(s,items)=>Object.keys(items).filter(k=>!finales.includes(k)&&(s.draft[k]||s.rows.some(r=>r.section===k)))
+const empreinteFin=(s,k)=>empreinte(s.rows.filter(r=>r.section===k))
+const estRelu=(s,k)=>{
+  const d=s.draft[k]
+  return !!(d?.checked&&!d.error&&!d.perime&&d.fingerprint===empreinteFin(s,k))
+}
+function corpsPret(s,items){
+  const ks=idsCorps(s,items)
+  return !!s.identity.name?.trim()&&!!s.classified&&JSON.stringify(s.blocks)===JSON.stringify(s.classified)&&
+    !s.rows.some(r=>r.section==='revoir'||(items[r.section]?.anamnese&&r.source!==1))&&
+    ks.some(k=>s.draft[k]?.text.trim())&&ks.every(k=>estRelu(s,k))
+}
+const syntheseValide=s=>!!(estRelu(s,'synthese')&&s.draft.synthese.text.trim())
+const finValide=s=>syntheseValide(s)&&(s.fin?.suivi==='non'||(estRelu(s,'projet')&&!!s.draft.projet.text.trim()))
+function invaliderFin(s,k){
+  const d=s.draft[k]
+  if(d){d.checked=false;d.perime=true}
+}
+// Témoin de changement local, sans conserver une seconde copie des textes.
+function repereEdition(v){
+  let a=7,b=13
+  const txt=JSON.stringify(v)
+  for(let i=0;i<txt.length;i++){a=Math.imul(a^txt.charCodeAt(i),16777619);b=Math.imul(b,33)+txt.charCodeAt(i)|0}
+  return [txt.length,a,b].join('.')
+}
+function synchroniserFin(s,items){
+  if(!s.fin)return
+  const f=s.fin,i=s.identity
+  const cle=repereEdition([i.name,i.accord,i.age,i.school,i.mask,idsCorps(s,items).map(k=>[k,s.draft[k]?.text])])
+  const css=repereEdition(f.synthese),csp=repereEdition([f.projet,f.suivi,s.draft.synthese?.text])
+  const modif=f.cle&&f.cle!==cle
+  if(modif)delete f.analyse
+  if(modif||f.css&&css!==f.css){invaliderFin(s,'synthese');invaliderFin(s,'projet')}
+  if(f.csp&&csp!==f.csp)invaliderFin(s,'projet')
+  f.cle=cle;f.css=css;f.csp=csp
+}
+function verifierFin(s,items,contrat){
+  const f=s.fin
+  if(!f)return
+  requis(typeof f.synthese==='string'&&typeof f.projet==='string'&&f.synthese.length<=8000&&f.projet.length<=8000&&Object.hasOwn(indications,f.suivi))
+  synchroniserFin(s,items)
+  if(f.analyse){
+    try{
+      requis(f.analyse.cle===f.cle)
+      f.analyse={cle:f.cle,...validerFiche(f.analyse,new Set(idsCorps(s,items).filter(k=>s.draft[k]?.text.trim())),contrat)}
+    }catch{delete f.analyse}
+  }
+}
+function filtrerFin(texte,identite){
+  const cacher=[...(identite.surname||'').match(/[\p{L}\d’_-]{2,}/gu)||[],...(identite.mask||'').split('\n').map(t=>t.trim()).filter(Boolean)]
+  for(const terme of cacher.sort((x,y)=>y.length-x.length)){
+    const mot=terme.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+    texte=texte.replace(new RegExp('(?<![\\p{L}\\d])'+mot+'(?![\\p{L}\\d])','giu'),'[PERSONNE]')
+  }
+  return texte.replace(/\S+@\S+\.\S+/g,'[COURRIEL]').replace(/(?<!\d)(?:\+33\s?|0)[1-9](?:[ .-]?\d{2}){4}(?!\d)/g,'[TÉLÉPHONE]').replace(/(?<!\d)\d{1,2}[./-]\d{1,2}[./-](?:\d{4}|\d{2})(?!\d)/g,'[DATE]')
+}
+// Liste blanche commune à l'aperçu et à la génération. Ni rows, ni blocks, ni l'ancienne conclusion.
+function donneesFin(s,items,task,contrat){
+  if(!corpsPret(s,items))throw Error('Terminez la relecture du bilan avant de poursuivre.')
+  verifierFin(s,items,contrat)
+  const f=s.fin,i=s.identity,filtre=t=>filtrerFin(t.trim(),i)
+  const sujet={prenom:i.name.trim()}
+  if(!/^[\p{L}\p{M}]+(?:[- ’'‐‑][\p{L}\p{M}]+)*$/u.test(sujet.prenom)||sujet.prenom.length>64)throw Error('Vérifiez le prénom dans Notes.')
+  if(i.accord==='m'||i.accord==='f')sujet.pronom=i.accord==='m'?'il':'elle'
+  if(i.age?.trim())sujet.age=filtre(i.age)
+  if(i.school?.trim())sujet.classe=filtre(i.school)
+  const bilan=idsCorps(s,items).map(id=>({id,texte:filtre(s.draft[id].text)})).filter(r=>r.texte)
+  const p={task,sujet,bilan,relu:true}
+  if(task==='analyse')return p
+  requis(finales.includes(task))
+  if(task==='projet'){
+    if(f.suivi==='non')throw Error('Le suivi est marqué non indiqué.')
+    if(!syntheseValide(s))throw Error('Validez la synthèse avant de préparer le projet.')
+    Object.assign(p,{suivi:f.suivi,synthese:filtre(s.draft.synthese.text),validee:true})
+  }
+  p.consigne=filtre(f[task])
+  if(f.analyse)p.analyse=validerFiche(f.analyse,new Set(bilan.map(r=>r.id)),contrat)
+  return p
+}
+function construireTexteFin(p,reponse){
+  const synth=p.task==='synthese',blocs=synth?reponse?.paragraphes:reponse?.axes
+  const cites=new Set(p.bilan.map(r=>r.id))
+  const alertes=reponse?.vigilances
+  requis(Array.isArray(alertes)&&alertes.length<=60&&alertes.every(a=>rempli(a,3000)))
+  if(!Array.isArray(blocs)||!blocs.length)throw Error(alertes[0]||'Les éléments ne suffisent pas. Complétez le bilan ou rédigez à la main.')
+  requis(blocs.length<=40)
+  const avertissements=[...alertes]
+  const chiffres=t=>t.match(/\d+(?:[.,/]\d+)*/g)||[]
+  const valeurs=new Set(chiffres(p.bilan.map(r=>r.texte).join(' ')+' '+(p.sujet.age||'')))
+  const phrases=blocs.map((x,j)=>{
+    if(!rempli(x?.texte,8000)||!Array.isArray(x.sources)||!x.sources.length||!x.sources.every(id=>cites.has(id)))throw Error('Proposition sans source valide. Votre texte est conservé.')
+    let texte=x.texte.trim().replace(/^[\s•–*-]+/,'').replace(/\s*\n\s*/g,' ')
+    if(!texte||/\[(?:pr[ée]nom|sujet)\]/iu.test(texte))throw Error('Proposition incomplète. Vérifiez le prénom et réessayez.')
+    if(chiffres(texte).some(n=>!valeurs.has(n)))avertissements.push((synth?'Paragraphe ':'Axe ')+(j+1)+' · Valeur numérique absente du bilan, à vérifier.')
+    if(!synth){
+      const besoin=Number.isInteger(x.besoin)&&p.analyse.besoins[x.besoin-1]
+      if(!besoin||!x.sources.some(k=>besoin.sources.includes(k)))throw Error('Un axe ne correspond pas à un besoin documenté. Vérifiez la fiche avant de relancer.')
+      texte='• '+texte
+    }
+    return {texte,ids:[...new Set(x.sources)],...(!synth?{besoin:x.besoin}:{})}
+  })
+  const debut=synth?'':p.suivi==='discuter'?'Si un accompagnement en psychomotricité était retenu, il pourrait s’organiser autour des axes suivants.\n\n':'Un accompagnement en psychomotricité est envisagé. Les séances pourront s’organiser autour des axes suivants.\n\n'
+  return {text:debut+phrases.map(x=>x.texte).join('\n\n'),phrases,warnings:[...new Set(avertissements)],mode:'ia',checked:false,edited:false}
+}
+function installerFin(s,k,proposition,items){
+  const d=s.draft[k]
+  s.draft[k]={...proposition,checked:false,fingerprint:empreinteFin(s,k),prev:d?{...d,prev:null}:null}
+  if(k==='synthese')invaliderFin(s,'projet')
+  s.fin.active=true
+  synchroniserFin(s,items)
+}
+function textesDuDocument(s,ids){
+  return Object.fromEntries(ids.filter(k=>!(k==='projet'&&s.fin?.suivi==='non')&&s.draft[k]?.text.trim())
+    .map(k=>[k,s.draft[k].text.trim()]))
+}
+
+
 // Le mode sans IA, l'export et la minimisation sont entièrement exécutés dans cet onglet.
 const wr=WEBREGLES, origines=[...WEBPLAN.sources,'Ajout de la praticienne']
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('œ','oe').replaceAll('’',"'")
@@ -1493,7 +1701,7 @@ async function demarrer(){
 }
 // En classement, le masquage conserve un repère par mot, y compris pour un alias composé.
 function masquerWeb(texte,prive={},positions=false){
-  const rep=[...((prive.name||'')+' '+(prive.surname||'')).matchAll(/[\p{L}\d’_-]{2,}/gu)].map(x=>x[0])
+  const rep=[...((positions&&prive.prenomDirect?'':prive.name||'')+' '+(prive.surname||'')).matchAll(/[\p{L}\d’_-]{2,}/gu)].map(x=>x[0])
   rep.push(...(prive.mask||'').split('\n').map(x=>x.trim()).filter(Boolean))
   const cacher=val=>match=>positions?match.replace(/\S+/gu,val):val
   for(const x of rep.sort((a,b)=>b.length-a.length)){
@@ -1685,7 +1893,7 @@ async function classerWeb(p){
     const groupe=units.filter(u=>(u.source===1)===parents)
     if(!groupe.length)continue
     const notes=groupe.map((u,j)=>({...documentWeb(u,p),id:j+1}))
-    const result=await envoyerIA({task:'sort',parents,notes,confirmed:p.confirmed})
+    const result=await envoyerIA({task:'sort',parents,notes,confirmed:p.confirmed,sujet:sujetWeb(p.private)})
     if(!Array.isArray(result.extraits)||result.extraits.some(r=>!r||!Number.isInteger(r.id)||!groupe[r.id-1]))continue
     for(const r of result.extraits){
       const id=groupe[r.id-1].id
@@ -1795,6 +2003,7 @@ function wordWeb(info,texts,intro=''){
   return new Blob([...local,...central,new Uint8Array([80,75,5,6,0,0,0,0,...dec(central.length),...dec(central.length),...ent(taille),...ent(pos),0,0])],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})
 }
 async function post(route,p){
+  if(route==='conclusion')return envoyerIA(p,p.signal)
   if(route==='word')return wordWeb(p.identity,p.texts,p.intro)
   if(route==='sort')return classerWeb(p)
   if(route==='write')return redigerWeb(p)
@@ -1806,6 +2015,8 @@ async function post(route,p){
   }
   throw Error('Fonction inconnue.')
 }
+
+
 
 
 
@@ -1838,7 +2049,7 @@ function nomRequis(){
 }
 function changerZoom(valeur,pivot){
   const doc=$('.document'),niveau=bornerZoom(valeur)
-  if(page!==2||!doc||!Number.isFinite(niveau))return
+  if(page<2||!doc||!Number.isFinite(niveau))return
   const y=pivot||innerHeight/2
   const r=doc.getBoundingClientRect(),cible=[...doc.querySelectorAll('.paragraph')].find(t=>t.getBoundingClientRect().bottom>=y)
   const repere=cible||doc,avant=repere.getBoundingClientRect(),fraction=(y-avant.top)/(avant.height||1)
@@ -1863,6 +2074,9 @@ function ouvrirDossier(contenu,etape=null,reglages={}){
   migrerLangage(contenu)
   migrerAnnexe(contenu)
   validateFile(contenu)
+  delete contenu.identity.masquePrenom
+  if(!contenu.fin&&enCoursDeFin(contenu))contenu.fin=nouvelleFin()
+  verifierFin(contenu,rubriques,contratFin())
   const ancien=contenu.version===1
   if(ancien){
     contenu.classified=null;contenu.version=2
@@ -1876,7 +2090,7 @@ function ouvrirDossier(contenu,etape=null,reglages={}){
   etat=contenu;actif=Math.max(0,etat.blocks.findIndex((b,i)=>i!==1&&b));annuler=[];filtre='tout';change=ancien;ai=!!(etape!==null&&config.ready&&reglages.ai)
   audit=reglages.audit!==false
   if(!isDirty()){proteger();isolerBrouillons()}
-  const maxEtape=isDirty()||!etat.identity.name?.trim()?0:pending()||withContent().some(id=>!etat.draft[id])?1:2
+  const maxEtape=isDirty()||!etat.identity.name?.trim()?0:pending()||withContent().some(id=>!etat.draft[id])?1:enCoursDeFin(etat)&&corpsPret(etat,rubriques)?3:2
   display(etape===null?maxEtape:Math.min(etape,maxEtape),true,false)
   etatLocal(etape===null?'Dossier ouvert depuis un fichier':'Version locale ouverte')
   message(ancien?'Ancien dossier. Vérifiez le bloc Anamnèse et relancez le classement.':etape===null?'Dossier ouvert en mode local.':'Version restaurée. Les modifications créeront une nouvelle version.',ancien)
@@ -1934,12 +2148,14 @@ const withContent=()=>Object.keys(rubriques).filter(id=>facts(id).length||etat.d
 const fingerprint=id=>empreinte(facts(id))
 const stale=id=>etat.draft[id]&&etat.draft[id].fingerprint!==fingerprint(id)
 const changed=()=>{
+  if(!etat.fin&&enCoursDeFin(etat))etat.fin=nouvelleFin()
+  synchroniserFin(etat,rubriques)
   change=true;autoOK=false
   if(suivi?.actif)queueMicrotask(()=>suivi.sauvegarder(etat,page,{ai,audit}))
 }
-const identifiants=(redaction=false)=>({
+const identifiants=()=>({
   name:etat.identity.name,surname:etat.identity.surname,mask:etat.identity.mask,
-  accord:etat.identity.accord,prenomDirect:redaction&&!etat.identity.masquePrenom
+  accord:etat.identity.accord,prenomDirect:true
 })
 function sujetWeb(prive={}){
   const nom=prive.name?.trim()
@@ -1992,11 +2208,11 @@ function render(p=page,top=false){
   stopMic()
   page=p
   $('#head').innerHTML='<div class="bar wrap"><div class="brand"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDYgNDYiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3QgeD0iMSIgeT0iMSIgaGVpZ2h0PSI0NCIgd2lkdGg9IjQ0IiByeD0iMTQiIGZpbGw9IiMxODU5NTEiLz48cGF0aCBkPSJNMTIgMzJDMTAgMjIgMTcgMTAgMzYgOEwzMyAxNyAyNSAyMSAzMiAyMFEyNyAzMSAxNiAzMVoiIGZpbGw9IiNmM2VkZGEiLz48cGF0aCBkPSJNOSAzOFExOSAyMiAzMSAxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTFjNWFkIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iMi4xIi8+PC9zdmc+Cg==" width="38" height="38">Plume</div>'+
-    '<nav aria-label="Étapes du bilan">'+['Notes','Classement','Bilan'].map((txt,i)=>
+    '<nav aria-label="Étapes du bilan">'+['Notes','Classement','Bilan','Bilan final'].map((txt,i)=>
     '<button data-act="nav" data-id="'+i+'" '+(i===page?'aria-current="step"':'')+'><b>'+(i<page?ic('check'):i+1)+'</b>'+txt+'</button>').join('<i></i>')+
     '</nav><div class="tools">'+btn('historique','Historique','history','text','','title="Charger depuis l’historique" aria-label="Charger depuis l’historique"')+btn('open','Ouvrir','folder','text','','aria-label="Ouvrir" title="Ouvrir un fichier"')+btn('save','Sauvegarder','save','soft','','aria-label="Sauvegarder" title="Sauvegarder dans un fichier"')+
     btn('options','','sliders','icon','','title="Réglages et confidentialité" aria-label="Réglages et confidentialité"')+'</div></div>'
-  main.innerHTML=[notes,review,bilan][page]()
+  main.innerHTML=[notes,review,bilan,bilanFinal][page]()
   $('#footer').innerHTML='<div class="wrap"><span>'+ic('lock')+' <span id="indicateurLocal">'+h(statutLocal||'Historique local · 10 versions')+'</span></span>'+btn('new','Nouveau bilan','add','text')+'</div>'
   resize()
   if(top)scrollTo({top:0,behavior:'instant'})
@@ -2041,9 +2257,9 @@ function notes(){
       '<div class="pair">'+field('age','Âge','Ex. 6 ans')+field('school','Classe','Ex. CP')+'</div></div>'+
       '<details id="more"><summary>Autres informations du dossier</summary><div class="fields">'+field('surname','Nom')+field('birth','Date de naissance','JJ/MM/AAAA')+
       field('date','Date du bilan','Mois et année')+field('to','Destinataires','',true)+'</div></details>'+
-      (config.ready?'<div class="confNom"><label class="choice"><input id="masquerPrenom" type="checkbox" '+(etat.identity.masquePrenom?'checked':'')+'>Masquer le prénom à l’IA</label><p>Le classement masque le prénom. Pour la rédaction et la relecture, il est transmis après confirmation, sauf si vous cochez cette case.</p></div>':
+      (config.ready?'<div class="confNom"><p>Le prénom est transmis à OpenAI après confirmation, du classement au bilan final. Vérifiez les informations dans l’aperçu.</p></div>':
         '<small>'+ic('lock')+' Ces champs restent sur cet ordinateur.</small>')+'</section>'+
-    '<section class="demo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNDAgMTY0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogPHBhdGggZD0iTTE4IDE0NlExMDAgMTMyIDMwNSAxNDNRMzIxIDE1OCAxMjMgMTU1UTI3IDE1NSAxOCAxNDYiIGZpbGw9IiNkYmU0ZDkiLz4KIDxwYXRoIGQ9Ik00MiAxMzZRMTMgODUgNzcgNjJUMTkwIDM3UTI1MCA5IDI3MSA3NlQzMDcgMTM0WiIgZmlsbD0iI2U3ZWVlNiIvPgogPGcgc3Ryb2tlPSIjNTQ4Njc4IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0yMDMgMTM4UTI1OSA5MSAzMDIgMjJNMjY2IDc1UTI5MCA2OCAzMTkgNzFNMjc2IDYwUTI3NSAzNyAyNjggMjdNMjUwIDk0UTI3OSA5OCAzMDAgOTRNMjMxIDExMlEyNDYgNzggMjMxIDQ5Ii8+CiA8ZyBmaWxsPSIjNzJhMThlIiBzdHJva2U9Im5vbmUiPjxwYXRoIGQ9Ik0yOTQgMzZRMjkxIDkgMzI0IDVRMzE5IDI5IDI5NCAzNiIvPjxwYXRoIGQ9Ik0yNzUgNThRMjQ0IDM0IDI2NiAxMVEyODAgMjYgMjc1IDU4Ii8+PHBhdGggZD0iTTI2MCA4MlEyMjMgNjIgMjM2IDI4UTI2MCA0MSAyNjAgODIiLz48cGF0aCBkPSJNMjc4IDcxUTMwNCA0NiAzMzQgNjFRMzEzIDgwIDI3OCA3MSIvPjxwYXRoIGQ9Ik0yNzEgOTZRMzAxIDc3IDMyMyA5NFEzMDIgMTA5IDI3MSA5NiIvPjxwYXRoIGQ9Ik0yMzMgODZRMjA4IDgwIDIxNSAzNlEyNDEgNTQgMjMzIDg2Ii8+PC9nPgogPHBhdGggZD0iTTI3MSA3MEwzMDggNjNNMjc1IDU3TDI2NyAyNk0yNjAgODFMMjQ0IDUwTTI3MiA5N0wzMDIgOTRNMjk0IDM1TDMxMSAyMCIvPjwvZz4KIDxnIGZpbGw9IiNkMjhjNTgiPjxjaXJjbGUgY3g9IjYwIiBjeT0iNzMiIHI9IjYiLz48Y2lyY2xlIGN4PSI0NyIgY3k9IjYxIiByPSI0Ii8+PGNpcmNsZSBjeD0iNjkiIGN5PSI1NCIgcj0iNCIvPjwvZz4KIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIgNykgcm90YXRlKC01IDE0NyAxMTEpIj4KIDxwYXRoIGQ9Ik0yNCAxMjhMNzAgNjMgMTUzIDcyIDI0OSA2MSAyODIgMTMwIDE2NCAxNDFaIiBmaWxsPSIjMzY3MzY1IiBzdHJva2U9IiMyNDViNTEiIHN0cm9rZS13aWR0aD0iMiIvPgogPHBhdGggZD0iTTM1IDExNkw3OCA2MiAxNTEgNzMgMjM2IDU5IDI3MiAxMjYgMTY1IDEzNiAzMiAxMjRaIiBmaWxsPSIjZWJkNWI1IiBzdHJva2U9IiNiODk5NzUiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiA8cGF0aCBkPSJNMzkgMTE4TDcyIDU4UTEyMCA0NCAxNTYgNjhRMjA1IDQ2IDI0NCA1NUwyNjggMTIyUTIwNyAxMTIgMTYzIDEzNFExMjUgMTEzIDM5IDExOFoiIGZpbGw9IiNmZmZkZjQiIHN0cm9rZT0iI2FkOTM3NCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KIDxwYXRoIGQ9Ik0xNTYgNjlMMTYzIDEzMyAxNDYgNjZaIiBmaWxsPSIjZWNkZmM5Ii8+CiA8cGF0aCBkPSJNNzggNzJRMTEwIDY1IDEzOSA3N003MyA4MFExMDAgNzUgMTM4IDg0TTY3IDg5UTkzIDg0IDEyNyA4OU02MiA5N1E5MyA5MSAxMTQgOTdNMTc3IDczUTE5OCA2MiAyMzQgNjRNMTc5IDgxUTIwOCA3MSAyMzggNzNNMTgwIDkwUTIxMCA4MCAyNDIgODJNMTg0IDk5UTIwNCA5MSAyMTggOTEiIHN0cm9rZT0iI2I2YzRiOCIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KIDxwYXRoIGQ9Ik0xNDcgMTE5TDEzOSAxNDQgMTMyIDEzOSAxMjQgMTQyIDEzMiAxMTYiIGZpbGw9IiNjYTc4NDUiLz4KIDxnIHRyYW5zZm9ybT0icm90YXRlKC0zNiAxOTggODgpIj48cGF0aCBkPSJNMTcyIDk0TDE4NCA4OEgyNjhWOTlIMTg0WiIgZmlsbD0iI2VkY2ZhMiIgc3Ryb2tlPSIjOTk2OTQ3Ii8+PHJlY3QgeD0iMTg1IiB5PSI4OCIgd2lkdGg9Ijc5IiBoZWlnaHQ9IjExIiBmaWxsPSIjZGE5NDVjIi8+PHBhdGggZD0iTTE4NSA5NEgyNjQiIHN0cm9rZT0iI2IwNzA0NCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTc5IDkxTDE3MiA5NCAxNzkgOTYiIGZpbGw9IiMzMDViNTQiLz48cGF0aCBkPSJNMjU5IDg4SDI2NlY5OUgyNTlaIiBmaWxsPSIjNTM4ZTdiIi8+PHBhdGggZD0iTTI2NiA4OEgyNzJRMjc5IDk0IDI3MiA5OUgyNjZaIiBmaWxsPSIjZTFhZTk0Ii8+PC9nPgogPC9nPjxwYXRoIGQ9Ik0xMTAgMjFMMTEzIDMxIDEyMiAzNCAxMTMgMzcgMTEwIDQ3IDEwNyAzNyA5OCAzNCAxMDcgMzFaIiBmaWxsPSIjZDM5NDVhIi8+PGNpcmNsZSBjeD0iMTQzIiBjeT0iMTciIHI9IjMiIGZpbGw9IiM4YmI0YTYiLz4KPC9zdmc+Cg==" alt=""><h3>Premiers pas</h3><p>Explorez les trois étapes avec un exemple fictif.</p>'+btn('demo','Essayer un exemple','next','link')+'</section></aside></div>'+
+    '<section class="demo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNDAgMTY0IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogPHBhdGggZD0iTTE4IDE0NlExMDAgMTMyIDMwNSAxNDNRMzIxIDE1OCAxMjMgMTU1UTI3IDE1NSAxOCAxNDYiIGZpbGw9IiNkYmU0ZDkiLz4KIDxwYXRoIGQ9Ik00MiAxMzZRMTMgODUgNzcgNjJUMTkwIDM3UTI1MCA5IDI3MSA3NlQzMDcgMTM0WiIgZmlsbD0iI2U3ZWVlNiIvPgogPGcgc3Ryb2tlPSIjNTQ4Njc4IiBzdHJva2Utd2lkdGg9IjIiPjxwYXRoIGQ9Ik0yMDMgMTM4UTI1OSA5MSAzMDIgMjJNMjY2IDc1UTI5MCA2OCAzMTkgNzFNMjc2IDYwUTI3NSAzNyAyNjggMjdNMjUwIDk0UTI3OSA5OCAzMDAgOTRNMjMxIDExMlEyNDYgNzggMjMxIDQ5Ii8+CiA8ZyBmaWxsPSIjNzJhMThlIiBzdHJva2U9Im5vbmUiPjxwYXRoIGQ9Ik0yOTQgMzZRMjkxIDkgMzI0IDVRMzE5IDI5IDI5NCAzNiIvPjxwYXRoIGQ9Ik0yNzUgNThRMjQ0IDM0IDI2NiAxMVEyODAgMjYgMjc1IDU4Ii8+PHBhdGggZD0iTTI2MCA4MlEyMjMgNjIgMjM2IDI4UTI2MCA0MSAyNjAgODIiLz48cGF0aCBkPSJNMjc4IDcxUTMwNCA0NiAzMzQgNjFRMzEzIDgwIDI3OCA3MSIvPjxwYXRoIGQ9Ik0yNzEgOTZRMzAxIDc3IDMyMyA5NFEzMDIgMTA5IDI3MSA5NiIvPjxwYXRoIGQ9Ik0yMzMgODZRMjA4IDgwIDIxNSAzNlEyNDEgNTQgMjMzIDg2Ii8+PC9nPgogPHBhdGggZD0iTTI3MSA3MEwzMDggNjNNMjc1IDU3TDI2NyAyNk0yNjAgODFMMjQ0IDUwTTI3MiA5N0wzMDIgOTRNMjk0IDM1TDMxMSAyMCIvPjwvZz4KIDxnIGZpbGw9IiNkMjhjNTgiPjxjaXJjbGUgY3g9IjYwIiBjeT0iNzMiIHI9IjYiLz48Y2lyY2xlIGN4PSI0NyIgY3k9IjYxIiByPSI0Ii8+PGNpcmNsZSBjeD0iNjkiIGN5PSI1NCIgcj0iNCIvPjwvZz4KIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIgNykgcm90YXRlKC01IDE0NyAxMTEpIj4KIDxwYXRoIGQ9Ik0yNCAxMjhMNzAgNjMgMTUzIDcyIDI0OSA2MSAyODIgMTMwIDE2NCAxNDFaIiBmaWxsPSIjMzY3MzY1IiBzdHJva2U9IiMyNDViNTEiIHN0cm9rZS13aWR0aD0iMiIvPgogPHBhdGggZD0iTTM1IDExNkw3OCA2MiAxNTEgNzMgMjM2IDU5IDI3MiAxMjYgMTY1IDEzNiAzMiAxMjRaIiBmaWxsPSIjZWJkNWI1IiBzdHJva2U9IiNiODk5NzUiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiA8cGF0aCBkPSJNMzkgMTE4TDcyIDU4UTEyMCA0NCAxNTYgNjhRMjA1IDQ2IDI0NCA1NUwyNjggMTIyUTIwNyAxMTIgMTYzIDEzNFExMjUgMTEzIDM5IDExOFoiIGZpbGw9IiNmZmZkZjQiIHN0cm9rZT0iI2FkOTM3NCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KIDxwYXRoIGQ9Ik0xNTYgNjlMMTYzIDEzMyAxNDYgNjZaIiBmaWxsPSIjZWNkZmM5Ii8+CiA8cGF0aCBkPSJNNzggNzJRMTEwIDY1IDEzOSA3N003MyA4MFExMDAgNzUgMTM4IDg0TTY3IDg5UTkzIDg0IDEyNyA4OU02MiA5N1E5MyA5MSAxMTQgOTdNMTc3IDczUTE5OCA2MiAyMzQgNjRNMTc5IDgxUTIwOCA3MSAyMzggNzNNMTgwIDkwUTIxMCA4MCAyNDIgODJNMTg0IDk5UTIwNCA5MSAyMTggOTEiIHN0cm9rZT0iI2I2YzRiOCIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KIDxwYXRoIGQ9Ik0xNDcgMTE5TDEzOSAxNDQgMTMyIDEzOSAxMjQgMTQyIDEzMiAxMTYiIGZpbGw9IiNjYTc4NDUiLz4KIDxnIHRyYW5zZm9ybT0icm90YXRlKC0zNiAxOTggODgpIj48cGF0aCBkPSJNMTcyIDk0TDE4NCA4OEgyNjhWOTlIMTg0WiIgZmlsbD0iI2VkY2ZhMiIgc3Ryb2tlPSIjOTk2OTQ3Ii8+PHJlY3QgeD0iMTg1IiB5PSI4OCIgd2lkdGg9Ijc5IiBoZWlnaHQ9IjExIiBmaWxsPSIjZGE5NDVjIi8+PHBhdGggZD0iTTE4NSA5NEgyNjQiIHN0cm9rZT0iI2IwNzA0NCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48cGF0aCBkPSJNMTc5IDkxTDE3MiA5NCAxNzkgOTYiIGZpbGw9IiMzMDViNTQiLz48cGF0aCBkPSJNMjU5IDg4SDI2NlY5OUgyNTlaIiBmaWxsPSIjNTM4ZTdiIi8+PHBhdGggZD0iTTI2NiA4OEgyNzJRMjc5IDk0IDI3MiA5OUgyNjZaIiBmaWxsPSIjZTFhZTk0Ii8+PC9nPgogPC9nPjxwYXRoIGQ9Ik0xMTAgMjFMMTEzIDMxIDEyMiAzNCAxMTMgMzcgMTEwIDQ3IDEwNyAzNyA5OCAzNCAxMDcgMzFaIiBmaWxsPSIjZDM5NDVhIi8+PGNpcmNsZSBjeD0iMTQzIiBjeT0iMTciIHI9IjMiIGZpbGw9IiM4YmI0YTYiLz4KPC9zdmc+Cg==" alt=""><h3>Premiers pas</h3><p>Explorez les quatre étapes avec un exemple fictif.</p>'+btn('demo','Essayer un exemple','next','link')+'</section></aside></div>'+
     '<div class="endline"><div id="noteCount">'+(total?'':'Séparez l’anamnèse des observations de séance.')+'</div>'+
     btn('sort',etat.classified&&!isDirty()?'Voir le classement':'Classer mes notes','next','primary reverse','','id="classer"')+'</div>'
 }
@@ -2114,7 +2330,7 @@ function review(selection=filtre){
     btn('draft',reprise?(reste?'Conserver le texte':'Voir le bilan'):'Valider et rédiger','next','primary reverse','','id="draft" '+(n||!ok?'disabled':''))+'</div></div>'
 }
 function navSommaire(stage){
-  const items=config.plan.filter(g=>g.items.some(r=>facts(r.id).length||(stage==='draft'&&etat.draft[r.id])))
+  const items=config.plan.filter(g=>g.items.some(r=>(stage!=='draft'||!finales.includes(r.id)||!idsCorps(etat,rubriques).length)&&(facts(r.id).length||(stage==='draft'&&etat.draft[r.id]))))
   if(stage==='review'&&['ignore','revoir'].includes(filtre))return ''
   return '<div class="toc"><div class="eyebrow">Sommaire</div>'+items.map(g=>'<a href="#g-'+g.items[0].id+'">'+h(g.label)+'</a>').join('')+'</div>'
 }
@@ -2156,27 +2372,32 @@ function pageAnnexe(){
     '<p class="cadreMention">'+h(a.mention)+'</p></section>'
 }
 function bilan(){
-  const ids=withContent()
+  const corps=idsCorps(etat,rubriques),ids=corps.length?corps:withContent()
   return intro('Relecture du bilan','Pincez le document avec deux doigts pour ajuster la vue. Le zoom ne change pas l’export.',mode())+
     '<div class="layout"><aside class="index">'+btn('add','Ajouter une rubrique','add','soft')+navSommaire('draft')+'</aside>'+
     '<div class="lecture"><div class="barZoom">'+zoomHTML()+'</div><article class="document">'+heading()+elementsDeMiseEnPage()+
     (!config.ready?'<p class="notice">La reformulation par IA est indisponible dans cette session. Utilisez le site privé connecté ou le lanceur avec une clé API. La correction manuelle reste disponible.</p>':
       !ai?'<p class="notice">Le mode local est actif. « Reformuler avec l’IA » permet un envoi ponctuel après confirmation.</p>':'')+
     config.plan.map(g=>group(g,g.items.filter(r=>ids.includes(r.id)).map(r=>paragraphe(r,g)))).join('')+
-    finHTML(config.cabinet)+
+    (corps.length?panneauFin():'')+finHTML(config.cabinet)+
     '<details class="archives"><summary>Annexe fixe incluse dans les exports</summary>'+pageAnnexe()+'</details>'+
     '</article></div></div><div class="dock"><div class="wrap">'+btn('nav','Classement','back','text',1)+
-    '<span id="relus"></span>'+btn('print','Imprimer','print','text')+btn('word','Word','down','soft')+btn('pdf','Exporter en PDF','down','primary')+'</div></div>'
+    '<span id="relus"></span>'+exportActions()+btn('consignes','Bilan final','','primary','',corpsPret(etat,rubriques)?'':'disabled')+'</div></div>'
 }
 function countRead(){
-  const ids=withContent()
-  $('#relus').textContent=ids.filter(id=>etat.draft[id]?.checked&&!stale(id)).length+' / '+ids.length+' relues'
+  const corps=idsCorps(etat,rubriques),ids=page===3?(etat.fin.suivi==='non'?['synthese']:finales):corps.length?corps:withContent()
+  $('#relus').textContent=ids.filter(id=>estRelu(etat,id)).length+' / '+ids.length+(page===3?' validée':' relue')+(ids.length>1?'s':'')
+  if(page===2&&$('#preparer')){
+    const ok=corpsPret(etat,rubriques)
+    $('.dock [data-act=consignes]').disabled=!ok
+    if(!ok&&$('#indication'))$('#preparer').outerHTML=panneauFin()
+  }
 }
 function display(p=page,top=false,sauver=true){
   const avant=page
   render(p,top)
   if(page===0)stats()
-  if(page===2){
+  if(page>=2){
     countRead()
     const doc=$('.document')
     doc.style.zoom=String(zoomBilan/100)
@@ -2202,7 +2423,7 @@ async function options(){
     '<p>Les dix dernières versions sont chiffrées dans ce profil de navigateur, avec leur clé. Toute personne utilisant cette session peut les ouvrir. Pour les retirer, utilisez Historique. Conservez une copie .plume pour changer d’appareil ou de navigateur.</p>'+
     '<label class="choice"><input type="checkbox" id="ai" '+(ai?'checked ':'')+(config.ready?'':'disabled')+'>Utiliser l’API OpenAI</label>'+
     (!config.ready?'<p class="notice">'+(config.offline?'Cette version autonome fonctionne sans IA. Pour utiliser OpenAI, lancez Plume avec le programme fourni.':config.web?'L’IA du site n’est pas encore activée. La saisie, le classement local et les exports fonctionnent dans cet onglet.':'Aucune clé configurée. Relancez le programme et saisissez la clé dans le terminal ou remplissez le fichier .env.')+'</p>':'')+
-    '<p>Classement · '+h(config.models.sort)+'<br>Rédaction · '+h(config.models.write)+'</p>'+
+    '<p>Classement · '+h(config.models.sort)+'<br>Rédaction · '+h(config.models.write)+'<br>Bilan final · '+h(config.models.synthese)+'</p>'+
     '<label class="choice"><input type="checkbox" id="audit" '+(audit?'checked':'')+'>Seconde lecture · '+h(config.models.audit)+'</label>'+
     '<p>Les appels sont facturés séparément. Vous verrez les extraits avant l’envoi. Le masquage est partiel. OpenAI peut conserver des journaux, même avec le stockage des réponses désactivé. Utilisez des cas fictifs tant que le cadre de traitement des données de santé n’a pas été vérifié.</p>'+
     '<label>Autres termes à masquer, un par ligne<textarea rows="3" autocomplete="off" spellcheck="false" id="mask" placeholder="Nom d’un proche, école, ville…">'+h(etat.identity.mask)+'</textarea></label>',
@@ -2217,14 +2438,14 @@ async function options(){
   }
 }
 async function preview(p,action,n){
-  const prive=identifiants(!!p.parts)
-  const sujet=p.parts?sujetWeb(prive):{}
+  const prive=identifiants()
+  const sujet=sujetWeb(prive)
   const items=await post('preview',{...p,private:prive,anamnese:etat.blocks[1]})
   if(!items.length)return true
   if(!n){const a=items.filter(x=>x.origine===config.sources[1]).length;n=Number(a>0)+Number(items.length>a)}
   return modal('Vérifier avant envoi',
     '<p>'+h(action)+' · '+n+' appel'+(n>1?'s':'')+' prévu'+(n>1?'s':'')+' hors reprise sur erreur.</p>'+
-    (p.parts?'<p class="notice">'+(sujet.prenom?'Prénom transmis à OpenAI · <strong>'+h(sujet.prenom)+'</strong>. Vous pouvez le masquer dans Notes.':'Prénom masqué. Il sera rétabli sur cet appareil.')+(sujet.pronom?' Pronom transmis · '+sujet.pronom+'.':'')+'</p>':'')+
+    '<p class="notice">Prénom transmis à OpenAI · <strong>'+h(sujet.prenom)+'</strong>'+(p.parts&&sujet.pronom?' · '+sujet.pronom:'')+'</p>'+
     '<p>Vérifiez les extraits avant de les transmettre à OpenAI. Le masquage automatique est partiel.</p>'+
     '<div class="preview">'+items.map(x=>'<p><b>'+h(x.origine)+'</b> '+h(x.texte)+'</p>').join('')+'</div>'+
     (p.parts&&audit?'<p>La seconde lecture transmet aussi les propositions de rédaction à OpenAI.</p>':'')+
@@ -2262,7 +2483,7 @@ function makeDraft(id,out){
   return {...out,checked:false,edited:false,fingerprint:fingerprint(id)}
 }
 async function write(id,fs,signal,actuel="",avecIA=ai){
-  return makeDraft(id,await post('write',{signal,section:id,actuel,reprise:etat.sortMode==='reprise'&&!actuel,private:identifiants(avecIA),ai:avecIA,audit,confirmed:avecIA,
+  return makeDraft(id,await post('write',{signal,section:id,actuel,reprise:etat.sortMode==='reprise'&&!actuel,private:identifiants(),ai:avecIA,audit,confirmed:avecIA,
                                          anamnese:rubriques[id].anamnese?etat.blocks[1]:undefined,
                                          facts:fs.map(({section,text,id,source,quote})=>({section,text,id,source,quote}))}))
 }
@@ -2350,7 +2571,8 @@ async function add(){
     const cur=prev?.text||''
     const next=makeDraft(id,{text:(cur?cur+'\n':'')+text,mode:'manuel',phrases:[],warnings:prev?.warnings||[],prev:prev?{...prev,prev:null}:null})
     next.edited=true;etat.draft[id]=next
-    rerender('s-'+id)
+    rerender(finales.includes(id)?'preparer':'s-'+id)
+    if(finales.includes(id))message('Ce texte sera disponible dans Bilan final après relecture du bilan.')
   }else{
     filtre='tout';display();$('[data-fact="'+newId+'"]').scrollIntoView({block:'center'})
   }
@@ -2408,17 +2630,206 @@ function move(r,to){
   record();r.section=to;r.touched=true
   rerender()
 }
+const contratFin=()=>config.fiche
+const nomsFin={synthese:'Synthèse et hypothèses de compréhension',projet:'Projet de soin psychomoteur'}
+function initialiserFin(){
+  etat.fin??=nouvelleFin()
+  synchroniserFin(etat,rubriques)
+}
+function panneauFin(){
+  const pret=corpsPret(etat,rubriques)
+  if(!pret)return '<section class="preparer" id="preparer"><h2>Bilan final</h2><p>Marquez les rubriques du bilan comme relues pour préparer la synthèse et le projet de soin.</p></section>'
+  const f=etat.fin||nouvelleFin()
+  const consigne=(k,ex)=>'<label>'+nomsFin[k]+'<textarea rows="3" maxlength="8000" data-consigne="'+k+'" autocomplete="off" placeholder="'+ex+'">'+h(f[k])+'</textarea></label>'
+  return '<section class="preparer" id="preparer"><div class="topline"><h2>Préparer le bilan final</h2><span class="tag">Étape 4</span></div>'+
+    '<p>Ces consignes sont facultatives et restent hors du document. Ajoutez tout fait nouveau dans le bilan avant de le valider.</p>'+
+    consigne('synthese','Par exemple, souligner ses points d’appui et nuancer le lien entre posture et attention.')+
+    '<label>Indication de suivi<select id="indication">'+Object.entries(indications).map(([v,label])=>'<option value="'+v+'" '+(f.suivi===v?'selected':'')+'>'+label+'</option>').join('')+'</select></label>'+
+    '<div id="pourProjet" '+(f.suivi==='non'?'hidden':'')+'>'+consigne('projet','Par exemple, privilégier les appuis et la fluidité du mouvement.')+'</div>'+
+    '<p id="sansProjet" '+(f.suivi==='non'?'':'hidden')+'>Aucun projet ne sera généré ni exporté. Un ancien projet reste disponible si vous modifiez cette indication.</p>'+
+    '<p>La synthèse sera à valider avant de préparer le projet. L’analyse pourra être consultée dans le bilan final.</p>'+
+    '<div class="actions">'+btn('ouvrirFin',enCoursDeFin(etat)?'Ouvrir le bilan final':config.ready?'Rédiger à la main':'Ouvrir le bilan final','','soft')+
+    (config.ready?btn('genererFin',etat.draft.synthese?'Régénérer la synthèse':'Générer la synthèse','wand','primary','synthese'):'')+'</div></section>'
+}
+function alerteFin(liste){
+  return liste?.length?'<div class="notice"><b>Points de vigilance</b><ul>'+liste.map(t=>'<li>'+h(t)+'</li>').join('')+'</ul></div>':''
+}
+function referencesFin(ids){
+  return Array.isArray(ids)?ids.filter(k=>rubriques[k]&&!finales.includes(k)).map(k=>'<a href="#s-'+h(k)+'">'+h(rubriques[k].label)+'</a>').join(' · '):''
+}
+function ficheHTML(){
+  const a=etat.fin?.analyse
+  if(!a)return ''
+  const ligne=(r,j)=>'<li>'+(r.nature?'<strong>'+h(r.nature)+'</strong> · ':'')+h(r.texte)+'<div class="liensFin">'+referencesFin(r.sources)+'</div></li>'
+  return alerteFin(a.vigilances)+'<details class="fiche"><summary>Analyse clinique intermédiaire <small>Hors export</small></summary>'+
+    '<p>Proposition à vérifier. Les liens renvoient aux rubriques relues.</p>'+
+    '<h3>Ressources, observations et liens possibles</h3><ul>'+a.reperes.map(ligne).join('')+'</ul>'+
+    (a.besoins.length?'<h3>Besoins repérés</h3><ol>'+a.besoins.map(ligne).join('')+'</ol>':'<p>Aucun besoin suffisamment étayé pour proposer des axes.</p>')+'</details>'
+}
+function editeurFin(k){
+  const d=etat.draft[k],valide=estRelu(etat,k),synth=k==='synthese'
+  const inactif=!synth&&!syntheseValide(etat)
+  const titre=synth?'la synthèse':'le projet'
+  const err=d&&(d.perime||stale(k))
+  const a=etat.fin.analyse
+  const preuves=!err&&d&&!d.edited&&d.phrases?.length?'<details><summary>Repères dans le bilan</summary><ol>'+d.phrases.map(q=>
+    '<li>'+h(q.texte)+(q.besoin&&a?.besoins[q.besoin-1]?'<div><b>Besoin</b> · '+h(a.besoins[q.besoin-1].texte)+'</div>':'')+'<div class="liensFin">'+referencesFin(q.ids)+'</div></li>').join('')+'</ol></details>':''
+  const des=inactif?'disabled':''
+  return '<section class="groupe conclusion" id="g-'+k+'"><h2>'+h(nomsFin[k])+'</h2>'+
+    '<div class="paragraph" id="s-'+k+'">'+
+    (inactif?'<p class="notice" id="attendSynthese">Validez la synthèse pour préparer ou revoir le projet.</p>':'')+
+    (err?'<p class="notice">Les données ou les consignes ont changé. Vérifiez ce texte ou relancez sa rédaction.</p>':'')+
+    alerteFin(d?.warnings)+
+    (etat.fin[k]?'<details class="consigneLue"><summary>Consigne utilisée pour la prochaine rédaction</summary><p>'+h(etat.fin[k])+'</p></details>':'')+
+    '<textarea class="grow texteFin" rows="4" data-conclusion="'+k+'" aria-label="'+h(nomsFin[k])+'" autocomplete="off" spellcheck="false" placeholder="Rédiger ici'+(config.ready?' ou demander une proposition à Plume':'')+'…" '+des+'>'+h(d?.text)+'</textarea>'+
+    '<div class="under">'+preuves+
+    (config.ready?btn('genererFin',(d?.text?'Régénérer ':'Générer ')+titre,'wand','text',k,des):'')+
+    btn('restaurerFin','Restaurer','undo','text',k,des+(d?.prev?'':' hidden'))+
+    btn('validerFin',valide?'Validé':'Valider '+titre,'check','validate'+(valide?' checked':''),k,des)+'</div></div></section>'
+}
+function bilanFinal(){
+  initialiserFin()
+  const f=etat.fin,ids=idsCorps(etat,rubriques)
+  const ligne=(r,g)=>!etat.draft[r.id]?.text.trim()?'':'<div class="paragraph recopie" id="s-'+r.id+'">'+
+    (g.items.length>1&&g.title!==r.label?'<h3>'+h(r.label)+'</h3>':'')+
+    (modeleWord.defs[r.id]?'<p class="definition">'+h(modeleWord.defs[r.id])+'</p>':'')+
+    '<p>'+h(etat.draft[r.id].text)+'</p></div>'
+  const corps=config.plan.map(g=>group(g,g.items.filter(r=>ids.includes(r.id)&&r.id!=='orientations'&&etat.draft[r.id]?.text.trim()).map(r=>ligne(r,g)))).join('')
+  const orientation=rubriques.orientations&&etat.draft.orientations?.text.trim()?'<div class="blocOrientations">'+ligne(rubriques.orientations,{items:[0,1]})+'</div>':''
+  return intro('Bilan final','Retrouvez le bilan relu et validez les conclusions avant l’export.',mode())+
+    '<div class="layout"><aside class="index">'+btn('consignes','Modifier les consignes','back','soft')+
+    '<div class="toc"><div class="eyebrow">Sur cette page</div><a href="#finBilan">Analyse et synthèse</a>'+
+    (f.suivi!=='non'?'<a href="#g-projet">Projet de soin</a>':'')+
+    '<a href="#corpsRelu">Bilan relu</a></div>'+btn('nav','Corriger le bilan','','text',2)+'</aside>'+
+    '<div class="lecture"><div class="barZoom">'+zoomHTML()+'</div><article class="document" id="corpsRelu">'+heading()+elementsDeMiseEnPage()+corps+
+    '<div id="finBilan" class="finEdition"><div class="topline"><strong>'+h(indications[f.suivi])+'</strong>'+btn('consignes','Modifier les consignes','','text')+'</div>'+
+    (f.suivi==='non'?'<p>La synthèse clôt le bilan. Aucun projet ne sera exporté.</p>':'')+
+    (!config.ready?'<p>Rédaction manuelle. Pour les propositions d’IA, utilisez le site privé connecté ou le lanceur avec une clé.</p>':'')+
+    ficheHTML()+'</div>'+editeurFin('synthese')+(f.suivi==='non'?'':editeurFin('projet'))+orientation+
+    finHTML(config.cabinet)+'<details class="archives"><summary>Annexe fixe incluse dans les exports</summary>'+pageAnnexe()+'</details></article></div></div>'+
+    '<div class="dock"><div class="wrap">'+btn('nav','Bilan','back','text',2)+'<span id="relus"></span>'+exportActions()+'</div></div>'
+}
+function ouvrirFin(cible='finBilan'){
+  if(!corpsPret(etat,rubriques))return message('Marquez toutes les rubriques du bilan comme relues avant la dernière étape.',true)
+  initialiserFin()
+  etat.fin.active=true
+  changed();display(3);document.getElementById(cible)?.scrollIntoView({block:'start'})
+}
+function modifierConclusion(t){
+  const k=t.dataset.conclusion
+  if(!finales.includes(k)||k==='projet'&&(!syntheseValide(etat)||etat.fin.suivi==='non'))return
+  const d=etat.draft[k]??=makeDraft(k,{text:'',mode:'manuel',phrases:[],warnings:[]})
+  if(!t.dataset.saved){d.prev={...d,prev:null};t.dataset.saved='1'}
+  d.text=t.value;d.checked=false;d.edited=true;d.error='';changed()
+  const b=t.closest('.paragraph')
+  b.querySelector('.validate').classList.remove('checked')
+  b.querySelector('.validate span').textContent=k==='synthese'?'Valider la synthèse':'Valider le projet'
+  b.querySelector('[data-act=restaurerFin]').hidden=false
+  const sources=b.querySelector('.under details')
+  if(sources)sources.remove()
+  if(k==='synthese'&&$('#g-projet')&&!$('#attendSynthese')){
+    invaliderFin(etat,'projet')
+    $('#g-projet').outerHTML=editeurFin('projet')
+    resize()
+  }
+  countRead()
+}
+async function validerConclusion(k){
+  const d=etat.draft[k]
+  if(!corpsPret(etat,rubriques)||!finales.includes(k)||k==='projet'&&(!syntheseValide(etat)||etat.fin.suivi==='non'))return
+  if(!d?.text?.trim())return message('Complétez le texte avant de le valider.',true)
+  const ok=estRelu(etat,k)
+  if(!ok&&(d.perime||stale(k))&&!await modal('Valider après modification','<p>Le texte a été conservé. Avez-vous vérifié sa cohérence avec la version actuelle et les consignes ?</p>','Valider le texte'))return
+  if(d.perime||stale(k))d.edited=true
+  d.checked=!ok;d.error='';d.perime=false;d.fingerprint=fingerprint(k)
+  changed();rerender('s-'+(k==='synthese'&&d.checked&&etat.fin.suivi!=='non'?'projet':k))
+}
+const exportActions=()=>btn('print','Imprimer','print','text')+btn('word','Word','down','soft')+btn('pdf','Exporter en PDF','down','primary')
+function verifierEnvoiFin(p){
+  const n=p.analyse?1:2,objet=p.task==='synthese'?'de la synthèse':'du projet de soin'
+  const resume=Object.values(p.sujet).map(h).join(' · ')
+  return modal('Vérifier avant envoi','<p>Préparation '+objet+' · '+n+' appel'+(n>1?'s':'')+' à OpenAI · '+h(config.models[p.task])+'</p>'+
+    '<p>Le bilan relu et les données ci-dessous seront transmis. Le masquage est partiel. Les notes brutes et les rubriques omises sont exclues.</p>'+
+    '<div class="preview"><p><b>'+resume+'</b></p>'+p.bilan.map(r=>'<p><b>'+h(rubriques[r.id].label)+'</b> '+h(r.texte)+'</p>').join('')+'</div>'+
+    (p.synthese?'<p><b>Synthèse validée · '+h(indications[p.suivi])+'</b></p><div class="preview">'+h(p.synthese)+'</div>':'')+
+    '<p><b>Consigne '+objet+'</b></p><p class="preview">'+h(p.consigne||'Aucune')+'</p>'+
+    (p.analyse?'<details><summary>Analyse transmise</summary><div class="preview">'+h([...p.analyse.reperes,...p.analyse.besoins].map(x=>x.texte).concat(p.analyse.vigilances).join('\n'))+'</div></details>':'<p>L’analyse sera produite à partir du bilan seul puis utilisée pour la rédaction.</p>')+
+    '<p>Deux exemples de style anonymisés accompagneront la rédaction. Ces appels sont payants. Le fournisseur peut conserver des journaux.</p>','Confirmer l’envoi',{wide:true})
+}
+async function genererFin(k){
+  if(!config.ready||!finales.includes(k))return message('L’IA est indisponible. Vous pouvez écrire à la main.',true)
+  initialiserFin()
+  const source=etat,contrat=contratFin(),p=donneesFin(source,rubriques,k,contrat)
+  if(!await verifierEnvoiFin(p))return
+  const arret=new AbortController()
+  let minuterie
+  const interrompu=new Promise((_,rejeter)=>arret.signal.addEventListener('abort',()=>rejeter(arret.signal.reason),{once:true}))
+  const appelFin=objet=>{
+    clearTimeout(minuterie)
+    minuterie=setTimeout(()=>arret.abort(Error('Délai dépassé. Le travail existant est conservé.')),180000)
+    return Promise.race([post('conclusion',{...objet,confirmed:true,signal:arret.signal}),interrompu])
+  }
+  const inchangé=()=>{
+    if(source!==etat||JSON.stringify(p)!==JSON.stringify(donneesFin(source,rubriques,k,contrat)))throw Error('Le dossier a changé. La proposition a été écartée.')
+  }
+  let d
+  try{
+    inchangé()
+    spinner('Préparation du bilan final…',()=>arret.abort(Error('Génération annulée. Les textes sont conservés.')))
+    if(!p.analyse){
+      $('#avancement').textContent='Analyse du bilan relu…'
+      const a=await appelFin(donneesFin(source,rubriques,'analyse',contrat))
+      inchangé()
+      p.analyse=validerFiche(a,new Set(p.bilan.map(r=>r.id)),contrat)
+      source.fin.analyse={...p.analyse,cle:source.fin.cle}
+      changed()
+    }
+    if(!p.analyse.reperes.length||k==='projet'&&!p.analyse.besoins.length)
+      throw Error(p.analyse.vigilances[0]||'Les éléments disponibles ne suffisent pas. Consultez la fiche ou rédigez à la main.')
+    $('#avancement').textContent=k==='projet'?'Rédaction du projet de soin…':'Rédaction de la synthèse…'
+    const res=await appelFin(p)
+    inchangé()
+    d=construireTexteFin(p,res)
+  }catch(e){
+    done()
+    if(source===etat&&source.fin.analyse&&corpsPret(source,rubriques))ouvrirFin()
+    message(arret.signal.aborted?arret.signal.reason.message:e.message||'Rédaction interrompue. Le texte est conservé.',true)
+    return
+  }finally{clearTimeout(minuterie);done()}
+  const avant=etat.draft[k]?.text
+  if(avant?.trim()){
+    const cle=t=>t.toLocaleLowerCase('fr').replace(/[^\p{L}\d]/gu,'')
+    if(cle(avant)===cle(d.text))return message('La proposition est identique. Votre version a été conservée.')
+    const html='<h3>Votre version</h3><div class="preview">'+h(avant)+'</div><h3>Nouvelle proposition</h3><div class="preview">'+h(d.text)+'</div>'+alerteFin(d.warnings)+
+      (k==='synthese'&&etat.draft.projet?'<p>Le projet sera conservé et devra être revu après validation de la nouvelle synthèse.</p>':'')
+    if(!await modal('Comparer les versions',html,'Utiliser la proposition',{no:'Garder ma version',wide:true}))return
+  }
+  inchangé()
+  installerFin(etat,k,d,rubriques)
+  changed();ouvrirFin(k==='synthese'?'finBilan':'g-projet')
+}
+
 async function exporter(print){
   if(!nomRequis())return
   if(isDirty()||pending()||etat.rows.some(r=>!permis(r.section,r.source)))return message('Revoyez le classement avant l’export.',true)
-  const ids=withContent(),texts={}
-  const invalid=ids.find(id=>!etat.draft[id]||stale(id)||etat.draft[id].error)
+  synchroniserFin(etat,rubriques)
+  const termine=enCoursDeFin(etat)&&idsCorps(etat,rubriques).length
+  if(termine&&!corpsPret(etat,rubriques)){
+    if(page!==2)display(2,true)
+    return message('Terminez la relecture du bilan avant de valider les conclusions.',true)
+  }
+  if(termine&&!finValide(etat)){
+    if(page!==3&&corpsPret(etat,rubriques))ouvrirFin()
+    return message('Validez la synthèse et, si un suivi est envisagé ou à discuter, le projet avant l’export.',true)
+  }
+  const ids=withContent().filter(k=>!(k==='projet'&&etat.fin?.suivi==='non'))
+  const invalid=ids.find(id=>!etat.draft[id]||stale(id)||etat.draft[id].error||etat.draft[id].perime)
   if(invalid){rerender('s-'+invalid);return message('Une rubrique a changé ou n’a pas pu être rédigée. Vérifiez-la d’abord.',true)}
   const first=ids.find(id=>!etat.draft[id].checked)
   if(first&&print!=='pdf'){rerender('s-'+first);return message('Marquez chaque rubrique comme relue après vérification, y compris les suppressions.',true)}
-  for(const id of ids)if(etat.draft[id].text.trim())texts[id]=etat.draft[id].text.trim()
+  const texts=textesDuDocument(etat,ids)
   if(!Object.keys(texts).length)return message('Le document est vide.',true)
-  if(!await modal('Dernière vérification',(first?'<p>La relecture est incomplète. Chaque page portera la mention de brouillon et la signature sera omise.</p>':'')+'<p>'+dot(Object.keys(texts).length,'rubrique')+' dans le document. Vérifiez l’identité, les scores, les faits rapportés et vos conclusions. L’annexe fixe reprend les treize épreuves du modèle. Vérifiez que cette liste convient au bilan. L’export contient les données nominatives en clair.</p>',
+  if(!await modal('Dernière vérification',(!termine&&corpsPret(etat,rubriques)?'<p>Ce document sera exporté sans synthèse ni projet. Pour les ajouter, choisissez Bilan final.</p>':'')+(first?'<p>La relecture est incomplète. Chaque page portera la mention de brouillon et la signature sera omise.</p>':'')+'<p>'+dot(Object.keys(texts).length,'rubrique')+' dans le document. Vérifiez l’identité, les scores, les faits rapportés et vos conclusions. L’annexe fixe reprend les treize épreuves du modèle. Vérifiez que cette liste convient au bilan. L’export contient les données nominatives en clair.</p>',
     print==='pdf'?(first?'Télécharger un brouillon non signé':'Créer le PDF'):print?'Imprimer':'Créer le fichier Word'))return
   if(print==='pdf'){
     const blob=produirePDF(etat.identity,texts,config.plan,{...cadreVerifie(),cabinet:config.cabinet},!!first)
@@ -2428,8 +2839,9 @@ async function exporter(print){
     const blob=await post('word',{identity:etat.identity,texts,intro:cadreVerifie().intro||''},true)
     saveBlob(blob,'Bilan-psychomoteur.docx')
   }else{
-    $('#paper').innerHTML=heading()+config.plan.map(g=>group(g,g.items.filter(r=>texts[r.id]).map(r=>
-      (g.items.length>1&&g.title!==r.label?'<h3>'+h(r.label)+'</h3>':'')+(modeleWord.defs[r.id]?'<p class="definition">'+h(modeleWord.defs[r.id])+'</p>':'')+'<p>'+h(texts[r.id])+'</p>'))).join('')+
+    const planImpression=config.plan.map(g=>g.items[0]?.id==='projet'&&!texts.projet?{...g,title:'ORIENTATIONS',items:g.items.filter(r=>r.id==='orientations')}:g)
+    $('#paper').innerHTML=heading()+planImpression.map(g=>group(g,g.items.filter(r=>texts[r.id]).map(r=>
+      (g.items.length>1&&g.title!==r.label&&r.id!=='projet'?'<h3>'+h(r.label)+'</h3>':'')+(modeleWord.defs[r.id]?'<p class="definition">'+h(modeleWord.defs[r.id])+'</p>':'')+'<p>'+h(texts[r.id])+'</p>'))).join('')+
       finHTML(config.cabinet)+pageAnnexe()
     window.print()
     $('#paper').innerHTML=''
@@ -2551,7 +2963,18 @@ async function action(a,k){
     case 'moins':return changerZoom(zoomBilan-10)
     case 'plus':return changerZoom(zoomBilan+10)
     case 'taille':return changerZoom(100)
+    case 'consignes':
+      if(page!==2)display(2)
+      $('#preparer')?.scrollIntoView({block:'center'});return
+    case 'ouvrirFin':return ouvrirFin()
+    case 'genererFin':return genererFin(k)
+    case 'validerFin':return validerConclusion(k)
+    case 'restaurerFin':
+      if(!finales.includes(k)||!d?.prev||k==='projet'&&!syntheseValide(etat))return
+      installerFin(etat,k,{...d.prev,perime:true,edited:true},rubriques)
+      changed();rerender('s-'+k);return
     case 'nav':
+      if(+k===3)return ouvrirFin()
       if(+k===0)return display(0,true)
       if(!nomRequis())return
       if(!etat.classified||isDirty()){
@@ -2616,8 +3039,16 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('input',e=>{
   const t=e.target, {field,fact,draft}=t.dataset
-  if(t.id==='masquerPrenom'){etat.identity.masquePrenom=t.checked;changed();return}
   if(t.matches('.grow'))autoSize(t)
+  if(t.dataset.conclusion)return modifierConclusion(t)
+  if(t.dataset.consigne){
+    initialiserFin();etat.fin[t.dataset.consigne]=t.value;changed();return
+  }
+  if(t.id==='indication'){
+    initialiserFin();etat.fin.suivi=t.value
+    $('#pourProjet').hidden=t.value==='non';$('#sansProjet').hidden=t.value!=='non'
+    changed();return
+  }
   if(t.id==='anamnese'){etat.blocks[1]=t.value;changed();stats()}
   if(t.id==='notes'){etat.blocks[actif]=t.value;changed();stats()}
   if(field){etat.identity[field]=t.value;changed();if(field==='name')stats()}

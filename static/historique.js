@@ -1,7 +1,7 @@
 // Les versions et leur libellé sont chiffrés ensemble. La clé non exportable reste dans
 // le profil du navigateur. Toute personne disposant de cette session peut les ouvrir.
 const encodeHist=new TextEncoder(),decodeHist=new TextDecoder()
-export const etapes=['Notes','Classement','Bilan']
+export const etapes=['Notes','Classement','Bilan','Bilan final']
 export function titreHistorique(v){
   const date=new Date(v.date)
   const deux=n=>String(n).padStart(2,'0')

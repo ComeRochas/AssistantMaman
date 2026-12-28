@@ -22,7 +22,7 @@ Le bouton **Classer mes notes** utilise la dictée libre par défaut. Une repris
 
 Avec l’IA, Plume envoie une requête pour l’anamnèse puis une autre pour les notes libres, les deux séances et la trame, si ces sources existent. Chaque document conserve son origine. Les appels sont indépendants. La seconde requête ignore l’anamnèse, et son schéma interdit toute rubrique de l’anamnèse. Dans l’autre sens, un élément de l’entretien peut alimenter le motif, les soins ou une observation directe. Aucun appel de rédaction n’est déclenché à cette étape.
 
-L’aperçu présente les textes partiellement masqués. Les blancs, dont les retours à la ligne, et les puces rondes sont ramenés à de simples espaces. Le modèle reçoit des mots numérotés et peut définir une observation à cheval sur plusieurs lignes ou plusieurs observations dans la même phrase. La ponctuation et les abréviations restent visibles. Il peut aussi faire une erreur. Relisez en particulier les notes télégraphiques, les hypothèses, les changements d’épreuve et les formulations sans sujet.
+Depuis la version 8, chaque lot de classement transmet le prénom renseigné après confirmation de l’aperçu. Le champ du nom de famille reste exclu des appels à OpenAI. L’aperçu présente les textes partiellement masqués. Les blancs, dont les retours à la ligne, et les puces rondes sont ramenés à de simples espaces. Le modèle reçoit des mots numérotés et peut définir une observation à cheval sur plusieurs lignes ou plusieurs observations dans la même phrase. La ponctuation et les abréviations restent visibles. Il peut aussi faire une erreur. Relisez en particulier les notes télégraphiques, les hypothèses, les changements d’épreuve et les formulations sans sujet.
 
 ## Contrat illustré par un exemple fictif
 

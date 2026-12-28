@@ -1,4 +1,4 @@
-PLUME 7  •  Bilans psychomoteurs
+PLUME 8  •  Bilans psychomoteurs
 
 UTILISATION SUR LE SITE PRIVÉ
 
@@ -8,10 +8,10 @@ que le site a reçu sa configuration. La disponibilité des crédits
 se vérifie à part. L’exemple et les fichiers .plume rouverts démarrent en mode local.
 
 Renseignez le prénom avant de classer. Si vous le souhaitez, indiquez
-« Elle » ou « Il » dans Pronom et accord. Le classement masque le prénom.
-La rédaction et la seconde lecture reçoivent le prénom après confirmation
-sauf si vous cochez « Masquer le prénom à l’IA ». Relisez les extraits
-dans l’aperçu. Le masquage automatique est partiel.
+« Elle » ou « Il » dans Pronom et accord. Après confirmation, OpenAI reçoit
+le prénom dès le classement et lors de la rédaction, de la seconde lecture
+et du bilan final. Le masquage du nom et des autres informations reste
+partiel. Vérifiez le texte de chaque aperçu avant de confirmer.
 
 Dans Classement, « Toutes » reprend l’ordre des notes, en commençant
 par l’anamnèse. « Classées » regroupe les fiches par rubrique. Les premiers
@@ -40,6 +40,29 @@ en reprendre un seul. Exporter en PDF donne un brouillon non signé tant
 que toutes les rubriques ne sont pas marquées relues. La page des principes
 est automatiquement ajoutée à la fin. Vérifiez que ses treize épreuves
 correspondent au dossier. Le bouton Exporter en PDF reproduit le modèle.
+
+SYNTHÈSE ET PROJET DE SOIN
+
+1. Corrigez le bilan et marquez chaque rubrique comme relue. Au bas de
+   Bilan, les deux consignes sont facultatives et indépendantes. Pour
+   ajouter un fait, corrigez d’abord la rubrique concernée.
+2. Choisissez « À discuter », « Suivi envisagé » ou « Non indiqué ».
+   Avec « Non indiqué », aucun projet ne sera généré ni exporté.
+3. Cliquez sur « Générer la synthèse », puis vérifiez l’aperçu. Seul
+   le bilan relu sert de source clinique. Les notes brutes sont écartées.
+4. Sur la page 4, dépliez « Analyse clinique intermédiaire ». Les liens
+   renvoient au texte relu. Vérifiez les points de vigilance et les
+   hypothèses, corrigez la synthèse et cliquez sur « Valider la synthèse ».
+5. Si un projet est prévu, cliquez sur « Générer le projet ». Vérifiez
+   les axes proposés et leurs liens avec les besoins. Corrigez le texte
+   et cliquez sur « Valider le projet ». Vérifiez ensuite le document.
+
+Vous pouvez rédiger ces deux parties à la main. Une nouvelle proposition
+se compare au texte existant avant de le remplacer. Si vous modifiez le
+bilan, Plume conserve les textes et vous demande de les revoir.
+L’analyse, les consignes et les alertes restent dans le dossier de travail.
+Elles ne figurent ni dans le PDF, ni dans le Word, ni à l’impression.
+Le détail des appels et des vérifications figure dans docs/Bilan-final.md.
 
 RELECTURE ET HISTORIQUE
 

@@ -1,4 +1,4 @@
-# La rédaction dans Plume 7
+# La rédaction dans Plume 8
 
 ## Un paragraphe à partir de toutes les notes de la rubrique
 
@@ -23,7 +23,7 @@ Voici le contenu du champ `input` avant sa sérialisation en texte. Les données
 }
 ```
 
-Le prénom est transmis par défaut à la rédaction et au contrôle après confirmation. L’option **Masquer le prénom à l’IA** retire le champ `prenom` et remplace les occurrences reconnues par `[SUJET]`. Le prénom est rétabli après le contrôle. Le pronom est facultatif. Le champ du nom de famille, les autres rubriques, les documents de référence et les bilans d’autres enfants ne sont pas joints à la requête. Le masquage des textes est partiel. Relire l’aperçu, notamment les noms de tiers et les dates. Une rubrique d’anamnèse n’accepte que des extraits de la zone Anamnèse.
+Le prénom est transmis au classement, à la rédaction, au contrôle et à la dernière étape après confirmation de l’aperçu. Le champ du nom de famille est exclu des appels au modèle. Le filtrage du texte est partiel. Vérifiez chaque envoi. Le [bilan final](Bilan-final.md) possède son propre parcours de relecture.
 
 ## Exemple de réponse attendue
 

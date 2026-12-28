@@ -44,7 +44,7 @@ export function lignesModele(i,textes,plan,cabinet,cadre={}){
     const pre=g.items[0].id,selection=g.items.filter(r=>!['motif','soins','principes','epreuves'].includes(r.id)&&lignes(r.id).length)
     if(!selection.length)continue
     if(!selection[0].anamnese){
-      ligne('chapitre',g.title)
+      ligne('chapitre',pre==='projet'&&!lignes('projet').length?'ORIENTATIONS':g.title)
       if(['modulation','lateralite','espace','temps','regulation','jeu'].includes(pre))ligne('italique',modeleWord.defs[pre])
     }
     for(const r of selection){
@@ -56,11 +56,11 @@ export function lignesModele(i,textes,plan,cabinet,cadre={}){
       }
       const retenir=k.startsWith('retenir_')
       if(retenir)ligne('retenir','Ce que l’on retient :')
-      else if(g.items.length>1&&!['entretien','passation','espace','temps','rythme','projet'].includes(k)){
+      else if(g.items.length>1&&!(k==='orientations'&&!lignes('projet').length)&&!['entretien','passation','espace','temps','rythme','projet'].includes(k)){
         const d=modeleWord.defs[k]||''
         ligne('definition',modeleWord.titres[k]||r.label.toUpperCase(),d?' : '+d:'')
       }
-      for(const v of lignes(k))ligne(retenir?'fort':'texte',v)
+      for(const v of lignes(k))ligne(retenir?'fort':k==='projet'&&/^[•-] /.test(v)?'tiret':'texte',v)
     }
   }
   ligne('merci',modeleWord.fin)

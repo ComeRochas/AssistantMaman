@@ -1,3 +1,5 @@
+import {finales,indications,validerFiche} from './final.js'
+import {nouvelleFin,enCoursDeFin,idsCorps,estRelu,corpsPret,syntheseValide,finValide,invaliderFin,synchroniserFin,verifierFin,donneesFin,construireTexteFin,installerFin,textesDuDocument} from './dossier-final.js'
 import {modeleWord} from './modele.js'
 import {suiviLocal,libellesHistorique} from './historique.js'
 import {bornerZoom,ecouterZoom} from './zoom.js'
@@ -28,7 +30,7 @@ function nomRequis(){
 }
 function changerZoom(valeur,pivot){
   const doc=$('.document'),niveau=bornerZoom(valeur)
-  if(page!==2||!doc||!Number.isFinite(niveau))return
+  if(page<2||!doc||!Number.isFinite(niveau))return
   const y=pivot||innerHeight/2
   const r=doc.getBoundingClientRect(),cible=[...doc.querySelectorAll('.paragraph')].find(t=>t.getBoundingClientRect().bottom>=y)
   const repere=cible||doc,avant=repere.getBoundingClientRect(),fraction=(y-avant.top)/(avant.height||1)
@@ -53,6 +55,9 @@ function ouvrirDossier(contenu,etape=null,reglages={}){
   migrerLangage(contenu)
   migrerAnnexe(contenu)
   validateFile(contenu)
+  delete contenu.identity.masquePrenom
+  if(!contenu.fin&&enCoursDeFin(contenu))contenu.fin=nouvelleFin()
+  verifierFin(contenu,rubriques,contratFin())
   const ancien=contenu.version===1
   if(ancien){
     contenu.classified=null;contenu.version=2
@@ -66,7 +71,7 @@ function ouvrirDossier(contenu,etape=null,reglages={}){
   etat=contenu;actif=Math.max(0,etat.blocks.findIndex((b,i)=>i!==1&&b));annuler=[];filtre='tout';change=ancien;ai=!!(etape!==null&&config.ready&&reglages.ai)
   audit=reglages.audit!==false
   if(!isDirty()){proteger();isolerBrouillons()}
-  const maxEtape=isDirty()||!etat.identity.name?.trim()?0:pending()||withContent().some(id=>!etat.draft[id])?1:2
+  const maxEtape=isDirty()||!etat.identity.name?.trim()?0:pending()||withContent().some(id=>!etat.draft[id])?1:enCoursDeFin(etat)&&corpsPret(etat,rubriques)?3:2
   display(etape===null?maxEtape:Math.min(etape,maxEtape),true,false)
   etatLocal(etape===null?'Dossier ouvert depuis un fichier':'Version locale ouverte')
   message(ancien?'Ancien dossier. Vérifiez le bloc Anamnèse et relancez le classement.':etape===null?'Dossier ouvert en mode local.':'Version restaurée. Les modifications créeront une nouvelle version.',ancien)
@@ -124,12 +129,14 @@ const withContent=()=>Object.keys(rubriques).filter(id=>facts(id).length||etat.d
 const fingerprint=id=>empreinte(facts(id))
 const stale=id=>etat.draft[id]&&etat.draft[id].fingerprint!==fingerprint(id)
 const changed=()=>{
+  if(!etat.fin&&enCoursDeFin(etat))etat.fin=nouvelleFin()
+  synchroniserFin(etat,rubriques)
   change=true;autoOK=false
   if(suivi?.actif)queueMicrotask(()=>suivi.sauvegarder(etat,page,{ai,audit}))
 }
-const identifiants=(redaction=false)=>({
+const identifiants=()=>({
   name:etat.identity.name,surname:etat.identity.surname,mask:etat.identity.mask,
-  accord:etat.identity.accord,prenomDirect:redaction&&!etat.identity.masquePrenom
+  accord:etat.identity.accord,prenomDirect:true
 })
 function sujetWeb(prive={}){
   const nom=prive.name?.trim()
@@ -189,11 +196,11 @@ function render(p=page,top=false){
   stopMic()
   page=p
   $('#head').innerHTML='<div class="bar wrap"><div class="brand"><img alt="" src="/plume.svg" width="38" height="38">Plume</div>'+
-    '<nav aria-label="Étapes du bilan">'+['Notes','Classement','Bilan'].map((txt,i)=>
+    '<nav aria-label="Étapes du bilan">'+['Notes','Classement','Bilan','Bilan final'].map((txt,i)=>
     '<button data-act="nav" data-id="'+i+'" '+(i===page?'aria-current="step"':'')+'><b>'+(i<page?ic('check'):i+1)+'</b>'+txt+'</button>').join('<i></i>')+
     '</nav><div class="tools">'+btn('historique','Historique','history','text','','title="Charger depuis l’historique" aria-label="Charger depuis l’historique"')+btn('open','Ouvrir','folder','text','','aria-label="Ouvrir" title="Ouvrir un fichier"')+btn('save','Sauvegarder','save','soft','','aria-label="Sauvegarder" title="Sauvegarder dans un fichier"')+
     btn('options','','sliders','icon','','title="Réglages et confidentialité" aria-label="Réglages et confidentialité"')+'</div></div>'
-  main.innerHTML=[notes,review,bilan][page]()
+  main.innerHTML=[notes,review,bilan,bilanFinal][page]()
   $('#footer').innerHTML='<div class="wrap"><span>'+ic('lock')+' <span id="indicateurLocal">'+h(statutLocal||'Historique local · 10 versions')+'</span></span>'+btn('new','Nouveau bilan','add','text')+'</div>'
   resize()
   if(top)scrollTo({top:0,behavior:'instant'})
@@ -238,9 +245,9 @@ function notes(){
       '<div class="pair">'+field('age','Âge','Ex. 6 ans')+field('school','Classe','Ex. CP')+'</div></div>'+
       '<details id="more"><summary>Autres informations du dossier</summary><div class="fields">'+field('surname','Nom')+field('birth','Date de naissance','JJ/MM/AAAA')+
       field('date','Date du bilan','Mois et année')+field('to','Destinataires','',true)+'</div></details>'+
-      (config.ready?'<div class="confNom"><label class="choice"><input id="masquerPrenom" type="checkbox" '+(etat.identity.masquePrenom?'checked':'')+'>Masquer le prénom à l’IA</label><p>Le classement masque le prénom. Pour la rédaction et la relecture, il est transmis après confirmation, sauf si vous cochez cette case.</p></div>':
+      (config.ready?'<div class="confNom"><p>Le prénom est transmis à OpenAI après confirmation, du classement au bilan final. Vérifiez les informations dans l’aperçu.</p></div>':
         '<small>'+ic('lock')+' Ces champs restent sur cet ordinateur.</small>')+'</section>'+
-    '<section class="demo"><img src="/carnet.svg" alt=""><h3>Premiers pas</h3><p>Explorez les trois étapes avec un exemple fictif.</p>'+btn('demo','Essayer un exemple','next','link')+'</section></aside></div>'+
+    '<section class="demo"><img src="/carnet.svg" alt=""><h3>Premiers pas</h3><p>Explorez les quatre étapes avec un exemple fictif.</p>'+btn('demo','Essayer un exemple','next','link')+'</section></aside></div>'+
     '<div class="endline"><div id="noteCount">'+(total?'':'Séparez l’anamnèse des observations de séance.')+'</div>'+
     btn('sort',etat.classified&&!isDirty()?'Voir le classement':'Classer mes notes','next','primary reverse','','id="classer"')+'</div>'
 }
@@ -311,7 +318,7 @@ function review(selection=filtre){
     btn('draft',reprise?(reste?'Conserver le texte':'Voir le bilan'):'Valider et rédiger','next','primary reverse','','id="draft" '+(n||!ok?'disabled':''))+'</div></div>'
 }
 function navSommaire(stage){
-  const items=config.plan.filter(g=>g.items.some(r=>facts(r.id).length||(stage==='draft'&&etat.draft[r.id])))
+  const items=config.plan.filter(g=>g.items.some(r=>(stage!=='draft'||!finales.includes(r.id)||!idsCorps(etat,rubriques).length)&&(facts(r.id).length||(stage==='draft'&&etat.draft[r.id]))))
   if(stage==='review'&&['ignore','revoir'].includes(filtre))return ''
   return '<div class="toc"><div class="eyebrow">Sommaire</div>'+items.map(g=>'<a href="#g-'+g.items[0].id+'">'+h(g.label)+'</a>').join('')+'</div>'
 }
@@ -353,27 +360,32 @@ function pageAnnexe(){
     '<p class="cadreMention">'+h(a.mention)+'</p></section>'
 }
 function bilan(){
-  const ids=withContent()
+  const corps=idsCorps(etat,rubriques),ids=corps.length?corps:withContent()
   return intro('Relecture du bilan','Pincez le document avec deux doigts pour ajuster la vue. Le zoom ne change pas l’export.',mode())+
     '<div class="layout"><aside class="index">'+btn('add','Ajouter une rubrique','add','soft')+navSommaire('draft')+'</aside>'+
     '<div class="lecture"><div class="barZoom">'+zoomHTML()+'</div><article class="document">'+heading()+elementsDeMiseEnPage()+
     (!config.ready?'<p class="notice">La reformulation par IA est indisponible dans cette session. Utilisez le site privé connecté ou le lanceur avec une clé API. La correction manuelle reste disponible.</p>':
       !ai?'<p class="notice">Le mode local est actif. « Reformuler avec l’IA » permet un envoi ponctuel après confirmation.</p>':'')+
     config.plan.map(g=>group(g,g.items.filter(r=>ids.includes(r.id)).map(r=>paragraphe(r,g)))).join('')+
-    finHTML(config.cabinet)+
+    (corps.length?panneauFin():'')+finHTML(config.cabinet)+
     '<details class="archives"><summary>Annexe fixe incluse dans les exports</summary>'+pageAnnexe()+'</details>'+
     '</article></div></div><div class="dock"><div class="wrap">'+btn('nav','Classement','back','text',1)+
-    '<span id="relus"></span>'+btn('print','Imprimer','print','text')+btn('word','Word','down','soft')+btn('pdf','Exporter en PDF','down','primary')+'</div></div>'
+    '<span id="relus"></span>'+exportActions()+btn('consignes','Bilan final','','primary','',corpsPret(etat,rubriques)?'':'disabled')+'</div></div>'
 }
 function countRead(){
-  const ids=withContent()
-  $('#relus').textContent=ids.filter(id=>etat.draft[id]?.checked&&!stale(id)).length+' / '+ids.length+' relues'
+  const corps=idsCorps(etat,rubriques),ids=page===3?(etat.fin.suivi==='non'?['synthese']:finales):corps.length?corps:withContent()
+  $('#relus').textContent=ids.filter(id=>estRelu(etat,id)).length+' / '+ids.length+(page===3?' validée':' relue')+(ids.length>1?'s':'')
+  if(page===2&&$('#preparer')){
+    const ok=corpsPret(etat,rubriques)
+    $('.dock [data-act=consignes]').disabled=!ok
+    if(!ok&&$('#indication'))$('#preparer').outerHTML=panneauFin()
+  }
 }
 function display(p=page,top=false,sauver=true){
   const avant=page
   render(p,top)
   if(page===0)stats()
-  if(page===2){
+  if(page>=2){
     countRead()
     const doc=$('.document')
     doc.style.zoom=String(zoomBilan/100)
@@ -399,7 +411,7 @@ async function options(){
     '<p>Les dix dernières versions sont chiffrées dans ce profil de navigateur, avec leur clé. Toute personne utilisant cette session peut les ouvrir. Pour les retirer, utilisez Historique. Conservez une copie .plume pour changer d’appareil ou de navigateur.</p>'+
     '<label class="choice"><input type="checkbox" id="ai" '+(ai?'checked ':'')+(config.ready?'':'disabled')+'>Utiliser l’API OpenAI</label>'+
     (!config.ready?'<p class="notice">'+(config.offline?'Cette version autonome fonctionne sans IA. Pour utiliser OpenAI, lancez Plume avec le programme fourni.':config.web?'L’IA du site n’est pas encore activée. La saisie, le classement local et les exports fonctionnent dans cet onglet.':'Aucune clé configurée. Relancez le programme et saisissez la clé dans le terminal ou remplissez le fichier .env.')+'</p>':'')+
-    '<p>Classement · '+h(config.models.sort)+'<br>Rédaction · '+h(config.models.write)+'</p>'+
+    '<p>Classement · '+h(config.models.sort)+'<br>Rédaction · '+h(config.models.write)+'<br>Bilan final · '+h(config.models.synthese)+'</p>'+
     '<label class="choice"><input type="checkbox" id="audit" '+(audit?'checked':'')+'>Seconde lecture · '+h(config.models.audit)+'</label>'+
     '<p>Les appels sont facturés séparément. Vous verrez les extraits avant l’envoi. Le masquage est partiel. OpenAI peut conserver des journaux, même avec le stockage des réponses désactivé. Utilisez des cas fictifs tant que le cadre de traitement des données de santé n’a pas été vérifié.</p>'+
     '<label>Autres termes à masquer, un par ligne<textarea rows="3" autocomplete="off" spellcheck="false" id="mask" placeholder="Nom d’un proche, école, ville…">'+h(etat.identity.mask)+'</textarea></label>',
@@ -414,14 +426,14 @@ async function options(){
   }
 }
 async function preview(p,action,n){
-  const prive=identifiants(!!p.parts)
-  const sujet=p.parts?sujetWeb(prive):{}
+  const prive=identifiants()
+  const sujet=sujetWeb(prive)
   const items=await post('preview',{...p,private:prive,anamnese:etat.blocks[1]})
   if(!items.length)return true
   if(!n){const a=items.filter(x=>x.origine===config.sources[1]).length;n=Number(a>0)+Number(items.length>a)}
   return modal('Vérifier avant envoi',
     '<p>'+h(action)+' · '+n+' appel'+(n>1?'s':'')+' prévu'+(n>1?'s':'')+' hors reprise sur erreur.</p>'+
-    (p.parts?'<p class="notice">'+(sujet.prenom?'Prénom transmis à OpenAI · <strong>'+h(sujet.prenom)+'</strong>. Vous pouvez le masquer dans Notes.':'Prénom masqué. Il sera rétabli sur cet appareil.')+(sujet.pronom?' Pronom transmis · '+sujet.pronom+'.':'')+'</p>':'')+
+    '<p class="notice">Prénom transmis à OpenAI · <strong>'+h(sujet.prenom)+'</strong>'+(p.parts&&sujet.pronom?' · '+sujet.pronom:'')+'</p>'+
     '<p>Vérifiez les extraits avant de les transmettre à OpenAI. Le masquage automatique est partiel.</p>'+
     '<div class="preview">'+items.map(x=>'<p><b>'+h(x.origine)+'</b> '+h(x.texte)+'</p>').join('')+'</div>'+
     (p.parts&&audit?'<p>La seconde lecture transmet aussi les propositions de rédaction à OpenAI.</p>':'')+
@@ -459,7 +471,7 @@ function makeDraft(id,out){
   return {...out,checked:false,edited:false,fingerprint:fingerprint(id)}
 }
 async function write(id,fs,signal,actuel="",avecIA=ai){
-  return makeDraft(id,await post('write',{signal,section:id,actuel,reprise:etat.sortMode==='reprise'&&!actuel,private:identifiants(avecIA),ai:avecIA,audit,confirmed:avecIA,
+  return makeDraft(id,await post('write',{signal,section:id,actuel,reprise:etat.sortMode==='reprise'&&!actuel,private:identifiants(),ai:avecIA,audit,confirmed:avecIA,
                                          anamnese:rubriques[id].anamnese?etat.blocks[1]:undefined,
                                          facts:fs.map(({section,text,id,source,quote})=>({section,text,id,source,quote}))}))
 }
@@ -547,7 +559,8 @@ async function add(){
     const cur=prev?.text||''
     const next=makeDraft(id,{text:(cur?cur+'\n':'')+text,mode:'manuel',phrases:[],warnings:prev?.warnings||[],prev:prev?{...prev,prev:null}:null})
     next.edited=true;etat.draft[id]=next
-    rerender('s-'+id)
+    rerender(finales.includes(id)?'preparer':'s-'+id)
+    if(finales.includes(id))message('Ce texte sera disponible dans Bilan final après relecture du bilan.')
   }else{
     filtre='tout';display();$('[data-fact="'+newId+'"]').scrollIntoView({block:'center'})
   }
@@ -605,17 +618,206 @@ function move(r,to){
   record();r.section=to;r.touched=true
   rerender()
 }
+const contratFin=()=>config.fiche
+const nomsFin={synthese:'Synthèse et hypothèses de compréhension',projet:'Projet de soin psychomoteur'}
+function initialiserFin(){
+  etat.fin??=nouvelleFin()
+  synchroniserFin(etat,rubriques)
+}
+function panneauFin(){
+  const pret=corpsPret(etat,rubriques)
+  if(!pret)return '<section class="preparer" id="preparer"><h2>Bilan final</h2><p>Marquez les rubriques du bilan comme relues pour préparer la synthèse et le projet de soin.</p></section>'
+  const f=etat.fin||nouvelleFin()
+  const consigne=(k,ex)=>'<label>'+nomsFin[k]+'<textarea rows="3" maxlength="8000" data-consigne="'+k+'" autocomplete="off" placeholder="'+ex+'">'+h(f[k])+'</textarea></label>'
+  return '<section class="preparer" id="preparer"><div class="topline"><h2>Préparer le bilan final</h2><span class="tag">Étape 4</span></div>'+
+    '<p>Ces consignes sont facultatives et restent hors du document. Ajoutez tout fait nouveau dans le bilan avant de le valider.</p>'+
+    consigne('synthese','Par exemple, souligner ses points d’appui et nuancer le lien entre posture et attention.')+
+    '<label>Indication de suivi<select id="indication">'+Object.entries(indications).map(([v,label])=>'<option value="'+v+'" '+(f.suivi===v?'selected':'')+'>'+label+'</option>').join('')+'</select></label>'+
+    '<div id="pourProjet" '+(f.suivi==='non'?'hidden':'')+'>'+consigne('projet','Par exemple, privilégier les appuis et la fluidité du mouvement.')+'</div>'+
+    '<p id="sansProjet" '+(f.suivi==='non'?'':'hidden')+'>Aucun projet ne sera généré ni exporté. Un ancien projet reste disponible si vous modifiez cette indication.</p>'+
+    '<p>La synthèse sera à valider avant de préparer le projet. L’analyse pourra être consultée dans le bilan final.</p>'+
+    '<div class="actions">'+btn('ouvrirFin',enCoursDeFin(etat)?'Ouvrir le bilan final':config.ready?'Rédiger à la main':'Ouvrir le bilan final','','soft')+
+    (config.ready?btn('genererFin',etat.draft.synthese?'Régénérer la synthèse':'Générer la synthèse','wand','primary','synthese'):'')+'</div></section>'
+}
+function alerteFin(liste){
+  return liste?.length?'<div class="notice"><b>Points de vigilance</b><ul>'+liste.map(t=>'<li>'+h(t)+'</li>').join('')+'</ul></div>':''
+}
+function referencesFin(ids){
+  return Array.isArray(ids)?ids.filter(k=>rubriques[k]&&!finales.includes(k)).map(k=>'<a href="#s-'+h(k)+'">'+h(rubriques[k].label)+'</a>').join(' · '):''
+}
+function ficheHTML(){
+  const a=etat.fin?.analyse
+  if(!a)return ''
+  const ligne=(r,j)=>'<li>'+(r.nature?'<strong>'+h(r.nature)+'</strong> · ':'')+h(r.texte)+'<div class="liensFin">'+referencesFin(r.sources)+'</div></li>'
+  return alerteFin(a.vigilances)+'<details class="fiche"><summary>Analyse clinique intermédiaire <small>Hors export</small></summary>'+
+    '<p>Proposition à vérifier. Les liens renvoient aux rubriques relues.</p>'+
+    '<h3>Ressources, observations et liens possibles</h3><ul>'+a.reperes.map(ligne).join('')+'</ul>'+
+    (a.besoins.length?'<h3>Besoins repérés</h3><ol>'+a.besoins.map(ligne).join('')+'</ol>':'<p>Aucun besoin suffisamment étayé pour proposer des axes.</p>')+'</details>'
+}
+function editeurFin(k){
+  const d=etat.draft[k],valide=estRelu(etat,k),synth=k==='synthese'
+  const inactif=!synth&&!syntheseValide(etat)
+  const titre=synth?'la synthèse':'le projet'
+  const err=d&&(d.perime||stale(k))
+  const a=etat.fin.analyse
+  const preuves=!err&&d&&!d.edited&&d.phrases?.length?'<details><summary>Repères dans le bilan</summary><ol>'+d.phrases.map(q=>
+    '<li>'+h(q.texte)+(q.besoin&&a?.besoins[q.besoin-1]?'<div><b>Besoin</b> · '+h(a.besoins[q.besoin-1].texte)+'</div>':'')+'<div class="liensFin">'+referencesFin(q.ids)+'</div></li>').join('')+'</ol></details>':''
+  const des=inactif?'disabled':''
+  return '<section class="groupe conclusion" id="g-'+k+'"><h2>'+h(nomsFin[k])+'</h2>'+
+    '<div class="paragraph" id="s-'+k+'">'+
+    (inactif?'<p class="notice" id="attendSynthese">Validez la synthèse pour préparer ou revoir le projet.</p>':'')+
+    (err?'<p class="notice">Les données ou les consignes ont changé. Vérifiez ce texte ou relancez sa rédaction.</p>':'')+
+    alerteFin(d?.warnings)+
+    (etat.fin[k]?'<details class="consigneLue"><summary>Consigne utilisée pour la prochaine rédaction</summary><p>'+h(etat.fin[k])+'</p></details>':'')+
+    '<textarea class="grow texteFin" rows="4" data-conclusion="'+k+'" aria-label="'+h(nomsFin[k])+'" autocomplete="off" spellcheck="false" placeholder="Rédiger ici'+(config.ready?' ou demander une proposition à Plume':'')+'…" '+des+'>'+h(d?.text)+'</textarea>'+
+    '<div class="under">'+preuves+
+    (config.ready?btn('genererFin',(d?.text?'Régénérer ':'Générer ')+titre,'wand','text',k,des):'')+
+    btn('restaurerFin','Restaurer','undo','text',k,des+(d?.prev?'':' hidden'))+
+    btn('validerFin',valide?'Validé':'Valider '+titre,'check','validate'+(valide?' checked':''),k,des)+'</div></div></section>'
+}
+function bilanFinal(){
+  initialiserFin()
+  const f=etat.fin,ids=idsCorps(etat,rubriques)
+  const ligne=(r,g)=>!etat.draft[r.id]?.text.trim()?'':'<div class="paragraph recopie" id="s-'+r.id+'">'+
+    (g.items.length>1&&g.title!==r.label?'<h3>'+h(r.label)+'</h3>':'')+
+    (modeleWord.defs[r.id]?'<p class="definition">'+h(modeleWord.defs[r.id])+'</p>':'')+
+    '<p>'+h(etat.draft[r.id].text)+'</p></div>'
+  const corps=config.plan.map(g=>group(g,g.items.filter(r=>ids.includes(r.id)&&r.id!=='orientations'&&etat.draft[r.id]?.text.trim()).map(r=>ligne(r,g)))).join('')
+  const orientation=rubriques.orientations&&etat.draft.orientations?.text.trim()?'<div class="blocOrientations">'+ligne(rubriques.orientations,{items:[0,1]})+'</div>':''
+  return intro('Bilan final','Retrouvez le bilan relu et validez les conclusions avant l’export.',mode())+
+    '<div class="layout"><aside class="index">'+btn('consignes','Modifier les consignes','back','soft')+
+    '<div class="toc"><div class="eyebrow">Sur cette page</div><a href="#finBilan">Analyse et synthèse</a>'+
+    (f.suivi!=='non'?'<a href="#g-projet">Projet de soin</a>':'')+
+    '<a href="#corpsRelu">Bilan relu</a></div>'+btn('nav','Corriger le bilan','','text',2)+'</aside>'+
+    '<div class="lecture"><div class="barZoom">'+zoomHTML()+'</div><article class="document" id="corpsRelu">'+heading()+elementsDeMiseEnPage()+corps+
+    '<div id="finBilan" class="finEdition"><div class="topline"><strong>'+h(indications[f.suivi])+'</strong>'+btn('consignes','Modifier les consignes','','text')+'</div>'+
+    (f.suivi==='non'?'<p>La synthèse clôt le bilan. Aucun projet ne sera exporté.</p>':'')+
+    (!config.ready?'<p>Rédaction manuelle. Pour les propositions d’IA, utilisez le site privé connecté ou le lanceur avec une clé.</p>':'')+
+    ficheHTML()+'</div>'+editeurFin('synthese')+(f.suivi==='non'?'':editeurFin('projet'))+orientation+
+    finHTML(config.cabinet)+'<details class="archives"><summary>Annexe fixe incluse dans les exports</summary>'+pageAnnexe()+'</details></article></div></div>'+
+    '<div class="dock"><div class="wrap">'+btn('nav','Bilan','back','text',2)+'<span id="relus"></span>'+exportActions()+'</div></div>'
+}
+function ouvrirFin(cible='finBilan'){
+  if(!corpsPret(etat,rubriques))return message('Marquez toutes les rubriques du bilan comme relues avant la dernière étape.',true)
+  initialiserFin()
+  etat.fin.active=true
+  changed();display(3);document.getElementById(cible)?.scrollIntoView({block:'start'})
+}
+function modifierConclusion(t){
+  const k=t.dataset.conclusion
+  if(!finales.includes(k)||k==='projet'&&(!syntheseValide(etat)||etat.fin.suivi==='non'))return
+  const d=etat.draft[k]??=makeDraft(k,{text:'',mode:'manuel',phrases:[],warnings:[]})
+  if(!t.dataset.saved){d.prev={...d,prev:null};t.dataset.saved='1'}
+  d.text=t.value;d.checked=false;d.edited=true;d.error='';changed()
+  const b=t.closest('.paragraph')
+  b.querySelector('.validate').classList.remove('checked')
+  b.querySelector('.validate span').textContent=k==='synthese'?'Valider la synthèse':'Valider le projet'
+  b.querySelector('[data-act=restaurerFin]').hidden=false
+  const sources=b.querySelector('.under details')
+  if(sources)sources.remove()
+  if(k==='synthese'&&$('#g-projet')&&!$('#attendSynthese')){
+    invaliderFin(etat,'projet')
+    $('#g-projet').outerHTML=editeurFin('projet')
+    resize()
+  }
+  countRead()
+}
+async function validerConclusion(k){
+  const d=etat.draft[k]
+  if(!corpsPret(etat,rubriques)||!finales.includes(k)||k==='projet'&&(!syntheseValide(etat)||etat.fin.suivi==='non'))return
+  if(!d?.text?.trim())return message('Complétez le texte avant de le valider.',true)
+  const ok=estRelu(etat,k)
+  if(!ok&&(d.perime||stale(k))&&!await modal('Valider après modification','<p>Le texte a été conservé. Avez-vous vérifié sa cohérence avec la version actuelle et les consignes ?</p>','Valider le texte'))return
+  if(d.perime||stale(k))d.edited=true
+  d.checked=!ok;d.error='';d.perime=false;d.fingerprint=fingerprint(k)
+  changed();rerender('s-'+(k==='synthese'&&d.checked&&etat.fin.suivi!=='non'?'projet':k))
+}
+const exportActions=()=>btn('print','Imprimer','print','text')+btn('word','Word','down','soft')+btn('pdf','Exporter en PDF','down','primary')
+function verifierEnvoiFin(p){
+  const n=p.analyse?1:2,objet=p.task==='synthese'?'de la synthèse':'du projet de soin'
+  const resume=Object.values(p.sujet).map(h).join(' · ')
+  return modal('Vérifier avant envoi','<p>Préparation '+objet+' · '+n+' appel'+(n>1?'s':'')+' à OpenAI · '+h(config.models[p.task])+'</p>'+
+    '<p>Le bilan relu et les données ci-dessous seront transmis. Le masquage est partiel. Les notes brutes et les rubriques omises sont exclues.</p>'+
+    '<div class="preview"><p><b>'+resume+'</b></p>'+p.bilan.map(r=>'<p><b>'+h(rubriques[r.id].label)+'</b> '+h(r.texte)+'</p>').join('')+'</div>'+
+    (p.synthese?'<p><b>Synthèse validée · '+h(indications[p.suivi])+'</b></p><div class="preview">'+h(p.synthese)+'</div>':'')+
+    '<p><b>Consigne '+objet+'</b></p><p class="preview">'+h(p.consigne||'Aucune')+'</p>'+
+    (p.analyse?'<details><summary>Analyse transmise</summary><div class="preview">'+h([...p.analyse.reperes,...p.analyse.besoins].map(x=>x.texte).concat(p.analyse.vigilances).join('\n'))+'</div></details>':'<p>L’analyse sera produite à partir du bilan seul puis utilisée pour la rédaction.</p>')+
+    '<p>Deux exemples de style anonymisés accompagneront la rédaction. Ces appels sont payants. Le fournisseur peut conserver des journaux.</p>','Confirmer l’envoi',{wide:true})
+}
+async function genererFin(k){
+  if(!config.ready||!finales.includes(k))return message('L’IA est indisponible. Vous pouvez écrire à la main.',true)
+  initialiserFin()
+  const source=etat,contrat=contratFin(),p=donneesFin(source,rubriques,k,contrat)
+  if(!await verifierEnvoiFin(p))return
+  const arret=new AbortController()
+  let minuterie
+  const interrompu=new Promise((_,rejeter)=>arret.signal.addEventListener('abort',()=>rejeter(arret.signal.reason),{once:true}))
+  const appelFin=objet=>{
+    clearTimeout(minuterie)
+    minuterie=setTimeout(()=>arret.abort(Error('Délai dépassé. Le travail existant est conservé.')),180000)
+    return Promise.race([post('conclusion',{...objet,confirmed:true,signal:arret.signal}),interrompu])
+  }
+  const inchangé=()=>{
+    if(source!==etat||JSON.stringify(p)!==JSON.stringify(donneesFin(source,rubriques,k,contrat)))throw Error('Le dossier a changé. La proposition a été écartée.')
+  }
+  let d
+  try{
+    inchangé()
+    spinner('Préparation du bilan final…',()=>arret.abort(Error('Génération annulée. Les textes sont conservés.')))
+    if(!p.analyse){
+      $('#avancement').textContent='Analyse du bilan relu…'
+      const a=await appelFin(donneesFin(source,rubriques,'analyse',contrat))
+      inchangé()
+      p.analyse=validerFiche(a,new Set(p.bilan.map(r=>r.id)),contrat)
+      source.fin.analyse={...p.analyse,cle:source.fin.cle}
+      changed()
+    }
+    if(!p.analyse.reperes.length||k==='projet'&&!p.analyse.besoins.length)
+      throw Error(p.analyse.vigilances[0]||'Les éléments disponibles ne suffisent pas. Consultez la fiche ou rédigez à la main.')
+    $('#avancement').textContent=k==='projet'?'Rédaction du projet de soin…':'Rédaction de la synthèse…'
+    const res=await appelFin(p)
+    inchangé()
+    d=construireTexteFin(p,res)
+  }catch(e){
+    done()
+    if(source===etat&&source.fin.analyse&&corpsPret(source,rubriques))ouvrirFin()
+    message(arret.signal.aborted?arret.signal.reason.message:e.message||'Rédaction interrompue. Le texte est conservé.',true)
+    return
+  }finally{clearTimeout(minuterie);done()}
+  const avant=etat.draft[k]?.text
+  if(avant?.trim()){
+    const cle=t=>t.toLocaleLowerCase('fr').replace(/[^\p{L}\d]/gu,'')
+    if(cle(avant)===cle(d.text))return message('La proposition est identique. Votre version a été conservée.')
+    const html='<h3>Votre version</h3><div class="preview">'+h(avant)+'</div><h3>Nouvelle proposition</h3><div class="preview">'+h(d.text)+'</div>'+alerteFin(d.warnings)+
+      (k==='synthese'&&etat.draft.projet?'<p>Le projet sera conservé et devra être revu après validation de la nouvelle synthèse.</p>':'')
+    if(!await modal('Comparer les versions',html,'Utiliser la proposition',{no:'Garder ma version',wide:true}))return
+  }
+  inchangé()
+  installerFin(etat,k,d,rubriques)
+  changed();ouvrirFin(k==='synthese'?'finBilan':'g-projet')
+}
+
 async function exporter(print){
   if(!nomRequis())return
   if(isDirty()||pending()||etat.rows.some(r=>!permis(r.section,r.source)))return message('Revoyez le classement avant l’export.',true)
-  const ids=withContent(),texts={}
-  const invalid=ids.find(id=>!etat.draft[id]||stale(id)||etat.draft[id].error)
+  synchroniserFin(etat,rubriques)
+  const termine=enCoursDeFin(etat)&&idsCorps(etat,rubriques).length
+  if(termine&&!corpsPret(etat,rubriques)){
+    if(page!==2)display(2,true)
+    return message('Terminez la relecture du bilan avant de valider les conclusions.',true)
+  }
+  if(termine&&!finValide(etat)){
+    if(page!==3&&corpsPret(etat,rubriques))ouvrirFin()
+    return message('Validez la synthèse et, si un suivi est envisagé ou à discuter, le projet avant l’export.',true)
+  }
+  const ids=withContent().filter(k=>!(k==='projet'&&etat.fin?.suivi==='non'))
+  const invalid=ids.find(id=>!etat.draft[id]||stale(id)||etat.draft[id].error||etat.draft[id].perime)
   if(invalid){rerender('s-'+invalid);return message('Une rubrique a changé ou n’a pas pu être rédigée. Vérifiez-la d’abord.',true)}
   const first=ids.find(id=>!etat.draft[id].checked)
   if(first&&print!=='pdf'){rerender('s-'+first);return message('Marquez chaque rubrique comme relue après vérification, y compris les suppressions.',true)}
-  for(const id of ids)if(etat.draft[id].text.trim())texts[id]=etat.draft[id].text.trim()
+  const texts=textesDuDocument(etat,ids)
   if(!Object.keys(texts).length)return message('Le document est vide.',true)
-  if(!await modal('Dernière vérification',(first?'<p>La relecture est incomplète. Chaque page portera la mention de brouillon et la signature sera omise.</p>':'')+'<p>'+dot(Object.keys(texts).length,'rubrique')+' dans le document. Vérifiez l’identité, les scores, les faits rapportés et vos conclusions. L’annexe fixe reprend les treize épreuves du modèle. Vérifiez que cette liste convient au bilan. L’export contient les données nominatives en clair.</p>',
+  if(!await modal('Dernière vérification',(!termine&&corpsPret(etat,rubriques)?'<p>Ce document sera exporté sans synthèse ni projet. Pour les ajouter, choisissez Bilan final.</p>':'')+(first?'<p>La relecture est incomplète. Chaque page portera la mention de brouillon et la signature sera omise.</p>':'')+'<p>'+dot(Object.keys(texts).length,'rubrique')+' dans le document. Vérifiez l’identité, les scores, les faits rapportés et vos conclusions. L’annexe fixe reprend les treize épreuves du modèle. Vérifiez que cette liste convient au bilan. L’export contient les données nominatives en clair.</p>',
     print==='pdf'?(first?'Télécharger un brouillon non signé':'Créer le PDF'):print?'Imprimer':'Créer le fichier Word'))return
   if(print==='pdf'){
     const blob=produirePDF(etat.identity,texts,config.plan,{...cadreVerifie(),cabinet:config.cabinet},!!first)
@@ -625,8 +827,9 @@ async function exporter(print){
     const blob=await post('word',{identity:etat.identity,texts,intro:cadreVerifie().intro||''},true)
     saveBlob(blob,'Bilan-psychomoteur.docx')
   }else{
-    $('#paper').innerHTML=heading()+config.plan.map(g=>group(g,g.items.filter(r=>texts[r.id]).map(r=>
-      (g.items.length>1&&g.title!==r.label?'<h3>'+h(r.label)+'</h3>':'')+(modeleWord.defs[r.id]?'<p class="definition">'+h(modeleWord.defs[r.id])+'</p>':'')+'<p>'+h(texts[r.id])+'</p>'))).join('')+
+    const planImpression=config.plan.map(g=>g.items[0]?.id==='projet'&&!texts.projet?{...g,title:'ORIENTATIONS',items:g.items.filter(r=>r.id==='orientations')}:g)
+    $('#paper').innerHTML=heading()+planImpression.map(g=>group(g,g.items.filter(r=>texts[r.id]).map(r=>
+      (g.items.length>1&&g.title!==r.label&&r.id!=='projet'?'<h3>'+h(r.label)+'</h3>':'')+(modeleWord.defs[r.id]?'<p class="definition">'+h(modeleWord.defs[r.id])+'</p>':'')+'<p>'+h(texts[r.id])+'</p>'))).join('')+
       finHTML(config.cabinet)+pageAnnexe()
     window.print()
     $('#paper').innerHTML=''
@@ -748,7 +951,18 @@ async function action(a,k){
     case 'moins':return changerZoom(zoomBilan-10)
     case 'plus':return changerZoom(zoomBilan+10)
     case 'taille':return changerZoom(100)
+    case 'consignes':
+      if(page!==2)display(2)
+      $('#preparer')?.scrollIntoView({block:'center'});return
+    case 'ouvrirFin':return ouvrirFin()
+    case 'genererFin':return genererFin(k)
+    case 'validerFin':return validerConclusion(k)
+    case 'restaurerFin':
+      if(!finales.includes(k)||!d?.prev||k==='projet'&&!syntheseValide(etat))return
+      installerFin(etat,k,{...d.prev,perime:true,edited:true},rubriques)
+      changed();rerender('s-'+k);return
     case 'nav':
+      if(+k===3)return ouvrirFin()
       if(+k===0)return display(0,true)
       if(!nomRequis())return
       if(!etat.classified||isDirty()){
@@ -804,7 +1018,7 @@ export function initialiser(configuration,dossier=null){
   etat=dossier||vide()
   ai=config.ready
 }
-export {notes,review,bilan,pageAnnexe,migrerAnnexe,validateFile,proteger,isolerBrouillons,permis}
+export {notes,review,bilan,bilanFinal,pageAnnexe,migrerAnnexe,validateFile,proteger,isolerBrouillons,permis}
 if(typeof document!=='undefined'){
 main=$('#main');dlg=$('#modal')
 document.addEventListener('click',e=>{
@@ -813,8 +1027,16 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('input',e=>{
   const t=e.target, {field,fact,draft}=t.dataset
-  if(t.id==='masquerPrenom'){etat.identity.masquePrenom=t.checked;changed();return}
   if(t.matches('.grow'))autoSize(t)
+  if(t.dataset.conclusion)return modifierConclusion(t)
+  if(t.dataset.consigne){
+    initialiserFin();etat.fin[t.dataset.consigne]=t.value;changed();return
+  }
+  if(t.id==='indication'){
+    initialiserFin();etat.fin.suivi=t.value
+    $('#pourProjet').hidden=t.value==='non';$('#sansProjet').hidden=t.value!=='non'
+    changed();return
+  }
   if(t.id==='anamnese'){etat.blocks[1]=t.value;changed();stats()}
   if(t.id==='notes'){etat.blocks[actif]=t.value;changed();stats()}
   if(field){etat.identity[field]=t.value;changed();if(field==='name')stats()}

@@ -26,7 +26,8 @@ def options():
     return dict(key=valeur("OPENAI_API_KEY"),
                 sort=valeur("PLUME_TRI", "gpt-6.3-astra"),
                 write=valeur("PLUME_REDACTION", "gpt-6.2-sol"),
-                audit=valeur("PLUME_CONTROLE", "gpt-6.2-sol"))
+                audit=valeur("PLUME_CONTROLE", "gpt-6.2-sol"),
+                **{k:valeur("PLUME_FINAL", "gpt-6.3-astra") for k in ("analyse","synthese","projet")})
 
 
 def obj(**props):
@@ -53,7 +54,7 @@ class SansRedirection(urllib.request.HTTPRedirectHandler):
 
 def request_payload(task, instructions, data, schema):
     return {"model": options()[task], "store": False,
-            "reasoning": {"effort": "medium" if task == "sort" else "low"},
+            "reasoning": {"effort": "medium" if task in {"sort","analyse","synthese","projet"} else "low"},
             "instructions": instructions, "input": json.dumps(data, ensure_ascii=False, separators=(",", ":")),
             "text": {"format": {"type": "json_schema", "name": "plume_" + task,
                                  "strict": True, "schema": schema}}}
@@ -103,7 +104,7 @@ def appel(task, instructions, data, schema):
 
 def masquer(text, prive, positions=False):
     """Minimisation complémentaire, jamais une garantie d'anonymisation."""
-    tokens = re.findall(r"[\wÀ-ÿ’-]{2,}", (prive.get("name") or "") + " " + (prive.get("surname") or ""))
+    tokens = re.findall(r"[\wÀ-ÿ’-]{2,}", ("" if positions and prive.get("prenomDirect") else (prive.get("name") or "")) + " " + (prive.get("surname") or ""))
     tokens += [x.strip() for x in (prive.get("mask") or "").splitlines() if x.strip()]
     def cacher(valeur):
         return (lambda m: re.sub(r"\S+", valeur, m[0])) if positions else valeur

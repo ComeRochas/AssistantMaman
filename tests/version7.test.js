@@ -130,13 +130,13 @@ test('Copie ou changement de ponctuation seul refusé sans appel de contrôle pa
   await assert.rejects(ui.write('ecole',rows,undefined,actuel,true),/Aucune reformulation/)
   assert.equal(appels.length,1)
 })
-test('Prénom masqué dans les deux appels, élision locale, pronom conservé',async t=>{
+test('Ancien paramètre de masquage retiré. Prénom transmis après confirmation et élision conservée',async t=>{
   const rows=[ligne(1,'Élodie dort bien.','sommeil')];init(rows,{name:'Élodie',masquePrenom:true,accord:'f'})
   const appels=integrer(t,[{phrases:[{texte:'Le sommeil de [SUJET] est régulier.',ids:['r1']}]},{ecarts:[]}])
   const res=await ui.write('sommeil',rows)
-  assert.doesNotMatch(JSON.stringify(appels),/Élodie/)
+  for(const a of appels)assert.equal(a.input.sujet.prenom,'Élodie')
   assert.equal(res.text,'Le sommeil d’Élodie est régulier.')
-  assert.deepEqual(appels[0].input.sujet,{pronom:'elle'})
+  assert.deepEqual(appels[0].input.sujet,{prenom:'Élodie',pronom:'elle'})
 })
 test('Révision avec titres et deux sources dans une phrase unique',async t=>{
   const rows=scolarite();init(rows).sortMode='reprise'

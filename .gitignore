@@ -16,3 +16,6 @@ __pycache__/
 resultats/
 dist/
 cabinet.json
+
+# Modèles rédactionnels réservés au cabinet
+exemples_prives.json

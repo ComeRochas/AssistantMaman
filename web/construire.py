@@ -4,6 +4,7 @@ import base64, json, re, sys, io, zipfile
 WEB=Path(__file__).resolve().parent
 BASE=WEB.parent
 sys.path.insert(0,str(BASE))
+from conclusions import CONTRAT
 from trame import PLAN, INDICES, RUBRIQUES, SOURCES, MANUEL
 from classement import SUIVI_COURANT, SUIVI_MESSAGE, CONSIGNES, DIRECTIVES, TRI, TRI_SEANCES, MOTIFS, LANGUE, PRIORITES, RISK, PROTEGE, PREFERENCE, NON_PASSE
 from redaction import STYLE, AUDIT, VERIF, ABREV
@@ -24,8 +25,9 @@ def assemble(target,offline=False):
     sect,reste=fin.split('</w:sectPr>',1)
     pieces["word/document.xml"]=avant.split('<w:body>',1)[0]+'<w:body>PLUMEBODY'+reste.split('</w:p>',1)[1]
     section='<w:sectPr>'+sect+'</w:sectPr>'
-    plan=dict(plan=PLAN,sources=SOURCES,web=True,offline=offline,ready=False,models=dict(sort="gpt-6.3-astra",write="gpt-6.2-sol",audit="gpt-6.2-sol"))
+    plan=dict(plan=PLAN,sources=SOURCES,web=True,offline=offline,ready=False,models=dict(sort="gpt-6.3-astra",write="gpt-6.2-sol",audit="gpt-6.2-sol",analyse="gpt-6.3-astra",synthese="gpt-6.3-astra",projet="gpt-6.3-astra"))
     if offline: plan["cabinet"]=CABINET
+    plan["fiche"]=dict(themes=CONTRAT["themes"],natures=CONTRAT["natures"])
     rules=dict(patrons=patrons(),vigilance=MOTIFS_SEMANTIQUES,indices={k:v.pattern for k,v in INDICES.items()},priorites=PRIORITES,
                motifs=MOTIFS,langue=LANGUE.pattern,suivi=SUIVI_COURANT.pattern,avisSuivi=SUIVI_MESSAGE,abrev=ABREV,risk=RISK.pattern,protege=PROTEGE.pattern,
                pref=PREFERENCE.pattern,absent=NON_PASSE.pattern,word=pieces,finDocument=section)
@@ -35,7 +37,7 @@ def assemble(target,offline=False):
     ui=ui.replace("Plume ne peut pas joindre son serveur local. Rouvrez l’application avec le lanceur.","Ouverture impossible. Vérifiez la connexion puis rechargez cette page.")
     if offline:ui=ui.replace("Essais sur cas fictifs uniquement. L’historique reste dans ce navigateur.","Mode hors ligne. Pour activer l’IA, ouvrez Plume par le lanceur.")
     script="const WEBPLAN="+js(plan)+", WEBREGLES="+js(rules)+", HORS_LIGNE="+js(offline)+"\n"
-    for src in [read('static/lib.js'),read('static/modele.js'),read('static/mise-en-page.js'),read('static/historique.js'),read('static/zoom.js'),read('static/etat.js'),read('static/polices.js'),read('static/annexe.js'),read('static/page-fixe.js'),read('static/reprise.js'),read('static/pdf.js'),read('web/navigateur.js'),ui]:
+    for src in [read('static/lib.js'),read('static/modele.js'),read('static/mise-en-page.js'),read('static/historique.js'),read('static/zoom.js'),read('static/etat.js'),read('static/polices.js'),read('static/annexe.js'),read('static/page-fixe.js'),read('static/reprise.js'),read('static/pdf.js'),read('static/final.js'),read('static/dossier-final.js'),read('web/navigateur.js'),ui]:
         script+='\n'+re.sub(r'^(?:import .*|export \{.*\}|export )', '', src,flags=re.M)+'\n'
     html=read('static/index.html')
     html=html.replace('<link rel="stylesheet" href="/plume.css">','<style>'+read('static/plume.css')+'</style>')
@@ -47,9 +49,9 @@ def assemble(target,offline=False):
     if offline:
         (target/'Essayer-Plume.html').write_text(html,encoding="utf-8")
         return
-    ia=dict(cabinet=CABINET,sort=[CONSIGNES+DIRECTIVES[False],CONSIGNES+DIRECTIVES[True]],schemas=[TRI_SEANCES,TRI],
+    ia=dict(fin=CONTRAT,cabinet=CABINET,sort=[CONSIGNES+DIRECTIVES[False],CONSIGNES+DIRECTIVES[True]],schemas=[TRI_SEANCES,TRI],
             revision=REVISION,reformulation=REFORMULATION,write={k:STYLE+consigne(k) for k in GUIDES},audit=AUDIT,verif=VERIF,plan=plan)
-    worker='const HTML='+js(html)+', SCRIPT='+js(script)+', IA='+js(ia)+'\n'+read('web/serveur.js')
+    worker='const HTML='+js(html)+', SCRIPT='+js(script)+', IA='+js(ia)+'\n'+read('static/final.js').replace('export ', '')+'\n'+read('web/serveur.js')
     (target/'index.js').write_text(worker,encoding="utf-8")
 if __name__=="__main__":
     assemble(sys.argv[1] if len(sys.argv)>1 else str(BASE/'dist/server'),'--offline' in sys.argv)

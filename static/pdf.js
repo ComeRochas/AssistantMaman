@@ -144,9 +144,10 @@ export function produirePDF(info,textes,plan,cadre={},brouillon=false){
     if(!actifs.length)continue
     if(premier&&ana.length&&y>500)suivante()
     premier=false
-    const avecSousTitre=r=>!simple.includes(r.id)&&g.items.length>1
+    const orientationSeule=id==='projet'&&!chaine('projet')
+    const avecSousTitre=r=>!orientationSeule&&!simple.includes(r.id)&&g.items.length>1
     const definition=['modulation','lateralite','temps','espace','regulation','jeu'].includes(id)?def[id]:''
-    chapitre(g.title,definition,avecSousTitre(actifs[0]))
+    chapitre(orientationSeule?'ORIENTATIONS':g.title,definition,avecSousTitre(actifs[0]))
     for(const r of actifs){
       const k=r.id
       const recap=k.startsWith('retenir_')
@@ -162,7 +163,7 @@ export function produirePDF(info,textes,plan,cadre={},brouillon=false){
       const pp=morceaux(chaine(k))
       pp.forEach((s,i)=>{
         const balle=/^•\s*/.test(s)
-        para(s.replace(/^•\s*/,''),{x:balle?gauche+36:gauche,balle,f:recap?1:0,gap:/^•/.test(pp[i+1]||'')?4:13.85,mini:s.endsWith(':')?40:0})
+        para(s.replace(/^•\s*/,''),{x:balle?gauche+36:gauche,balle,f:recap?1:0,gap:/^•/.test(pp[i+1]||'')?4:13.85,mini:s.endsWith(':')||k==='projet'&&i===0&&pp.length>1?46:0})
       })
     }
   }

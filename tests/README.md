@@ -1,8 +1,14 @@
+## Version 8
+
+Les tests de `version8.test.js` et `test_version8.py` vérifient les trois demandes de l’étape finale sur données fictives, les deux consignes remplies ou vides, les références aux rubriques, l’absence des notes brutes, le prénom dès le classement, les validations successives et le changement d’indication. Les tests de reprise et d’export couvrent les documents et la conservation de la fiche en dehors du compte rendu. Les réponses aux appels sont simulées. La fidélité de la rédaction et la justesse des hypothèses nécessitent une évaluation humaine du modèle en ligne.
+
+Pour un essai manuel, suivre [le parcours du bilan final](../docs/Bilan-final.md). Corriger la synthèse à la main et vérifier le texte transmis au projet. Passer ensuite à « Non indiqué » et vérifier que le projet est absent du PDF et du Word. Changer une phrase du bilan initial et contrôler que la validation précédente ne reste pas active.
+
 ## Version 7
 
 Les tests de `version7.test.js` et `test_version7.py` utilisent des données fictives. Ils vérifient l’ordre et la destination des fiches, la migration des dossiers, les acquisitions langagières, les élisions, le masquage, les consignes, le nombre d’appels, la sélection d’une variante et le refus des copies. Les réponses d’OpenAI sont simulées, y compris pour le serveur web assemblé. Ces essais ne mesurent pas la qualité de la prose produite par le modèle en ligne.
 
-Pour un essai manuel, alterner deux notes scolaires avec une note sur les premiers mots. Vérifier les trois cartes dans **Toutes**. Relire le paragraphe unique de scolarité avec ses deux sources. Modifier la formulation, puis vérifier sa présence dans l’aperçu de **Reformuler**. Accepter une proposition puis restaurer le texte précédent. Refaire le test en masquant le prénom et contrôler l’aperçu.
+Pour un essai manuel, alterner deux notes scolaires avec une note sur les premiers mots. Vérifier les trois cartes dans **Toutes**. Relire le paragraphe unique de scolarité avec ses deux sources. Modifier la formulation, puis vérifier sa présence dans l’aperçu de **Reformuler**. Accepter une proposition puis restaurer le texte précédent. Depuis la version 8, vérifier la présence du prénom et le filtrage du nom de famille dans l’aperçu.
 
 ## Version 6
 
