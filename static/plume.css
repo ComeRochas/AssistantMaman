@@ -241,3 +241,17 @@ dialog .topline .icon{border:none}
 @media(max-width:925px){.barZoom{top:116px}}
 @media(max-width:650px){.cabinet>div>span{float:none;width:auto;display:block}.barZoom{top:102px}.tools button span{display:none}.tools button{padding:7px}.lecture .document{padding-inline:16px}#head .wrap{gap:4px}.fields .pair{display:flex}.fields .pair label{min-width:0}}
 @media print{#paper .groupe h2{color:black;background:none;text-align:center;border:.5pt solid black;font:bold 14pt Calibri,Carlito,sans-serif;padding:1pt}#paper .groupe h3{font:bold 10pt Calibri,Carlito,sans-serif;text-decoration:underline}#paper .groupe p{font:10pt/12.2pt Calibri,Carlito,sans-serif;text-align:justify}#paper .groupe .definition{font-style:italic}}
+.chronologie h2{display:flex;align-items:center;gap:12px}
+.chronologie .compte{color:#356757;background:#e6f0eb;border-radius:20px;font:600 14px/1.3 var(--font,sans-serif);padding:3px 10px;letter-spacing:0}
+.chronologie .affectation{color:#195648;font:600 15px/1.4 var(--font,sans-serif);margin:0;letter-spacing:0}
+.chronologie .affectation span{color:#758e82;padding:0 3px}
+.chronologie .uncertain .affectation{color:#865322}
+.chronologie .rejet{background:#f4f5f2;box-shadow:none}
+.chronologie .rejet .affectation{color:#686f6f}
+.chronologie .meta{gap:4px 12px}
+.chronologie .issue{font-size:14px}
+.chronologie .fact{scroll-margin:145px 0}
+.confNom{margin-top:17px;border-top:1px solid #e1e9e4;padding-top:13px}
+.confNom p{color:#4b655d;font-size:14px;line-height:1.45;margin-top:8px}
+.confNom .choice{font-size:14px}
+.confNom input{flex-shrink:0;margin:0}

@@ -6,7 +6,7 @@ const formeCabinet=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').rep
 export const nomsCabinet={
   motif:'Motif de la demande',soins:'Autres bilans et soins',famille:'Environnement familial',
   naissance:'La grossesse et la naissance',alimentation:'Alimentation',sommeil:'Sommeil',sante:'Santé',
-  developpement:'Développement psychomoteur',proprete:'Maîtrise sphinctérienne',langage:'Langage',
+  developpement:'Développement psychomoteur',proprete:'Maîtrise sphinctérienne',
   sensoriel:'Sensoriel',garde:'Mode de garde',ecole:'Scolarité',social:'Habiletés sociales',
   loisirs:'Activités extra-scolaires',autonomie:'Autonomie, vie quotidienne',jeumaison:'Jeu à la maison',
   emotions:'Expression et régulation émotionnelle',posture:'OBSERVATION DE L’ORGANISATION POSTURALE',
@@ -25,6 +25,7 @@ export const groupesCabinet={
 }
 export function planCabinet(plan){
   const copie=plan.map(g=>({...g,items:g.items.map(r=>({...r}))}))
+  for(const g of copie)g.items=g.items.filter(r=>r.id!=='langage')
   const pour=id=>copie.find(g=>g.items.some(r=>r.id===id))
   const mot=pour('dynamique'),pose=pour('posture'),ana=pour('famille')
   // Les anciens plans plaçaient parfois la posture avant le tonus.
@@ -66,6 +67,8 @@ export function analyserBilan(blocks,rubriques){
   for(const [k,t] of [...Object.entries(modeleWord.groupes),...Object.entries(modeleWord.titres)])index.set(cle(t),k)
   for(const [s,k] of Object.entries(communes))index.set(s,k)
   // Un intertitre de groupe seul ne doit pas créer de contenu ni doubler son sous-titre.
+  index.set('langage','developpement')
+  index.set('developpementdulangage','developpement')
   index.set('principesdubilanpsychomoteur','noticeImportee')
   index.set('epreuvesutilisespourcebilan','noticeImportee')
   index.set('epreuvesutiliseespourcebilan','noticeImportee')
@@ -75,7 +78,7 @@ export function analyserBilan(blocks,rubriques){
     if(!Object.hasOwn(rubriques,id)||(rubriques[id].anamnese&&source!==1))id='revoir'
     if(source===4)issue='Trame à confirmer'
     if(/[?]|_{2,}|\.{3}|\b(?:à vérifier|à confirmer|ou non|à compléter|prénom)\b/i.test(brut))issue='Extrait à vérifier'
-    if(id==='revoir'&&!issue)issue='Passage sans rubrique ou hors anamnèse'
+    if(id==='revoir'&&!issue)issue='Classement à préciser'
     if(rubriques[id]?.manual||id.startsWith('retenir_'))issue='Texte de la praticienne à confirmer'
     const unit=rows.length+1
     rows.push({id:'n'+unit,unit,text:brut,quote:brut,source,issue,role,section:issue?'revoir':id,suggested:id,originalSection:id})

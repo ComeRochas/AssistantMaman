@@ -10,13 +10,20 @@ Application de préparation et de relecture de bilans psychomoteurs. Le dépôt 
 | Ordinateur avec API | Lanceur Mac ou Windows | Même interface, rédaction par modèle et vérifications complémentaires en Python, clé de session facultative. |
 | Site privé | URL délivrée au propriétaire | Traitement dans l’onglet en mode local. Relais API activable avec un secret serveur et authentification. |
 
-## Version 6
+## Version 7
+
+**Classement → Toutes** suit l’ordre des extraits de l’entretien, puis celui des observations de séance. Chaque fiche porte sa destination ou son statut. **Classées** suit le plan du bilan. Les acquisitions langagières rapportées rejoignent **Anamnèse → Développement psychomoteur**.
+
+Dans **Notes**, renseignez **Pronom et accord** si vous souhaitez préciser « elle » ou « il ». Par défaut, après confirmation de l’aperçu, le prénom est transmis pour la rédaction et la seconde lecture. Cochez **Masquer le prénom à l’IA** pour conserver le marqueur et rétablir le prénom dans le texte final. Le classement conserve son masquage.
+
+Consultez [les appels et consignes de rédaction](docs/Redaction.md) pour le détail des entrées, des exemples, des réponses et de la reformulation.
+
 
 Renseignez le prénom dans **Notes** pour pouvoir classer. Le cabinet et la signature sont intégrés dans la version personnalisée. La branche publique fonctionne sans coordonnées. Les fichiers `cabinet.json`, `Essayer-Plume.html` reconstruit avec les coordonnées et le paquet serveur personnalisé sont à conserver dans un espace privé.
 
-Dans **Bilan**, pincez le document ou utilisez **−** et **+** pour changer l’échelle de 45 à 150 %. Un clic sur le pourcentage rétablit 100 %. Le zoom n’affecte pas le fichier exporté. **Reformuler** utilise les observations de la rubrique. Comparez les deux versions avant de confirmer. L’annulation, une erreur réseau ou un délai dépassant deux minutes laissent la version actuelle en place. L’annulation de l’attente ne garantit pas l’arrêt de la facturation d’une requête déjà transmise.
+Dans **Bilan**, pincez le document ou utilisez **−** et **+** pour changer l’échelle de 45 à 150 %. Un clic sur le pourcentage rétablit 100 %. Le zoom n’affecte pas le fichier exporté. **Reformuler** utilise le texte affiché et toutes les observations validées de la rubrique. La première proposition qui recopie le texte ou n’en change que la ponctuation est écartée. Si les deux propositions sont des copies, Plume prévient la praticienne et conserve sa version. Comparez les deux versions avant de confirmer. L’annulation, une erreur réseau ou un délai dépassant deux minutes laissent la version actuelle en place. L’annulation de l’attente ne garantit pas l’arrêt de la facturation d’une requête déjà transmise.
 
-Les six rubriques **Ce que l’on retient** peuvent être reformulées à partir de conclusions déjà indiquées. Pour en ajouter une, cliquez sur **Ajouter une rubrique**, choisissez la partie puis **Ce que l’on retient** et entrez le constat. La consigne privilégie le prénom et les formulations directes. Le marqueur `[SUJET]` est remplacé localement après la seconde lecture éventuelle.
+Les six rubriques **Ce que l’on retient** peuvent être reformulées à partir de conclusions déjà indiquées. Pour en ajouter une, cliquez sur **Ajouter une rubrique**, choisissez la partie puis **Ce que l’on retient** et entrez le constat. La consigne privilégie le prénom et les formulations directes.
 
 ### Reprendre un bilan
 
@@ -42,13 +49,13 @@ Le [guide du classement](docs/Classement.md) explique le format de la requête, 
 
 Les trois versions repèrent les titres des textes déjà rédigés avant de proposer le tri habituel. Le découpage par titres est facultatif. Un texte sans titre ou sous un titre inconnu peut rester sous le dernier titre reconnu. Vérifier les frontières de chaque paragraphe, notamment les rubriques facultatives. Pour utiliser les titres, cochez explicitement la case proposée. Laissez-la décochée pour une dictée. **Conserver le texte** laisse les phrases en l’état. Le rapprochement des lignes modifie les espaces et les sauts de paragraphe.
 
-Sur le site privé avec IA, **Réviser avec l’IA** applique une consigne de révision légère à chaque nouvelle rubrique. Chaque phrase doit être rattachée à une source unique, dans l’ordre du texte. Le prénom renseigné remplace localement le marqueur du sujet. Les autres noms masqués peuvent disparaître. Utiliser **Restaurer** pour revenir à la version d’origine. Un crédit insuffisant interrompt la file et le mode de révision maintient la version d’origine des rubriques non traitées. Le lanceur Python utilise son mode de reformulation habituel pour la rédaction assistée.
+Sur le site privé avec IA, **Réviser avec l’IA** applique une consigne de révision légère à chaque nouvelle rubrique. Chaque phrase peut être rattachée à plusieurs extraits de la rubrique. La révision doit préserver l’ordre général du texte. Les autres noms masqués peuvent disparaître. Utiliser **Restaurer** pour revenir à la version d’origine. Un crédit insuffisant interrompt la file et le mode de révision maintient la version d’origine des rubriques non traitées.
 
 **Exporter en PDF** produit directement un A4, sans appel réseau. Les rubriques non relues imposent une mention de brouillon et la signature est omise. Les définitions en italique proviennent du modèle Word. La phrase d’ouverture de l’anamnèse est réutilisée si elle est reconnue. Le PDF utilise Carlito pour les paragraphes variables et Calibri pour le feuillet fixe. Les caractères non pris en charge sont signalés. L’impression standard et Word ont une disposition distincte. Les polices embarquées dans static/polices.js sont des sous-ensembles renommés de Carlito et Liberation Serif, sous licence SIL OFL 1.1.
 
 ## Règle de l’anamnèse
 
-Les 16 rubriques du groupe Anamnèse ne peuvent recevoir que les extraits du bloc correspondant. Les deux ensembles de notes sont classés par des requêtes indépendantes et renumérotées. Le schéma des séances exclut les 16 rubriques. En sens inverse, la demande, les soins et les constats de l’entretien peuvent être classés à partir du bloc Anamnèse. La source est conservée. Le modèle rédige une sous-partie à la fois. Il ne voit ni les autres paragraphes ni le reste du dossier.
+Les 15 rubriques du groupe Anamnèse ne peuvent recevoir que les extraits du bloc correspondant. Les deux ensembles de notes sont classés par des requêtes indépendantes et renumérotées. Le schéma des séances exclut les 15 rubriques. En sens inverse, la demande, les soins et les constats de l’entretien peuvent être classés à partir du bloc Anamnèse. La source est conservée. Le modèle rédige une sous-partie à la fois. Il ne voit ni les autres paragraphes ni le reste du dossier.
 
 Un extrait venu d’une autre zone ne peut pas être déplacé dans l’anamnèse par le menu. Si une information a été saisie au mauvais endroit, la déplacer dans le premier bloc sur la page Notes. Une retouche manuelle du document reste possible et relève de la signataire. Les corrections du classement sont reportées dans le bloc source de l’anamnèse. Si une source est modifiée ou supprimée, la rédaction antérieure correspondante est archivée hors document. À la réouverture d’un fichier de première génération, vérifier l’ancien entretien et reclasser les notes. Ne pas supprimer l’ancien fichier avant d’avoir vérifié la migration.
 
@@ -80,7 +87,7 @@ Le service Python écoute uniquement sur 127.0.0.1. Il ne dispose ni d’un syst
 
 Pour essayer l’IA, utiliser des informations fictives. Avant tout dossier réel, examiner les obligations du cabinet, le traitement des données de santé de mineurs, les destinataires, les contrats, les transferts, l’hébergement et la conservation. Le caractère local de l’interface et le masquage ne suffisent pas à établir la conformité. Plume ne pose pas de diagnostic, n’étalonne pas d’épreuve et ne décide pas d’un soin.
 
-En mode OpenAI, le classement envoie les extraits de toutes les zones de notes, même les passages de trame et les textes destinés à être écartés. La rédaction transmet seulement les observations validées de la sous-partie et leurs origines. La seconde lecture, activée par défaut, reçoit également le texte généré. Les champs d’identité ne sont pas envoyés en tant que tels. Avant ces envois, la version Python ou le navigateur sur le site masque certaines correspondances avec les nom et prénom renseignés, termes complémentaires, courriels, numéros français et dates numériques complètes. Ce filtre ne détecte pas toutes les variantes, les noms de tiers, les lieux, les adresses ou les indices indirects. Vérifier le texte prévisualisé et retirer les identifiants avant de confirmer. Le paramètre store est désactivé. Les journaux de surveillance du fournisseur peuvent néanmoins contenir des données pendant 30 jours par défaut, avec des exceptions. Aucune certification de conformité n’est revendiquée.
+En mode OpenAI, le classement envoie les extraits de toutes les zones de notes, même les passages de trame et les textes destinés à être écartés. La rédaction transmet les observations validées de la sous-partie, leurs origines et leurs identifiants. La reformulation ajoute le paragraphe affiché. La seconde lecture, activée par défaut, reçoit les sources et la proposition retenue. La rédaction et le contrôle reçoivent aussi le pronom choisi et, sauf si le masquage a été coché, le prénom. Le champ du nom de famille n’est pas transmis à OpenAI. Le filtre vise les termes à masquer, le nom de famille, les courriels, les numéros français et les dates numériques complètes. Il vise également le prénom lors du classement et en mode masqué. Ce filtre ne détecte pas toutes les variantes, les noms de tiers, les lieux, les adresses ou les indices indirects. Vérifier le texte prévisualisé et retirer les identifiants avant de confirmer. Le paramètre store est désactivé. Les journaux de surveillance du fournisseur peuvent néanmoins contenir des données pendant 30 jours par défaut, avec des exceptions. Aucune certification de conformité n’est revendiquée.
 
 ## Configuration et appels
 
@@ -105,13 +112,13 @@ Chaque phrase générée référence les observations autorisées. Les identifia
     python3 web/construire.py dist/server
     python3 web/construire.py . --offline
 
-La première commande assemble le Worker ES module dans dist/server/index.js. La seconde reconstruit Essayer-Plume.html. Les rôles, les exemples et les schémas viennent de Python. La version web exécute ses contrôles lexicaux dans le navigateur, avec des règles plus courtes pour la rédaction. Comparer les résultats avant de changer de version. Les anciens relevés de tests fictifs proviennent de la version Python précédente. Le site appelle uniquement le relais de même origine après aperçu et confirmation. Les données d’identité et les exports restent dans le navigateur. Les requêtes confirmées ne contiennent que les textes prétraités, leur origine, les paramètres de la tâche et, si nécessaire, les phrases à contrôler.
+La première commande assemble le Worker ES module dans dist/server/index.js. La seconde reconstruit Essayer-Plume.html. Les rôles, les exemples et les schémas viennent de Python. La version web exécute ses contrôles lexicaux dans le navigateur, avec des règles plus courtes pour la rédaction. Comparer les résultats avant de changer de version. Les anciens relevés de tests fictifs proviennent de la version Python précédente. Le site appelle uniquement le relais de même origine après aperçu et confirmation. Les exports du site sont préparés dans le navigateur. Vérifier les extraits prétraités et le choix de transmission du prénom dans l’aperçu.
 
 Le Worker est prévu pour un site privé avec authentification ChatGPT. Le relais utilise l’identité fournie par la plateforme et le secret serveur OPENAI_API_KEY. Ne pas déployer sur un serveur qui relaie un en-tête d’identité fourni par l’appelant. Ne pas servir app.py sur Internet. GitHub Pages peut seulement servir la démonstration autonome sans IA. Les modifications de cette branche ne déploient pas automatiquement le site privé.
 
 ## Tests et sources
 
-Consulter **tests/README.md** pour les commandes, les mesures et leurs dénominateurs. **docs/Plan.md** décrit le périmètre des rubriques. Les 55 profils de style et leurs exemples fictifs sont dans **style.py**.
+Consulter **tests/README.md** pour les commandes, les mesures et leurs dénominateurs. **docs/Plan.md** décrit le périmètre des rubriques. Les 54 profils de style et leurs exemples fictifs sont dans **style.py**.
 
 - [Catalogue des modèles OpenAI](https://developers.openai.com/api/docs/models) et [guide de sélection](https://developers.openai.com/api/docs/guides/model-selection)
 - [Sorties structurées](https://developers.openai.com/api/docs/guides/structured-outputs) et [traitement des données par l’API](https://developers.openai.com/api/docs/guides/your-data)

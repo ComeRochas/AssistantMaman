@@ -1,4 +1,4 @@
-# Les 59 rubriques du bilan
+# Les 58 rubriques du bilan
 
 Les six paragraphes « Ce que l’on retient » peuvent être reformulés après validation de leur contenu. Les mentions « Praticienne » signalent les textes repris directement, sans reformulation automatique. La page « Principes du bilan psychomoteur » est ajoutée automatiquement après la signature. Elle ne figure pas parmi les rubriques à classer ou à rédiger.
 
@@ -18,9 +18,8 @@ Les six paragraphes « Ce que l’on retient » peuvent être reformulés après
 | Santé générale | Antécédents et santé rapportés, sans diagnostic nouveau. | Assistée |
 | Alimentation | Tétées, diversification, textures et repas. | Assistée |
 | Sommeil | Endormissement, réveils et rythme de sommeil. | Assistée |
-| Développement psychomoteur | Acquisitions motrices racontées, âges, déplacements précoces, vélo. | Assistée |
+| Développement psychomoteur | Acquisitions motrices et langagières rapportées, premiers mots, premières phrases, âges, déplacements précoces, vélo. | Assistée |
 | Maîtrise sphinctérienne | Propreté, continence, besoin d’aide aux toilettes. | Assistée |
-| Langage | Histoire des premiers mots et phrases. | Assistée |
 | Particularités sensorielles au quotidien | Réactions sensorielles décrites par l’entourage. | Assistée |
 | Mode de garde | Crèche, assistante maternelle, séparations précoces. | Assistée |
 | Scolarité | Adaptation scolaire, apprentissages et remarques de l’enseignant. | Assistée |

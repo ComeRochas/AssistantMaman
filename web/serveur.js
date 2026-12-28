@@ -23,9 +23,21 @@ function preparerRequete(p){
     const ids=notes.map(n=>n.id)
     if(new Set(ids).size!==ids.length)throw Error()
     input={rubrique:items[section].label,notes:donnees}
+    if(p.sujet){
+      const {prenom,pronom}=p.sujet
+      if(prenom!==undefined&&(typeof prenom!=='string'||prenom.length>64||!/^[\p{L}\p{M}]+(?:[- ’'‐‑][\p{L}\p{M}]+)*$/u.test(prenom)))throw Error()
+      if(pronom!==undefined&&!['il','elle'].includes(pronom))throw Error()
+      if(prenom||pronom)input.sujet={prenom,pronom}
+    }
     if(task==='write'){
-      schema=obj({phrases:list(obj({texte:{type:'string'},ids:list({type:'string',enum:ids})}))})
-      instructions=p.reprise===true?IA.revision:IA.write[section]
+      const variante=list(obj({texte:{type:'string'},ids:list({type:'string',enum:ids})}))
+      const reformuler=p.texte_actuel!==undefined
+      if(reformuler){
+        if(typeof p.texte_actuel!=='string'||!p.texte_actuel.trim()||p.texte_actuel.length>95000)throw Error()
+        input.texte_actuel=p.texte_actuel
+      }
+      schema=obj(reformuler?{phrases:variante,alternative:variante}:{phrases:variante})
+      instructions=IA.write[section]+(reformuler?IA.reformulation:p.reprise===true?IA.revision:'')
     }else{
       if(!Array.isArray(phrases)||!phrases.length||phrases.some(y=>typeof y.texte!=='string'||!y.ids?.length||!y.ids.every(id=>ids.includes(id))))throw Error()
       input.phrases=phrases.map(({texte,ids})=>({texte,ids}))

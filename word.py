@@ -109,7 +109,7 @@ def lignes_bilan(i, textes, intro):
         pre=g["items"][0]["id"]
         if items[0]["anamnese"]:
             yield "label","Anamnèse : ",intro or "L’entretien a permis de recueillir les éléments suivants :"
-            ordre="famille naissance alimentation sommeil sante developpement proprete langage sensoriel garde ecole social loisirs autonomie jeumaison emotions".split()
+            ordre="famille naissance alimentation sommeil sante developpement proprete sensoriel garde ecole social loisirs autonomie jeumaison emotions".split()
             for r in sorted(items,key=lambda r:ordre.index(r["id"])):
                 yield from rubrique(m["titres"].get(r["id"],r["label"]),lignes(r["id"]))
             continue

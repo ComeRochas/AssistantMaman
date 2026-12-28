@@ -135,3 +135,45 @@ export function retablirClassement(s,precedent){
   s.blocks[1]=copie.anamnese
   if(s.classified)s.classified[1]=copie.classe
 }
+
+// Les extraits sont déjà en ordre de lecture dans chaque bloc, y compris les
+// doublons, les scissions et les corrections. Ne pas les retrier par catégorie.
+export function parSource(rows){
+  return [1,0,2,3,4,5].map(source=>({source,rows:rows.filter(r=>r.source===source)})).filter(lot=>lot.rows.length)
+}
+
+// Avant validation d’un ancien dossier, réunir les deux rubriques. Conserver
+// les textes obsolètes dans les archives, jamais dans l’export.
+export function migrerLangage(s){
+  if(!s?.draft||!Array.isArray(s.rows))return
+  const domaines=['developpement','langage']
+  const avant=domaines.map(k=>({k,fs:s.rows.filter(r=>r?.section===k),d:s.draft[k]}))
+  const archiver=t=>{
+    if(!t)return
+    s.archives??={}
+    s.archives.developpement=[...new Set([s.archives.developpement,t].filter(Boolean))].join('\n')
+  }
+  if(s.archives?.langage!==undefined){archiver(s.archives.langage);delete s.archives.langage}
+  for(const r of s.rows){
+    if(!r)continue
+    for(const k of ['section','suggested','originalSection'])if(r[k]==='langage')r[k]='developpement'
+    if(/hors anamn[eè]se|revenez aux notes pour modifier l.anamn[eè]se/i.test(r.issue||''))r.issue=''
+  }
+  if(!avant[1].fs.length&&!avant[1].d)return
+  const fs=s.rows.filter(r=>r?.section==='developpement'),versions=avant.filter(x=>x.d)
+  delete s.draft.langage
+  if(!versions.length)return
+  const valide=fs.length&&fs.every(r=>r.source===1&&r.text===r.quote&&s.blocks?.[1]?.includes(r.text))&&
+    avant.every(({d,fs})=>d?fs.length&&d.fingerprint===empreinte(fs)&&!d.error:!fs.length)
+  if(!valide){
+    for(const {d} of versions)archiver(d.text)
+    delete s.draft.developpement
+    return
+  }
+  const anciens=versions.map(x=>x.d)
+  const fusionner=ds=>({text:ds.map(d=>d.text).filter(Boolean).join('\n'),edited:true,checked:false,
+    fingerprint:empreinte(fs),phrases:[],mode:'manuel',warnings:[...new Set(['Le développement et le langage ont été réunis. Relisez le paragraphe.',...ds.flatMap(d=>d.warnings||[])])]})
+  const d=fusionner(anciens)
+  if(anciens.some(x=>x.prev))d.prev=fusionner(anciens.map(x=>x.prev||x))
+  s.draft.developpement=d
+}

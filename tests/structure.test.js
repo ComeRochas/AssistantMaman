@@ -53,7 +53,7 @@ test('ordre strict du cabinet dans À vérifier, tri stable et sans effet sur la
   init(rows)
   const expected=['r6','r3','r7','r5','r4','r1','r2','r0','r8','r9']
   assert.deepEqual(ui.aVerifier().map(x=>x.id),expected)
-  const html=ui.review()
+  const html=ui.review('revoir')
   assert.deepEqual([...html.matchAll(/data-fact="(r\d+)"/g)].map(m=>m[1]),expected)
   assert.deepEqual(rows.map(r=>r.suggested),keys)
 })

@@ -5,7 +5,7 @@ import {identiteBilan,introAnamnese,enteteHTML,finHTML} from './mise-en-page.js'
 import {planCabinet,analyserBilan,texteConserve} from './reprise.js'
 import {produirePDF} from './pdf.js'
 import {annexeFixe} from './annexe.js'
-import {modifierObservation,ajouterObservation,memoriserClassement,retablirClassement,empreinte,fusion,scission,citationsVoisines,corrigerLimite} from './etat.js'
+import {parSource,migrerLangage,modifierObservation,ajouterObservation,memoriserClassement,retablirClassement,empreinte,fusion,scission,citationsVoisines,corrigerLimite} from './etat.js'
 import {ic,h,$,all,btn,saveBlob,chiffrer,ouvrir} from './lib.js'
 
 let config, rubriques, etat, ai=false, audit=true, change=false, timer, rec=null
@@ -50,6 +50,7 @@ function zoomHTML(){
     btn('plus','+','','text','','aria-label="Zoomer"')+'</div>'
 }
 function ouvrirDossier(contenu,etape=null,reglages={}){
+  migrerLangage(contenu)
   migrerAnnexe(contenu)
   validateFile(contenu)
   const ancien=contenu.version===1
@@ -126,7 +127,18 @@ const changed=()=>{
   change=true;autoOK=false
   if(suivi?.actif)queueMicrotask(()=>suivi.sauvegarder(etat,page,{ai,audit}))
 }
-const identifiants=()=>({name:etat.identity.name,surname:etat.identity.surname,mask:etat.identity.mask})
+const identifiants=(redaction=false)=>({
+  name:etat.identity.name,surname:etat.identity.surname,mask:etat.identity.mask,
+  accord:etat.identity.accord,prenomDirect:redaction&&!etat.identity.masquePrenom
+})
+function sujetWeb(prive={}){
+  const nom=prive.name?.trim()
+  if(!nom)return {}
+  const pronom=prive.accord==='m'?'il':prive.accord==='f'?'elle':''
+  if(prive.prenomDirect&&(nom.length>64||!/^[\p{L}\p{M}]+(?:[- ’'‐‑][\p{L}\p{M}]+)*$/u.test(nom)))
+    throw Error('Vérifiez le prénom ou choisissez de le masquer pour la rédaction.')
+  return {...(prive.prenomDirect?{prenom:nom}:{}),...(pronom?{pronom}:{})}
+}
 const dot=(n,s,p=s+'s')=>n+' '+(n>1?p:s)
 const autoSize=e=>{e.style.height='auto';e.style.height=e.scrollHeight+3+'px'}
 const resize=()=>all('textarea.grow').forEach(autoSize)
@@ -222,11 +234,12 @@ function notes(){
     '<span id="counter"></span></div></section></div>'+
     '<aside class="rightcol"><section class="card info"><div class="topline"><h2>'+ic('user')+' L’enfant</h2></div>'+
       '<div class="fields">'+field('name','Prénom *','Prénom obligatoire')+
+      '<label>Pronom et accord<select data-field="accord">'+[['','Non précisé'],['f','Elle · féminin'],['m','Il · masculin']].map(([v,t])=>'<option value="'+v+'" '+(etat.identity.accord===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+
       '<div class="pair">'+field('age','Âge','Ex. 6 ans')+field('school','Classe','Ex. CP')+'</div></div>'+
       '<details id="more"><summary>Autres informations du dossier</summary><div class="fields">'+field('surname','Nom')+field('birth','Date de naissance','JJ/MM/AAAA')+
-      '<label>Accord dans le titre<select data-field="accord">'+[['','Sans indication'],['f','Née, âgée'],['m','Né, âgé']].map(([v,t])=>'<option value="'+v+'" '+(etat.identity.accord===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'+
       field('date','Date du bilan','Mois et année')+field('to','Destinataires','',true)+'</div></details>'+
-      '<small>'+ic('lock')+' Ces champs restent sur cet ordinateur.</small></section>'+
+      (config.ready?'<div class="confNom"><label class="choice"><input id="masquerPrenom" type="checkbox" '+(etat.identity.masquePrenom?'checked':'')+'>Masquer le prénom à l’IA</label><p>Le classement masque le prénom. Pour la rédaction et la relecture, il est transmis après confirmation, sauf si vous cochez cette case.</p></div>':
+        '<small>'+ic('lock')+' Ces champs restent sur cet ordinateur.</small>')+'</section>'+
     '<section class="demo"><img src="/carnet.svg" alt=""><h3>Premiers pas</h3><p>Explorez les trois étapes avec un exemple fictif.</p>'+btn('demo','Essayer un exemple','next','link')+'</section></aside></div>'+
     '<div class="endline"><div id="noteCount">'+(total?'':'Séparez l’anamnèse des observations de séance.')+'</div>'+
     btn('sort',etat.classified&&!isDirty()?'Voir le classement':'Classer mes notes','next','primary reverse','','id="classer"')+'</div>'
@@ -254,36 +267,47 @@ function aVerifier(){
   const cle=r=>permis(r.suggested,r.source)?(rang.get(r.suggested)??rang.size):rang.size
   return facts('revoir').sort((a,b)=>cle(a)-cle(b))
 }
-function rowHTML(r){
+function rowHTML(r,chrono=false){
+  const destination=rubriques[r.section],g=destination&&config.plan.find(g=>g.items.includes(destination))
+  const etiquette=destination?h(g.label)+' <span aria-hidden="true">·</span> '+h(destination.label):
+    (r.section==='ignore'?'Écartée du bilan':'À vérifier')
+  const info=/hors anamn[eè]se|revenez aux notes pour modifier l.anamn[eè]se/i.test(r.issue||'')?'':r.issue
+
   const unsure=r.section==='revoir', target=Object.hasOwn(rubriques,r.suggested)&&r.suggested!=='revoir'&&permis(r.suggested,r.source)&&rubriques[r.suggested]
-  return '<div class="fact '+(unsure?'uncertain':'')+'"><div class="meta"><span class="tag">'+h(origin(r))+'</span>'+
-    (r.issue?'<span class="issue">'+h(r.issue)+'</span>':'')+'</div>'+
+  return '<div class="fact '+(unsure?'uncertain':r.section==='ignore'?'rejet':'')+'" id="observation-'+r.id+'"><div class="meta">'+
+    (chrono?'<h3 class="affectation">'+etiquette+'</h3>'+(r.ajout?'<span class="tag">Ajout manuel</span>':''):'<span class="tag">'+h(origin(r))+'</span>')+
+    (info&&unsure?'<span class="issue">'+h(info)+'</span>':'')+'</div>'+
     '<textarea class="grow" rows="1" autocomplete="off" spellcheck="false" data-fact="'+r.id+'" aria-label="Observation">'+h(r.text)+'</textarea>'+
     '<div class="facttools">'+select(r.section,'data-move="'+r.id+'"',true,r.source)+btn('source','','eye','icon',r.id,'title="Voir la note d’origine" aria-label="Voir la note d’origine"')+
     btn('split','','split','icon',r.id,'title="Scinder ou ajuster cette observation" aria-label="Scinder ou ajuster cette observation"')+
     (r.section!=='ignore'?btn('ignore','','trash','icon',r.id,'title="Écarter du bilan" aria-label="Écarter du bilan"'):'')+'</div>'+
     (unsure&&target?btn('accept','Confirmer · '+config.plan.find(g=>g.items.includes(target)).label+' - '+target.label,'check','link',r.id):'')+'</div>'
 }
-function review(){
+function review(selection=filtre){
+  const filtre=selection
   const n=pending(), ignores=facts('ignore'), ok=etat.rows.length-n-ignores.length
-  const head=intro('Classement des notes','Corrigez les observations directement ou changez leur rubrique. Les corrections de l’anamnèse sont aussi reportées dans Notes.',mode())
+  const head=intro('Classement des notes',filtre==='tout'?'Lisez les observations dans l’ordre des notes. Vous pouvez corriger le texte et changer la rubrique sur chaque fiche.':'Corrigez les observations directement ou changez leur rubrique.',mode())
   const fbtn=(id,t,total)=>btn('filter',t+'  ·  '+total,'',filtre===id?'selected':'text',id)
   const tools='<div class="filters">'+fbtn('tout','Toutes',etat.rows.length)+fbtn('revoir','À vérifier',n)+fbtn('classe','Classées',ok)+fbtn('ignore','Écartées',ignores.length)+'</div>'
-  const rev=(n&&['tout','revoir'].includes(filtre))?'<section id="pending" class="groupe"><h2>'+ic('warn')+' À vérifier</h2><p class="explain">Dans l’ordre du bilan. Les extraits sans rubrique proposée sont à la fin.</p>'+aVerifier().map(rowHTML).join('')+'</section>':''
-  const idx=navSommaire('review')
-  const body=['tout','classe'].includes(filtre)?config.plan.map(g=>group(g,g.items.filter(r=>facts(r.id).length).map(r=>
-    '<h3>'+h(r.label)+'</h3><p class="explain">'+h(r.rule)+'</p>'+facts(r.id).map(rowHTML).join('')))).join(''):''
-  const excl=['tout','ignore'].includes(filtre)&&ignores.length?'<section class="groupe"><h2>Écartées du bilan</h2>'+ignores.map(rowHTML).join('')+'</section>':''
+  const lots=filtre==='tout'?parSource(etat.rows):[]
+  const titreSource=k=>config.sources[k]||'Ajouts manuels'
+  const chrono=lots.map(({source,rows})=>'<section id="origine-'+source+'" class="groupe chronologie">'+
+    '<h2>'+h(titreSource(source))+' <span class="compte">'+rows.length+'</span></h2>'+rows.map(r=>rowHTML(r,true)).join('')+'</section>').join('')
+  const rev=(n&&filtre==='revoir')?'<section id="pending" class="groupe"><h2>'+ic('warn')+' À vérifier</h2><p class="explain">Dans l’ordre du bilan. Les extraits sans rubrique proposée sont à la fin.</p>'+aVerifier().map(r=>rowHTML(r)).join('')+'</section>':''
+  const idx=lots.length?'<div class="toc"><div class="eyebrow">Dans l’ordre des notes</div>'+lots.map(({source})=>'<a href="#origine-'+source+'">'+h(titreSource(source))+'</a>').join('')+'</div>':navSommaire('review')
+  const body=filtre==='classe'?config.plan.map(g=>group(g,g.items.filter(r=>facts(r.id).length).map(r=>
+    '<h3>'+h(r.label)+'</h3><p class="explain">'+h(r.rule)+'</p>'+facts(r.id).map(r=>rowHTML(r)).join('')))).join(''):''
+  const excl=filtre==='ignore'&&ignores.length?'<section class="groupe"><h2>Écartées du bilan</h2>'+ignores.map(r=>rowHTML(r)).join('')+'</section>':''
   const reprise=etat.sortMode==='reprise'
   const reste=Object.keys(parts()).some(k=>!etat.draft[k])
   const aide=reprise?'<p class="notice">Titres reconnus sur cet appareil. Vérifiez le début et la fin de chaque rubrique. Les textes déjà travaillés sont conservés.</p>':''
   return head+aide+tools+'<div class="layout"><aside class="index"><div class="toolsvert">'+btn('add','Ajouter une observation','add','soft')+
     btn('undo','Annuler la dernière action','undo','text','',''+(annuler.length?'':'disabled'))+
     (ai?btn('retry','Reclasser avec OpenAI','wand','link'):'')+
-    '</div>'+idx+'</aside><div class="sections">'+(rev+body+excl||'<p class="empty">Aucune observation dans cette sélection.</p>')+'</div></div>'+
+    '</div>'+idx+'</aside><div class="sections">'+(chrono+rev+body+excl||'<p class="empty">Aucune observation dans cette sélection.</p>')+'</div></div>'+
     '<div class="dock"><div class="wrap">'+btn('nav','Notes','back','text',0)+
     (n?btn('filter',dot(n,'extrait')+' à vérifier','warn','amber','revoir'):'<span class="tiny">'+dot(ok,'observation')+' · '+Object.keys(parts()).length+' rubriques</span>')+
-    (reprise&&reste&&ai&&config.web?btn('revision','Réviser avec l’IA','wand','soft','',n||!ok?'disabled':''):'')+
+    (reprise&&reste&&ai?btn('revision','Réviser avec l’IA','wand','soft','',n||!ok?'disabled':''):'')+
     btn('draft',reprise?(reste?'Conserver le texte':'Voir le bilan'):'Valider et rédiger','next','primary reverse','','id="draft" '+(n||!ok?'disabled':''))+'</div></div>'
 }
 function navSommaire(stage){
@@ -308,7 +332,8 @@ function paragraphe(r,g){
     (!d.checked&&d.warnings.length?'<div class="notice"><b>Points à contrôler</b><ul>'+d.warnings.map(x=>'<li>'+h(x)+'</li>').join('')+'</ul></div>':'')+
     '<textarea aria-label="'+h(r.label)+'" class="grow" rows="1" autocomplete="off" spellcheck="false" placeholder="Rédiger ici ou laisser vide pour omettre…" data-draft="'+id+'">'+h(d.text)+'</textarea>'+
     '<div class="under">'+(sources?'<details><summary>'+dot(fs.length,'source')+'</summary><ol>'+sources+'</ol></details>':'')+
-    (fs.length&&!r.manual?btn('regen','Reformuler','refresh','text',id):'')+
+    (fs.length&&!r.manual&&config.ready?btn('regen',ai?'Reformuler':'Reformuler avec l’IA','refresh','text',id):'')+
+    (fs.length&&!r.manual&&!config.ready&&(stale(id)||d.error)?btn('actualiser','Actualiser depuis les notes','refresh','text',id):'')+
     (d.prev?btn('restore','Restaurer','undo','text',id):'')+
     (d.text?btn('clear','','trash','icon',id,'aria-label="Vider cette rubrique" title="Vider cette rubrique"'):'')+
     btn('validate',d.checked&&!alert?'Relu':(stale(id)?'Conserver ma version':'Marquer relu'),'check','validate'+(d.checked&&!alert?' checked':''),id)+'</div></div>'
@@ -332,7 +357,8 @@ function bilan(){
   return intro('Relecture du bilan','Pincez le document avec deux doigts pour ajuster la vue. Le zoom ne change pas l’export.',mode())+
     '<div class="layout"><aside class="index">'+btn('add','Ajouter une rubrique','add','soft')+navSommaire('draft')+'</aside>'+
     '<div class="lecture"><div class="barZoom">'+zoomHTML()+'</div><article class="document">'+heading()+elementsDeMiseEnPage()+
-    (Object.values(etat.draft).some(d=>d.mode==='local')?'<p class="notice">Le mode local propose une mise au propre sommaire. Les abréviations restantes sont à rédiger.</p>':'')+
+    (!config.ready?'<p class="notice">La reformulation par IA est indisponible dans cette session. Utilisez le site privé connecté ou le lanceur avec une clé API. La correction manuelle reste disponible.</p>':
+      !ai?'<p class="notice">Le mode local est actif. « Reformuler avec l’IA » permet un envoi ponctuel après confirmation.</p>':'')+
     config.plan.map(g=>group(g,g.items.filter(r=>ids.includes(r.id)).map(r=>paragraphe(r,g)))).join('')+
     finHTML(config.cabinet)+
     '<details class="archives"><summary>Annexe fixe incluse dans les exports</summary>'+pageAnnexe()+'</details>'+
@@ -388,12 +414,15 @@ async function options(){
   }
 }
 async function preview(p,action,n){
-  const items=await post('preview',{...p,reprise:!!p.parts&&etat.sortMode==='reprise'&&!!config.web,private:identifiants(),anamnese:etat.blocks[1]})
+  const prive=identifiants(!!p.parts)
+  const sujet=p.parts?sujetWeb(prive):{}
+  const items=await post('preview',{...p,private:prive,anamnese:etat.blocks[1]})
   if(!items.length)return true
   if(!n){const a=items.filter(x=>x.origine===config.sources[1]).length;n=Number(a>0)+Number(items.length>a)}
   return modal('Vérifier avant envoi',
     '<p>'+h(action)+' · '+n+' appel'+(n>1?'s':'')+' prévu'+(n>1?'s':'')+' hors reprise sur erreur.</p>'+
-    '<p>Vérifiez que les extraits ci-dessous peuvent être transmis à OpenAI. Le masquage automatique est partiel. Les corrections doivent être faites dans la page précédente.</p>'+
+    (p.parts?'<p class="notice">'+(sujet.prenom?'Prénom transmis à OpenAI · <strong>'+h(sujet.prenom)+'</strong>. Vous pouvez le masquer dans Notes.':'Prénom masqué. Il sera rétabli sur cet appareil.')+(sujet.pronom?' Pronom transmis · '+sujet.pronom+'.':'')+'</p>':'')+
+    '<p>Vérifiez les extraits avant de les transmettre à OpenAI. Le masquage automatique est partiel.</p>'+
     '<div class="preview">'+items.map(x=>'<p><b>'+h(x.origine)+'</b> '+h(x.texte)+'</p>').join('')+'</div>'+
     (p.parts&&audit?'<p>La seconde lecture transmet aussi les propositions de rédaction à OpenAI.</p>':'')+
     '<p>Les requêtes sont payantes. Des journaux peuvent être conservés par le fournisseur.</p>',
@@ -429,8 +458,8 @@ async function tri(force=false){
 function makeDraft(id,out){
   return {...out,checked:false,edited:false,fingerprint:fingerprint(id)}
 }
-async function write(id,fs,signal){
-  return makeDraft(id,await post('write',{signal,section:id,reprise:etat.sortMode==='reprise'&&!!config.web,private:identifiants(),ai,audit,confirmed:ai,
+async function write(id,fs,signal,actuel="",avecIA=ai){
+  return makeDraft(id,await post('write',{signal,section:id,actuel,reprise:etat.sortMode==='reprise'&&!actuel,private:identifiants(avecIA),ai:avecIA,audit,confirmed:avecIA,
                                          anamnese:rubriques[id].anamnese?etat.blocks[1]:undefined,
                                          facts:fs.map(({section,text,id,source,quote})=>({section,text,id,source,quote}))}))
 }
@@ -474,10 +503,13 @@ async function draft(revision=false){
   if(indisponible)message(indisponible.message,true)
   else if(errors)message(dot(errors,'rubrique à reprendre','rubriques à reprendre')+'. Les autres sont conservées.',true)
 }
-async function regen(id){
+async function regen(id,depuisNotes=false){
   const fs=facts(id),old=etat.draft[id]
   if(!fs.length||rubriques[id].manual)return
-  if(ai&&!await preview({parts:{[id]:fs}},'Reformulation',audit?2:1))return
+  const avecIA=!depuisNotes
+  if(avecIA&&!config.ready)return message('La reformulation nécessite une connexion au service OpenAI.',true)
+  const actuel=avecIA?old.text:''
+  if(avecIA&&!await preview({parts:{[id]:fs},actuel},actuel.trim()?'Reformulation du paragraphe':'Rédaction depuis les observations',audit?2:1))return
   const arret=new AbortController()
   let minuterie,d
   const interrompt=new Promise((_,rejeter)=>{
@@ -487,13 +519,13 @@ async function regen(id){
   try{
     spinner('Nouvelle proposition…',annuler)
     minuterie=setTimeout(()=>arret.abort(Error('Délai de reformulation dépassé. Le texte est conservé.')),120000)
-    d=await Promise.race([write(id,fs,arret.signal),interrompt])
+    d=await Promise.race([write(id,fs,arret.signal,actuel,avecIA),interrompt])
     if(!d?.text?.trim())throw Error('Proposition vide. Votre texte est conservé.')
   }catch(e){
     message(arret.signal.aborted?arret.signal.reason.message:(e.message||'Reformulation impossible.')+' Votre texte est conservé.',true)
     return
   }finally{clearTimeout(minuterie);done()}
-  const diff='<h3>Version actuelle</h3><div class="preview">'+h(old.text)+'</div><h3>Proposition '+(ai?'OpenAI':'locale')+'</h3><div class="preview">'+h(d.text)+'</div>'+
+  const diff='<h3>Version actuelle</h3><div class="preview">'+h(old.text)+'</div><h3>Proposition '+(avecIA?'OpenAI':'locale')+'</h3><div class="preview">'+h(d.text)+'</div>'+
        d.warnings.map(x=>'<p class="notice">'+h(x)+'</p>').join('')
   if(await modal('Comparer les versions',diff,'Utiliser la proposition',{no:'Garder ma version',wide:true})){
     d.prev={...old,prev:null}
@@ -548,7 +580,7 @@ async function scinder(r){
     record()
     if(mode==='split')etat.rows.splice(etat.rows.indexOf(r),1,...scission(etat,r,j))
     else corrigerLimite(etat,r,mode==='join'?null:j)
-    proteger();isolerBrouillons();filtre='revoir';display(1,true)
+    proteger();isolerBrouillons();apresDecoupe()
     return
   }
   if(!await modal('Scinder cette note','<p>Placez le curseur à la séparation souhaitée. Les deux parties seront à reclasser.</p><textarea id="cut" rows="6" readonly>'+h(r.text)+'</textarea><p id="cutHint"></p>',
@@ -557,7 +589,11 @@ async function scinder(r){
   record()
   const p=$('#cut').selectionStart
   etat.rows.splice(etat.rows.indexOf(r),1,...scission(etat,r,p))
-  filtre='revoir';display(1,true)
+  apresDecoupe()
+}
+function apresDecoupe(){
+  if(filtre==='tout')rerender()
+  else{filtre='revoir';display(1,true)}
 }
 async function source(r){
   await modal(origin(r),'<h3>Texte source</h3><p class="preview">'+h(r.initialQuote??r.parentQuote??r.quote)+'</p>'+
@@ -744,6 +780,7 @@ async function action(a,k){
     case 'draft':return draft()
     case 'revision':return draft(true)
     case 'regen':return regen(k)
+    case 'actualiser':return regen(k,true)
     case 'restore':
       etat.draft[k]=d.prev;etat.draft[k].checked=false;changed();rerender('s-'+k);break
     case 'clear':
@@ -776,6 +813,7 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('input',e=>{
   const t=e.target, {field,fact,draft}=t.dataset
+  if(t.id==='masquerPrenom'){etat.identity.masquePrenom=t.checked;changed();return}
   if(t.matches('.grow'))autoSize(t)
   if(t.id==='anamnese'){etat.blocks[1]=t.value;changed();stats()}
   if(t.id==='notes'){etat.blocks[actif]=t.value;changed();stats()}

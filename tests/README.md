@@ -1,3 +1,9 @@
+## Version 7
+
+Les tests de `version7.test.js` et `test_version7.py` utilisent des données fictives. Ils vérifient l’ordre et la destination des fiches, la migration des dossiers, les acquisitions langagières, les élisions, le masquage, les consignes, le nombre d’appels, la sélection d’une variante et le refus des copies. Les réponses d’OpenAI sont simulées, y compris pour le serveur web assemblé. Ces essais ne mesurent pas la qualité de la prose produite par le modèle en ligne.
+
+Pour un essai manuel, alterner deux notes scolaires avec une note sur les premiers mots. Vérifier les trois cartes dans **Toutes**. Relire le paragraphe unique de scolarité avec ses deux sources. Modifier la formulation, puis vérifier sa présence dans l’aperçu de **Reformuler**. Accepter une proposition puis restaurer le texte précédent. Refaire le test en masquant le prénom et contrôler l’aperçu.
+
 ## Version 6
 
 Les tests de `version6.test.js`, `site.test.js` et `test_version6.py` couvrent les gestes de zoom simulés, les priorités de l’historique, le chiffrement, la séparation entre sessions, le prénom et les six conclusions intermédiaires. Les appels au modèle sont simulés. Pour un essai d’interface, créer un dossier fictif, le classer puis le rédiger. Accepter une proposition, modifier le texte, refuser une nouvelle proposition, attendre la fin de l’enregistrement et actualiser la page. Dans Historique, rouvrir le bilan et vérifier la correction. Les résultats d’API historiques ne mesurent pas la version 6.

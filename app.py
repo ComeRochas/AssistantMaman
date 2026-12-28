@@ -11,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from classement import classer, decouper, preparer
 from openai_api import Erreur, options
-from redaction import rediger, contenu, verifier_origine
+from redaction import rediger, contenu, verifier_origine, pour_redaction
 from trame import PLAN, SOURCES, MANUEL
 from word import docx, CABINET
 
@@ -78,13 +78,17 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send(preparer(decouper(p["blocks"], documents=True), prive))
                 for k, fs in p["parts"].items():
                     verifier_origine(k, fs, p.get("anamnese"))
-                return self.send([item for k, fs in p["parts"].items() if k not in MANUEL
-                                  for item in contenu(k, fs, prive)])
+                items=[item for k, fs in p["parts"].items() if k not in MANUEL
+                       for item in contenu(k, fs, prive)]
+                if p.get("actuel","").strip():
+                    items.append(dict(origine="Texte actuel à reformuler",texte=pour_redaction(p["actuel"],prive)))
+                return self.send(items)
             if self.path == "/api/sort":
                 return self.send(classer(p["blocks"], prive, ia))
             if self.path == "/api/write":
                 verifier_origine(p["section"], p["facts"], p.get("anamnese"))
-                return self.send(rediger(p["section"], p["facts"], prive, ia, p.get("audit") is not False))
+                return self.send(rediger(p["section"], p["facts"], prive, ia, p.get("audit") is not False,
+                                         actuel=p.get("actuel",""),reprise=p.get("reprise") is True))
             if self.path == "/api/word":
                 return self.send(docx(p["identity"], p["texts"], p.get("intro","")),
                                  "application/vnd.openxmlformats-officedocument.wordprocessingml.document")

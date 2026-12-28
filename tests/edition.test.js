@@ -37,7 +37,7 @@ test('nouvelle fiche d’entretien, origine exclusive, correction, annulation et
   assert.equal(s.blocks[1],'• Repas variés.')
   assert.deepEqual(s.classified,s.blocks)
   assert.match(notes(),/Repas variés/)
-  assert.match(review(),/<h3>Alimentation<\/h3>/)
+  assert.match(review('classe'),/<h3>Alimentation<\/h3>/)
   assert.doesNotMatch(review(),/readonly/)
   retablirClassement(s,ajoute)
   assert.equal(s.rows[0].text,'Repas simples.')

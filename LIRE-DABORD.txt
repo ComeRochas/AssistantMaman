@@ -1,4 +1,4 @@
-PLUME 6  •  Bilans psychomoteurs
+PLUME 7  •  Bilans psychomoteurs
 
 UTILISATION SUR LE SITE PRIVÉ
 
@@ -7,7 +7,17 @@ saisir. Vérifiez le mode en haut de la page. « OpenAI activé » indique
 que le site a reçu sa configuration. La disponibilité des crédits
 se vérifie à part. L’exemple et les fichiers .plume rouverts démarrent en mode local.
 
-Renseignez le prénom avant de classer. Pour une dictée, gardez les notes de l’entretien dans Anamnèse et les
+Renseignez le prénom avant de classer. Si vous le souhaitez, indiquez
+« Elle » ou « Il » dans Pronom et accord. Le classement masque le prénom.
+La rédaction et la seconde lecture reçoivent le prénom après confirmation
+sauf si vous cochez « Masquer le prénom à l’IA ». Relisez les extraits
+dans l’aperçu. Le masquage automatique est partiel.
+
+Dans Classement, « Toutes » reprend l’ordre des notes, en commençant
+par l’anamnèse. « Classées » regroupe les fiches par rubrique. Les premiers
+mots et les premières phrases vont dans Développement psychomoteur.
+
+Pour une dictée, gardez les notes de l’entretien dans Anamnèse et les
 autres observations dans Notes libres. Aucun besoin de passer à la ligne.
 Cliquez sur Classer mes notes. Vérifiez le contenu avant envoi.
 Les notes à vérifier suivent l’ordre du bilan. Celles sans proposition
@@ -34,9 +44,12 @@ correspondent au dossier. Le bouton Exporter en PDF reproduit le modèle.
 RELECTURE ET HISTORIQUE
 
 Dans Bilan, pincez le document à deux doigts ou utilisez − et +.
-Cliquez sur le pourcentage pour revenir à 100 %. Reformuler utilise les
-observations de la rubrique, y compris pour « Ce que l’on retient ».
+Cliquez sur le pourcentage pour revenir à 100 %. Reformuler utilise le
+texte affiché et les observations validées de toute la rubrique, y compris pour « Ce que l’on retient ».
 Vous pouvez annuler l’attente ou conserver votre texte après comparaison.
+Si les deux propositions reprennent le même texte, Plume vous avertit.
+Ajoutez les faits nouveaux dans Classement pour que le modèle puisse les
+reprendre. Le bouton Restaurer permet de revenir à la version précédente.
 
 Historique, en haut de la page, donne accès aux dix dernières versions.
 Choisissez le prénom, l’étape et l’heure. Les textes sont actualisés

@@ -38,9 +38,9 @@ Jetons tirelire main droite.";L’enfant procède de façon organisée lors du p
 02-posture;graphisme;suivi de trajet continu;Suivi de trajet continu.;Le tracé est continu lors du suivi de trajet.;;;;;;
 02-posture;lateralite;préférence manuelle D;Préférence manuelle droite.;La préférence manuelle s’établit à droite.;;;;;;
 03-aides;soins;suivi orthophonique en cours;Suivi orthophonique en cours.;Un suivi orthophonique est en cours.;;;;;;
-03-aides;developpement;marche autonome vers 19 mois selon parents;Marche autonome vers 19 mois selon parents.;Les parents situent la marche autonome vers 19 mois.;;;;;;
+03-aides;developpement;marche autonome vers 19 mois selon parents premiers mots vers 2 ans selon père;"Marche autonome vers 19 mois selon parents.
+Premiers mots vers 2 ans selon père.";Les parents situent la marche autonome vers 19 mois. Le père situe les premiers mots vers 2 ans.;;;;;;
 03-aides;proprete;propreté de nuit en cours;Propreté de nuit en cours.;L’acquisition de la propreté nocturne est en cours.;;;;;;
-03-aides;langage;premiers mots vers 2 ans selon père;Premiers mots vers 2 ans selon père.;Le père situe les premiers mots vers 2 ans.;;;;;;
 03-aides;entretien;durant l’entretien me montre les jouets;Durant l’entretien me montre les jouets.;Durant l’entretien, l’enfant me montre les jouets.;;;;;;
 03-aides;passation;consignes comprises avec aide gestuelle;Consignes comprises avec aide gestuelle.;Les consignes sont comprises avec une aide gestuelle.;;;;;;
 03-aides;soutien;poussées tronc consigne non comprise;Poussées tronc consigne non comprise.;La consigne de résistance aux poussées sur le tronc n’est pas comprise.;;;;;;

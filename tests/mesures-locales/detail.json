@@ -918,8 +918,8 @@
         },
         {
           "note": "premiers mots vers 2 ans selon père",
-          "attendu": "langage",
-          "obtenu": "langage",
+          "attendu": "developpement",
+          "obtenu": "developpement",
           "correct": true,
           "motifs": []
         },
@@ -1041,14 +1041,14 @@
         },
         {
           "rubrique": "developpement",
-          "sources": "marche autonome vers 19 mois selon parents",
-          "reference": "Les parents situent la marche autonome vers 19 mois.",
-          "texte": "Marche autonome vers 19 mois selon parents.",
+          "sources": "marche autonome vers 19 mois selon parents premiers mots vers 2 ans selon père",
+          "reference": "Les parents situent la marche autonome vers 19 mois. Le père situe les premiers mots vers 2 ans.",
+          "texte": "Marche autonome vers 19 mois selon parents.\nPremiers mots vers 2 ans selon père.",
           "alertes": [],
-          "indices": 4,
+          "indices": 7,
           "indices_absents": [],
-          "sources_citees": 1,
-          "total_sources": 1,
+          "sources_citees": 2,
+          "total_sources": 2,
           "chiffres_ok": true,
           "cotes_ok": true,
           "avec_chiffres": true,
@@ -1068,22 +1068,6 @@
           "chiffres_ok": true,
           "cotes_ok": true,
           "avec_chiffres": false,
-          "avec_cotes": false,
-          "abreviations": []
-        },
-        {
-          "rubrique": "langage",
-          "sources": "premiers mots vers 2 ans selon père",
-          "reference": "Le père situe les premiers mots vers 2 ans.",
-          "texte": "Premiers mots vers 2 ans selon père.",
-          "alertes": [],
-          "indices": 3,
-          "indices_absents": [],
-          "sources_citees": 1,
-          "total_sources": 1,
-          "chiffres_ok": true,
-          "cotes_ok": true,
-          "avec_chiffres": true,
           "avec_cotes": false,
           "abreviations": []
         },
@@ -2112,7 +2096,7 @@
           "obtenu": "revoir",
           "correct": true,
           "motifs": [
-            "Hors anamnèse · si nécessaire, recopiez ce passage dans la zone Anamnèse puis écartez-le ici."
+            "Classement à préciser"
           ]
         }
       ],

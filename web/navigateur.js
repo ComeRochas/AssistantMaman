@@ -2,7 +2,7 @@
 const wr=WEBREGLES, origines=[...WEBPLAN.sources,'Ajout de la praticienne']
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('œ','oe').replaceAll('’',"'")
 const indicateurs=Object.entries(wr.indices).map(([k,re])=>[k,new RegExp(re)])
-const suiviCourant=new RegExp(wr.suivi),risque=new RegExp(wr.risk),reserve=new RegExp(wr.protege),pref=new RegExp(wr.pref),absent=new RegExp(wr.absent)
+const indicesLangage=new RegExp(wr.langue),suiviCourant=new RegExp(wr.suivi),risque=new RegExp(wr.risk),reserve=new RegExp(wr.protege),pref=new RegExp(wr.pref),absent=new RegExp(wr.absent)
 async function demarrer(){
   if(!HORS_LIGNE){
     const res=await fetch('/api/config',{cache:'no-store'})
@@ -38,13 +38,39 @@ function documentWeb(u,p){
   const texte=masquerWeb(u.text.replace(/[•\s]+/gu,' ').trim(),p.private,true)
   return {id:u.id,origine:origines[u.source],texte}
 }
-function donner(u,p){
-  let s=u.text
+function textePourEcrire(s,p){
   if(p.private?.name?.trim()){
     const prenom=p.private.name.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
     s=s.replace(new RegExp('(?<![\\p{L}\\d])'+prenom+'(?![\\p{L}\\d])','giu'),'[SUJET]')
   }
-  return {id:u.id,origine:origines[u.source],texte:masquerWeb(s,p.private)}
+  const masque=masquerWeb(s,p.private)
+  return masque.replaceAll('[SUJET]',()=>sujetWeb(p.private).prenom||'[SUJET]')
+}
+function donner(u,p){
+  return {id:u.id,origine:origines[u.source],texte:textePourEcrire(u.text,p)}
+}
+function deposerPrenom(t,nom){
+  const prenom=nom?.trim()||''
+  t=t.replaceAll('[SUJET]',()=>prenom||'l’enfant')
+  if(!/^[aeiouœæ]/iu.test(prenom.normalize('NFD')))return t
+  const nomEchappe=prenom.replace(/[.*+?^\x24{}()|[\]\\]/g,'\\$&')
+  const avant=new RegExp("(?<![\\p{L}\\d])(de|que|lorsque|puisque|quoique|jusque|parce que)\\s+(?="+nomEchappe+"(?![\\p{L}\\d]))","giu")
+  return t.replace(avant,(_,mot)=>mot.slice(0,-1)+'’')
+}
+function styleDirect(t){
+  const direct=t.replace(/^\s*(?:d[’']après|selon) les éléments recueillis\s*[,.:–—]\s*/iu,'')
+  return direct&&direct!==t?direct.charAt(0).toUpperCase()+direct.slice(1):t
+}
+// Écarter une copie de la version déjà affichée, même si les espaces ou la ponctuation diffèrent.
+function choisirVersion(resultat,actuel,nom,ids){
+  const cle=t=>deposerPrenom(styleDirect(t),nom).toLowerCase().replace(/[^\p{L}\d]/gu,'')
+  const avant=cle(actuel)
+  const valides=[resultat.phrases,resultat.alternative].filter(tab=>Array.isArray(tab)&&tab.length&&
+    tab.every(q=>typeof q?.texte==='string'&&q.texte.trim()&&Array.isArray(q.ids)&&q.ids.length&&q.ids.every(i=>ids.has(i)))&&
+    cle(tab.map(q=>q.texte).join(' '))!==avant)
+  if(!valides.length)throw Error('Aucune reformulation différente et sourcée n’a été proposée.')
+  const couverts=tab=>new Set(tab.flatMap(q=>q.ids)).size
+  return valides.sort((a,b)=>couverts(b)-couverts(a))[0]
 }
 function contenuWeb(k,fs,p){
   if(!Object.hasOwn(rubriques,k)||!fs.length)throw Error('Rubrique sans observation.')
@@ -64,6 +90,9 @@ async function envoyerIA(objet,signal){
 }
 function repereWeb(text,source){
   const t=norm(text),hits=new Set(indicateurs.filter(([,re])=>re.test(t)).map(([k])=>k))
+  if(indicesLangage.test(t)&&(source===1||/premiers? mots?|premieres? phrases?|a parle (?:a|vers) \d/.test(t))&&!['motif','soins','entretien'].some(id=>hits.has(id))){
+    hits.delete('communication');hits.add('developpement')
+  }
   if(hits.has('proprete')&&!/sommeil|endorm|reveille/.test(t))hits.delete('sommeil')
   if(hits.has('habillage')&&(/maison|parents/.test(t)||source===1)&&!t.includes('seance')){hits.delete('habillage');hits.add('autonomie')}
   if(hits.has('graphisme')&&hits.has('dessin')&&/tenue|crayon|prise/.test(t))return 'revoir'
@@ -129,7 +158,8 @@ function verifierWeb(quote,src,r,contexte){
   quote=quote.replace(/[•\s]+/gu,' ').trim()
   const t=norm(quote),local=repereWeb(quote,src)
   let k=Object.hasOwn(rubriques,r.rubrique)?r.rubrique:'revoir',statut=r.statut,issue=''
-  if(!permis(k,src)||(!permis(local,src)&&!(k==='entretien'&&/\bentretien\b/.test(t))&&['revoir','passation','entretien','posture','dynamique','regulation','modulation','habillage','jeu','graphisme','communication'].includes(k)))return ['revoir',wr.hors]
+  if(src===1&&(r.rubrique==='langage'||(['communication','revoir'].includes(k)&&local==='developpement'&&indicesLangage.test(t))))k='developpement'
+  if(!permis(k,src)||(!permis(local,src)&&!(k==='entretien'&&/\bentretien\b/.test(t))&&['revoir','passation','entretien','posture','dynamique','regulation','modulation','habillage','jeu','graphisme','communication'].includes(k)))return ['revoir',wr.motifs.sans]
   if(statut==='limites')return [k,'Découpage incertain · vérifier le passage complet']
   if(k==='posture'&&pref.test(t)&&!/appui|axial|axe|stabil|voute|pieds|genoux|tronc/.test(t))k='passation'
   if(statut==='sans'&&k===local&&absent.test(t))statut='fait'
@@ -203,19 +233,22 @@ async function redigerWeb(p){
   const {section,facts,confirmed}=p
   const notes=contenuWeb(section,facts,p),manuel=rubriques[section].manual
   if(!p.ai||manuel){
-    const phrases=facts.map(f=>({ids:[f.id],texte:manuel?f.text.trim():propreWeb(f.text)}))
+    const phrases=facts.map(f=>({ids:[f.id],texte:manuel?f.text.trim():deposerPrenom(propreWeb(f.text),p.private?.name)}))
     return {text:phrases.map(x=>x.texte).join('\n'),phrases,warnings:[],mode:manuel?'manuel':'local'}
   }
-  const {phrases}=await envoyerIA({task:'write',section,notes,confirmed,reprise:!!p.reprise},p.signal)
   const warnings=[],ids=new Map(notes.map(n=>[n.id,n.texte])),cites=new Set()
+  const sujet=sujetWeb(p.private),actuel=p.actuel?.trim()?textePourEcrire(p.actuel,p):''
+  const reprise=!!p.reprise&&!actuel
+  const resultat=await envoyerIA({task:'write',section,notes,confirmed,sujet,reprise,
+    ...(actuel?{texte_actuel:actuel}:{})},p.signal)
+  const phrases=actuel?choisirVersion(resultat,actuel,p.private?.name,ids):resultat.phrases
   if(!Array.isArray(phrases)||!phrases.length)throw Error('Aucune phrase rédigée. Vérifiez les sources.')
   const scores=t=>(t.match(/[+-]?\d+(?:[,.]\d+)?(?:\s*\/\s*\d+)?/g)||[]).map(x=>x.replace(/\s+/g,'').replace(',','.')).sort().join(';')
   const cotesWeb=t=>[...new Set((t.match(/\b(?:[MG]?G|M?D|droite?|gauche)\b(?!['’])/g)||[]).map(x=>/G|gauche/.test(x)?'G':'D'))].sort().join('')
   for(const q of phrases){
     if(!q.texte?.trim()||!q.ids.length||!q.ids.every(id=>ids.has(id)))throw Error('Une phrase est sans source valide.')
-    const direct=q.texte.replace(/^\s*(?:d[’']après|selon) les éléments recueillis\s*[,.:–—]\s*/iu,'')
-    if(direct&&direct!==q.texte)q.texte=direct.charAt(0).toUpperCase()+direct.slice(1)
-    if(p.reprise&&(q.ids.length!==1||notes.findIndex(n=>n.id===q.ids[0])<notes.findIndex(n=>n.id===[...cites].at(-1))))throw Error('Mélange de paragraphes dans la révision.')
+    q.texte=styleDirect(q.texte)
+    if(sujet.prenom)q.texte=deposerPrenom(q.texte,sujet.prenom)
     q.ids.forEach(id=>cites.add(id))
     const origine=q.ids.map(id=>ids.get(id)).join(' ')
     for(const [msg,motifs] of wr.vigilance){
@@ -224,15 +257,16 @@ async function redigerWeb(p){
         if((b&&!a)||(msg.startsWith('Moment')&&a&&!b)){warnings.push(msg);break}
       }
     }
-    if(p.reprise)continue
+    if(reprise)continue
     if(scores(q.texte)!==scores(origine))warnings.push('Vérifier les chiffres et les dénominateurs.')
     if(cotesWeb(q.texte)!==cotesWeb(origine)||cotesWeb(origine)==='DG')warnings.push('Vérifier les côtés.')
     for(const re of [/\b(pas|jamais|sans|aucun\w*|non|ni|echec)\b/,/\b(aide|appui|soutien|guidage)\b/,/\b(parfois|semble|occasionnel\w*)\b/,/\b(mere|maman)\b/,/\b(pere|papa)\b/])
       if(re.test(norm(origine))!==re.test(norm(q.texte)))warnings.push('Vérifier les nuances, les aides, les négations et les attributions.')
     if(/\[[A-ZÉÈ]+\]|diagnosti|suggère|préconis|pour son âge|en raison|recommand|hypothèse|dans la norme/.test(q.texte.replaceAll('[SUJET]','')))warnings.push('Interprétation ou mention à vérifier.')
   }
-  if(p.reprise)for(const [id,source] of ids){
-    const cible=phrases.filter(q=>q.ids[0]===id).map(q=>q.texte).join(' ')
+  if(reprise){
+    // Lors d’une révision plusieurs observations peuvent étayer une phrase.
+    const source=notes.map(n=>n.texte).join(' '),cible=phrases.map(q=>q.texte).join(' ')
     if(scores(source)!==scores(cible))warnings.push('Vérifier les chiffres et les dénominateurs.')
     if(cotesWeb(source)!==cotesWeb(cible)||cotesWeb(source)==='DG')warnings.push('Vérifier les côtés.')
     for(const re of [/\b(pas|jamais|sans|aucun\w*|non|ni|echec)\b/,/\b(aide|appui|soutien|guidage)\b/,/\b(parfois|semble|occasionnel\w*)\b/,/\b(mere|maman|pere|papa)\b/])
@@ -242,18 +276,18 @@ async function redigerWeb(p){
   if(cites.size!==ids.size)warnings.push('Certaines observations ne sont pas citées.')
   if(p.signal?.aborted)throw p.signal.reason
   if(p.audit)try{
-    const v=await envoyerIA({task:'audit',notes,section,phrases,confirmed},p.signal)
+    const v=await envoyerIA({task:'audit',notes,section,phrases,confirmed,sujet},p.signal)
     for(const x of v.ecarts)warnings.push((x.phrase?'Phrase '+x.phrase+' · ':'')+x.motif)
   }catch{warnings.push('Seconde lecture indisponible. Vérifiez chaque phrase.')}
-  if(p.reprise){
+  if(reprise){
     if(cites.size!==ids.size)throw Error('Une partie du texte n’a pas été reprise. Conservez l’original.')
   }
-  // L’audit reçoit encore les marqueurs. Le prénom n’est inséré qu’après le dernier appel.
+  // En mode masqué, l’audit reçoit le marqueur. L’élision est aussi vérifiée en mode nominatif.
   for(const q of phrases){
-    q.texte=q.texte.replaceAll('[SUJET]',()=>p.private?.name?.trim()||'l’enfant')
+    q.texte=deposerPrenom(q.texte,p.private?.name)
     if(/\[[A-ZÉÈ]+\]/.test(q.texte))warnings.push('Terme masqué à vérifier avant export.')
   }
-  const text=p.reprise?assemblerTexte(phrases,facts):phrases.map(q=>q.texte.trim()).join(' ')
+  const text=phrases.map(q=>q.texte.trim()).join(' ')
   return {text,phrases,warnings:[...new Set(warnings)],mode:'ia'}
 }
 function wordWeb(info,texts,intro=''){
@@ -283,6 +317,11 @@ async function post(route,p){
   if(route==='word')return wordWeb(p.identity,p.texts,p.intro)
   if(route==='sort')return classerWeb(p)
   if(route==='write')return redigerWeb(p)
-  if(route==='preview')return p.blocks?unites(p.blocks,true).map(u=>documentWeb(u,p)):Object.entries(p.parts).filter(([id])=>!rubriques[id].manual).flatMap(([k,fs])=>contenuWeb(k,fs,p))
+  if(route==='preview'){
+    if(p.blocks)return unites(p.blocks,true).map(u=>documentWeb(u,p))
+    const items=Object.entries(p.parts).filter(([id])=>!rubriques[id].manual).flatMap(([k,fs])=>contenuWeb(k,fs,p))
+    if(p.actuel?.trim())items.push({origine:'Texte actuel à reformuler',texte:textePourEcrire(p.actuel,p)})
+    return items
+  }
   throw Error('Fonction inconnue.')
 }

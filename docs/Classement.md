@@ -1,5 +1,13 @@
 # Comment Plume classe les notes
 
+## Ordre de relecture
+
+**Toutes** affiche chaque extrait dans son ordre d’apparition, même en cas de doute, de déplacement ou de mise à l’écart. L’anamnèse vient en premier, suivie des notes libres, de la séance 1, de la séance 2, de la trame et des ajouts manuels hors entretien. Un ajout d’anamnèse est inscrit à la fin de l’entretien. Le menu permet de corriger la destination sans déplacer la fiche dans cette vue.
+
+**À vérifier** suit le plan des destinations proposées, les extraits sans proposition viennent en dernier. **Classées** regroupe les extraits par rubrique. **Écartées** permet de retrouver les passages retirés.
+
+Les premiers mots, les premières phrases et l’évolution du langage rapportés dans l’anamnèse rejoignent **Développement psychomoteur**. **Relation et communication** reste disponible pour les échanges observés en séance. À l’ouverture d’un ancien dossier, les textes à jour sont réunis et à relire. Les versions périmées restent accessibles dans **Notes → Anciens textes à comparer**.
+
 ## Corrections dans le classement
 
 Chaque suggestion mentionne la partie et le paragraphe. **Organisation posturale** figure dans **Motricité globale**. Pour compléter l’anamnèse, choisissez un paragraphe de ce groupe dans **Ajouter une observation**. La saisie est inscrite dans le bloc Anamnèse. Une correction de la fiche y remplace la citation correspondante. Les observations des séances restent exclues des rubriques de l’anamnèse.

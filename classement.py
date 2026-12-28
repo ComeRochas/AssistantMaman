@@ -54,14 +54,14 @@ Plan du cabinet, codes, titres et critères :
 
 DIRECTIVES = {
     True: """
-Lot réservé à l'anamnèse. Le récit parental alimente l'anamnèse. Les personnes présentes à l'entretien, la fratrie, les langues du foyer et les métiers des parents vont dans famille. Langage = acquisitions langagières.
+Lot réservé à l'anamnèse. Le récit parental alimente l'anamnèse. Les personnes présentes à l'entretien, la fratrie, les langues du foyer et les métiers des parents vont dans famille. Les éléments de langage de l'anamnèse (babillage, premiers mots et phrases, évolution, expression ou compréhension rapportée) vont dans developpement avec les jalons moteurs. Ne les classe pas dans communication, réservée à l’échange directement observé en séance. Une prise en charge orthophonique distincte relève de soins.
 Reconstruis les liens de causalité. Quand l'absence de socialisation préscolaire est donnée comme explication de l'entrée en classe, groupe l'explication et sa conséquence dans ecole.
 L'adaptation à l'école, y compris les peurs et relations pendant cette transition, et les retours des enseignants vont dans ecole. L'activité de loisir avec ses appréhensions va dans loisirs. Les émotions générales, le rapport à la nouveauté, à la douleur et les stratégies actuelles vont dans emotions.
 L'histoire d'une affection, ses manifestations, son traitement et les soins intégrés à cet épisode relèvent de sante. Garde ensemble affection, avis et prises en charge s'ils perdent leur sens séparément. Rattache une réaction ponctuelle à l'évocation d'un antécédent au récit de cet antécédent. En revanche, lorsque le récit revient ensuite au vécu subjectif d'un événement pour expliquer le comportement actuel, classe ce deuxième angle dans emotions, même si le nom d'une pathologie est rappelé. Alimentation englobe le vécu des textures et de la déglutition. Distingue propreté, sommeil et assistance aux gestes quotidiens. Motif, bilans indépendants et observations directes de l'enfant pendant l'entretien ont leurs propres rubriques.""",
     False: """
 L'anamnèse est interdite dans ce lot. Pour l'histoire familiale rapportée sans rapport avec une épreuve, un bilan antérieur ou la demande, renvoie rubrique revoir, statut sans. Ne la transforme pas en observation directe. Conserve bien motif, soins et entretien, même si l'école ou les parents y sont cités. Rattache un précédent signalement au motif qu'il précise. Garde ensemble, dans soins, les symptômes rapportés qui motivent un contrôle, les antécédents pertinents et l'avis du spécialiste ou du médecin sur la même fonction. En entretien, l'activité et les échanges simultanés qui décrivent une même scène forment une unité. Isole les constats directs même dans une phrase mêlant les deux contextes."""
 }
-HORS = "Hors anamnèse · si nécessaire, recopiez ce passage dans la zone Anamnèse puis écartez-le ici."
+LANGUE = re.compile(r"\b(?:langage|premiers? mots?\b|premieres? phrases?\b|babill|a parle\b|parle (?:peu|tard|bien|beaucoup|depuis|vers|a \d)|vocabulaire (?:riche|limite|pauvre)|retard de parole|debut de la parole|acquisition de la parole|associe (?:deux|2) mots|expressi(?:on|vite) orale)")
 NON_PASSE = re.compile(r"\b(?:non|pas) (?:ete )?(?:teste|evalue|passe|realise|propose)e?s?\b")
 PREFERENCE = re.compile(r"\b(?:prefer\w*|souhait\w*|veut) (?:rester |etre |se mettre )?(?:debout|assis|assise)\b")
 
@@ -70,9 +70,11 @@ def decision(ident, statut, texte, source):
     texte = " ".join(MOT.findall(texte))
     t = simple(texte)
     local = choix_local(texte, source)
+    if source == SOURCE_ANAMNESE and (ident == 'langage' or (ident in {'communication',REVUE,None} and local == 'developpement' and LANGUE.search(t))):
+        ident = 'developpement'
     if source != SOURCE_ANAMNESE and (ident in ANAMNESE or
             (local in ANAMNESE and not (ident == 'entretien' and re.search(r"\bentretien\b", t)) and ident in {None, REVUE, "passation", "entretien", "posture", "dynamique", "regulation", "modulation", "habillage", "jeu", "graphisme", "communication"})):
-        return REVUE, HORS
+        return REVUE, MOTIFS["sans"]
     if statut == "limites":
         return ident if ident in RUBRIQUES else REVUE, "Découpage incertain · vérifier le passage complet"
     if ident == "posture" and PREFERENCE.search(t) and not re.search(r"appui|axial|axe|stabil|voute|pieds|genoux|tronc", t):
@@ -131,6 +133,9 @@ def decouper(blocks, documents=False):
 def choix_local(texte, origine):
     t = simple(texte)
     hits = {k for k, r in INDICES.items() if r.search(t)}
+    if LANGUE.search(t) and (origine == SOURCE_ANAMNESE or re.search(r'premiers? mots?|premieres? phrases?|a parle (?:a|vers) \d',t)) and not (hits & {'motif','soins','entretien'}):
+        hits.discard('communication')
+        hits.add('developpement')
     # Contexte de la tâche plus discriminant que le nom d'un membre.
     if "proprete" in hits and "sommeil" in hits and not re.search("sommeil|endorm|reveille",t):
         hits.discard("sommeil")

@@ -5,9 +5,9 @@ WEB=Path(__file__).resolve().parent
 BASE=WEB.parent
 sys.path.insert(0,str(BASE))
 from trame import PLAN, INDICES, RUBRIQUES, SOURCES, MANUEL
-from classement import SUIVI_COURANT, SUIVI_MESSAGE, CONSIGNES, DIRECTIVES, TRI, TRI_SEANCES, MOTIFS, HORS, PRIORITES, RISK, PROTEGE, PREFERENCE, NON_PASSE
+from classement import SUIVI_COURANT, SUIVI_MESSAGE, CONSIGNES, DIRECTIVES, TRI, TRI_SEANCES, MOTIFS, LANGUE, PRIORITES, RISK, PROTEGE, PREFERENCE, NON_PASSE
 from redaction import STYLE, AUDIT, VERIF, ABREV
-from style import GUIDES, consigne, REVISION
+from style import GUIDES, consigne, REVISION, REFORMULATION
 from word import docx, CABINET, patrons
 from vigilance import MOTIFS_SEMANTIQUES
 def js(v):
@@ -27,7 +27,7 @@ def assemble(target,offline=False):
     plan=dict(plan=PLAN,sources=SOURCES,web=True,offline=offline,ready=False,models=dict(sort="gpt-6.3-astra",write="gpt-6.2-sol",audit="gpt-6.2-sol"))
     if offline: plan["cabinet"]=CABINET
     rules=dict(patrons=patrons(),vigilance=MOTIFS_SEMANTIQUES,indices={k:v.pattern for k,v in INDICES.items()},priorites=PRIORITES,
-               motifs=MOTIFS,hors=HORS,suivi=SUIVI_COURANT.pattern,avisSuivi=SUIVI_MESSAGE,abrev=ABREV,risk=RISK.pattern,protege=PROTEGE.pattern,
+               motifs=MOTIFS,langue=LANGUE.pattern,suivi=SUIVI_COURANT.pattern,avisSuivi=SUIVI_MESSAGE,abrev=ABREV,risk=RISK.pattern,protege=PROTEGE.pattern,
                pref=PREFERENCE.pattern,absent=NON_PASSE.pattern,word=pieces,finDocument=section)
     ui=read('static/plume.js')
     ui=ui[:ui.index('async function post(')]+ui[ui.index('function modal('):]
@@ -48,7 +48,7 @@ def assemble(target,offline=False):
         (target/'Essayer-Plume.html').write_text(html,encoding="utf-8")
         return
     ia=dict(cabinet=CABINET,sort=[CONSIGNES+DIRECTIVES[False],CONSIGNES+DIRECTIVES[True]],schemas=[TRI_SEANCES,TRI],
-            revision=REVISION,write={k:STYLE+consigne(k) for k in GUIDES},audit=AUDIT,verif=VERIF,plan=plan)
+            revision=REVISION,reformulation=REFORMULATION,write={k:STYLE+consigne(k) for k in GUIDES},audit=AUDIT,verif=VERIF,plan=plan)
     worker='const HTML='+js(html)+', SCRIPT='+js(script)+', IA='+js(ia)+'\n'+read('web/serveur.js')
     (target/'index.js').write_text(worker,encoding="utf-8")
 if __name__=="__main__":

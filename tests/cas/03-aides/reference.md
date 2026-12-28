@@ -12,15 +12,11 @@ Un suivi orthophonique est en cours.
 
 ### Développement psychomoteur
 
-Les parents situent la marche autonome vers 19 mois.
+Les parents situent la marche autonome vers 19 mois. Le père situe les premiers mots vers 2 ans.
 
 ### Maîtrise sphinctérienne
 
 L’acquisition de la propreté nocturne est en cours.
-
-### Langage
-
-Le père situe les premiers mots vers 2 ans.
 
 ## Observations transversales au cours du bilan
 

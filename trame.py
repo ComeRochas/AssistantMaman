@@ -35,9 +35,8 @@ naissance | Grossesse et naissance | Grossesse, terme, accouchement et période 
 sante | Santé générale | Antécédents et santé rapportés, sans diagnostic nouveau. | sante|otite|bronchio|hospitalis|rgo\b|rhinopharyng|anteced
 alimentation | Alimentation | Tétées, diversification, textures et repas. | repas|aliment|allait|mange|biberon|diversif|tetee
 sommeil | Sommeil | Endormissement, réveils et rythme de sommeil. | sommei|endorm|s.endort|reveils?|nuits?\b|sieste|coucher
-developpement | Développement psychomoteur | Acquisitions motrices racontées, âges, déplacements précoces, vélo. | acquisition.*marche|a marche|marche (?:autonome |seul[e]? )?(?:a |vers )?\d+ ?(?:m\b|mois|an)|marche .{0,30}(?:vers |a )\d+ mois|debut.*marche|premiers pas|retournement|petit[e]? .*ramp|velo|(?:quatre|4) pattes (?:a |vers |des )?\d+ *(?:m\b|mois|an)
+developpement | Développement psychomoteur | Acquisitions motrices et langagières rapportées, premiers mots, premières phrases, âges, déplacements précoces, vélo. | premiers? mots?\b|premieres? phrases?\b|a parle (?:a|vers|tard|tot)|babill|acquisition.*marche|a marche|marche (?:autonome |seul[e]? )?(?:a |vers )?\d+ ?(?:m\b|mois|an)|marche .{0,30}(?:vers |a )\d+ mois|debut.*marche|premiers pas|retournement|petit[e]? .*ramp|velo|(?:quatre|4) pattes (?:a |vers |des )?\d+ *(?:m\b|mois|an)
 proprete | Maîtrise sphinctérienne | Propreté, continence, besoin d’aide aux toilettes. | proprete|continence|sphinct|toilett|accident.*(?:nuit|jour|urin)|encopre|enures
-langage | Langage | Histoire des premiers mots et phrases. | langage|premiers mots|premieres phrases|a parle
 sensoriel | Particularités sensorielles au quotidien | Réactions sensorielles décrites par l’entourage. | sensori|bruits?|odeurs?|etiquettes?|toler.*texture|sensib.*(?:son|touch|lumiere)
 garde | Mode de garde | Crèche, assistante maternelle, séparations précoces. | creche|nounou|assistante maternelle|mode de garde
 ecole | Scolarité | Adaptation scolaire, apprentissages et remarques de l’enseignant. | ecole|scolari|enseignant|maitresse|en classe|apprentissages|instit\b
@@ -103,7 +102,7 @@ groupe("Régulation tonico-émotionnelle", "Régulation émotionnelle", r"""
 regulation | Régulation tonico-émotionnelle | Émotions et stratégies corporelles observées en séance, hors récit parental. | tonico.emotion|en seance.*(?:apaise|colere|emotion)|apaisement en seance
 """)
 groupe("Relation et communication", "Communication", r"""
-communication | Relation et communication | Modalités d’échange, pointage et langage observés et spécifiquement évalués. | pointage|communication|langage (?:expressif|receptif)|attention conjointe
+communication | Relation et communication | Modalités d’échange, pointage et langage observés et spécifiquement évalués. | pointage|communication|langage|attention conjointe
 """)
 groupe("Fonctions exécutives et attentionnelles", "Attention", r"""
 attention | Attention et fonctions exécutives | Épreuve dédiée d’attention, d’inhibition, de flexibilité ou de planification. | attention (?:auditive|selective|visuelle|soutenue)|inhibition|flexibilite mentale|fonctions? executiv
