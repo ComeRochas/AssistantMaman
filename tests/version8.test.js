@@ -29,7 +29,7 @@ function dossier(){
   synchroniserFin(s,items)
   return s
 }
-const ana=()=>({reperes:[{texte:'L’engagement est maintenu.',nature:'Ressource',sources:['passation']}],besoins:[{texte:'Confort du geste.',sources:['ecole']}],themes:['graphisme','praxies','confiance'],vigilances:['Alerte privée fictive']})
+const ana=()=>({version:2,fonctionnement:[],echos:[],contrastes:[],hypotheses:[],interactions:[],fils:[],reperes:[{texte:'L’engagement est maintenu.',nature:'Observation',categorie:'Ressource',sources:['passation']}],besoins:[{texte:'Confort du geste.',sources:['ecole']}],themes:['graphisme','praxies','confiance'],vigilances:['Alerte privée fictive']})
 const synth=()=>({paragraphes:[{texte:'Élodie persévère dans les activités.',sources:['passation']},{texte:'Sa famille rapporte une lenteur du geste.',sources:['ecole']}],vigilances:[]})
 const projet=()=>({axes:[{texte:'Favoriser le confort du geste.',sources:['ecole'],besoin:1}],vigilances:[]})
 const data=(s,k)=>donneesFin(s,items,k,contrat)
@@ -64,7 +64,7 @@ test('Les deux consignes sont indépendantes y compris lorsque l’une ou les de
   for(const ca of ['','Synthèse seulement'])for(const cb of ['','Projet seulement']){
     const s=dossier();s.fin.synthese=ca;s.fin.projet=cb;synchroniserFin(s,items);preparer(s)
     const a=JSON.parse(req(s,'synthese').input)
-    assert.equal(a.consigne,ca);assert.equal(a.exemples_de_style.length,2)
+    assert.equal(a.consigne,ca);assert.equal(a.exemples_de_style.length,3)
     assert.doesNotMatch(JSON.stringify(a),/Projet seulement|synthese_validee/)
     assert.throws(()=>req(s,'projet'))
     s.draft.synthese.text='Synthèse corrigée par la praticienne.';s.draft.synthese.checked=true
@@ -128,14 +128,14 @@ test('Les rubriques absentes et les liens fictifs entre axes et besoins sont ref
   assert.throws(()=>construireTexteFin(p,{axes:[],vigilances:['Bilan insuffisant']}),/insuffisant/)
   assert.equal(s.draft.projet.text,ancien)
 })
-test('Six exemples côté serveur, deux extraits ciblés par rédaction, aucun dans la fiche ni dans le code navigateur',()=>{
+test('Six exemples côté serveur, trois synthèses ou deux projets, aucun dans la fiche ni dans le code navigateur',()=>{
   const s=complet()
   assert.equal(worker.IA.fin.exemples.length,6)
   for(const ex of worker.IA.fin.exemples)assert.ok(!worker.SCRIPT.includes(ex.synthese))
   const a=JSON.parse(req(s,'synthese').input).exemples_de_style
   s.fin.analyse.themes=['relation','developpement']
   const b=JSON.parse(req(s,'synthese').input).exemples_de_style
-  assert.notDeepEqual(a,b);assert.equal(new Set(b).size,2)
+  assert.notDeepEqual(a,b);assert.equal(new Set(b).size,3)
   assert.ok(!req(s,'analyse').input.includes('exemples_de_style'))
 })
 test('Page 4, sauvegarde réouverte et exclusion des consignes et de l’analyse des documents',async()=>{

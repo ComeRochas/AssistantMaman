@@ -228,7 +228,6 @@ dialog .topline .icon{border:none}
 .lecture .document textarea{width:100%;max-width:100%;transition:none;overflow-wrap:anywhere}
 .lecture .document .paragraph{scroll-margin-top:135px}
 .document .definition,#paper .groupe .definition{font-family:Calibri,Carlito,Arial,sans-serif;font-style:italic;line-height:1.35;color:#344743;margin:0 0 12px}
-.document [id^="s-retenir_"] .grow{font-weight:bold}
 .cabinet{font:normal 11pt/1.5 Calibri,Carlito,sans-serif;white-space:normal;text-align:left;color:#202b28;margin:0 0 24pt}
 .cabinet>div>span{display:inline-block;width:38%;float:right}
 .cabinet>div::after{content:'';display:block;clear:both}

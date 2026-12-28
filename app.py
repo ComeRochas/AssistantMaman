@@ -9,7 +9,8 @@ import threading
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from conclusions import conclure, THEMES, NATURES
+from style import PERSONNALISE
+from conclusions import conclure, CONTRAT, contrat_public
 from classement import classer, decouper, preparer
 from openai_api import Erreur, options
 from redaction import rediger, contenu, verifier_origine, pour_redaction
@@ -56,7 +57,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/config":
             conf = options()
             return self.send(dict(plan=PLAN, sources=SOURCES, token=TOKEN, cabinet=CABINET,
-                                  ready=bool(conf.pop("key")), models=conf, fiche=dict(themes=THEMES,natures=NATURES)))
+                                  ready=bool(conf.pop("key")), models=conf, personnalise=PERSONNALISE and CONTRAT["personnalise"], fiche=contrat_public()))
         if self.path in MIME:
             file = STATIC / (self.path[1:] or "index.html")
             return self.send(file.read_bytes(), MIME[self.path] + "; charset=utf-8")

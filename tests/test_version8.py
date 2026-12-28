@@ -10,7 +10,7 @@ class BilanFinal(unittest.TestCase):
         self.p = dict(task="analyse",confirmed=True,relu=True,sujet={"prenom":"Nina","age":"7 ans","nom":"Caché"},
                       bilan=[dict(id="ecole",texte="Les apprentissages sont aisés.",brut="ignoré")],
                       ancienne="jamais transmis",blocks=["texte privé"])
-        self.a = dict(reperes=[dict(texte="Apprentissages aisés.",sources=["ecole"],nature="Ressource")],
+        self.a = dict(fonctionnement=[],contrastes=[],echos=[],interactions=[],hypotheses=[],fils=[],reperes=[dict(categorie="Ressource",texte="Apprentissages aisés.",sources=["ecole"],nature="Observation")],
                       besoins=[dict(texte="Besoin cité",sources=["ecole"])],themes=["attention"],vigilances=[])
 
     def test_analyse_fondee_sur_le_seul_texte(self):
@@ -30,7 +30,7 @@ class BilanFinal(unittest.TestCase):
             t,c,d,s=preparer_fin(p)
             self.assertEqual(d["consigne"],consigne)
             self.assertNotIn("version de travail",str(d))
-            self.assertEqual(len(d["exemples_de_style"]),2)
+            self.assertEqual(len(d["exemples_de_style"]),3)
             p.update(task="projet",validee=True,suivi="discuter",synthese="version revue")
             appels=[]
             conclure(p,lambda *args:appels.append(copy.deepcopy(args)))
@@ -53,7 +53,7 @@ class BilanFinal(unittest.TestCase):
     def test_exemples_distincts(self):
         self.assertEqual(len(EXEMPLES),6)
         for k in ("synthese","projet"):
-            self.assertEqual(len(set(selection(["confiance"],k))),2)
+            self.assertEqual(len(set(selection(["confiance"],k))),3 if k=="synthese" else 2)
             self.assertNotEqual(selection(["posture"],k),selection(["developpement"],k))
 
     def test_prenom_du_classement(self):

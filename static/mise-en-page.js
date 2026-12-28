@@ -54,13 +54,11 @@ export function lignesModele(i,textes,plan,cabinet,cadre={}){
         anamnese=true
         rubrique(nom(r),lignes(k));continue
       }
-      const retenir=k.startsWith('retenir_')
-      if(retenir)ligne('retenir','Ce que l’on retient :')
-      else if(g.items.length>1&&!(k==='orientations'&&!lignes('projet').length)&&!['entretien','passation','espace','temps','rythme','projet'].includes(k)){
+      if(g.items.length>1&&!(k==='orientations'&&!lignes('projet').length)&&!['entretien','passation','espace','temps','rythme','projet'].includes(k)){
         const d=modeleWord.defs[k]||''
         ligne('definition',modeleWord.titres[k]||r.label.toUpperCase(),d?' : '+d:'')
       }
-      for(const v of lignes(k))ligne(retenir?'fort':k==='projet'&&/^[•-] /.test(v)?'tiret':'texte',v)
+      for(const v of lignes(k))ligne(k==='projet'&&/^[•-] /.test(v)?'tiret':'texte',v)
     }
   }
   ligne('merci',modeleWord.fin)

@@ -20,8 +20,8 @@ class Version7(unittest.TestCase):
     def simuler(self, version, autre=None):
         def client(tache, consigne, payload, schema):
             self.appels.append((tache, consigne, copy.deepcopy(payload), schema))
-            if tache == "audit":
-                return {"ecarts": []}
+            if tache == "style":
+                return {"phrases":payload["phrases"]}
             self.assertEqual(tache, "write")
             reponse = dict(phrases=[dict(texte=version, ids=self.ids)])
             if autre is not None:
@@ -40,7 +40,7 @@ class Version7(unittest.TestCase):
         autre = "Les apprentissages de Élodie sont faciles et sa mémoire est très bonne."
         resultat = rediger("ecole", self.notes, self.prive, ia=True, actuel=self.actuel,
                            client=self.simuler(self.actuel, autre))
-        self.assertEqual([x[0] for x in self.appels], ["write", "audit"])
+        self.assertEqual([x[0] for x in self.appels], ["write", "style"])
         (_, consigne, demande, schema), (_, _, controle, _) = self.appels
         self.assertIn("MODE REFORMULATION", consigne)
         self.assertIn("alternative", schema["properties"])

@@ -4,11 +4,11 @@ import base64, json, re, sys, io, zipfile
 WEB=Path(__file__).resolve().parent
 BASE=WEB.parent
 sys.path.insert(0,str(BASE))
-from conclusions import CONTRAT
+from conclusions import CONTRAT, contrat_public
 from trame import PLAN, INDICES, RUBRIQUES, SOURCES, MANUEL
-from classement import SUIVI_COURANT, SUIVI_MESSAGE, CONSIGNES, DIRECTIVES, TRI, TRI_SEANCES, MOTIFS, LANGUE, PRIORITES, RISK, PROTEGE, PREFERENCE, NON_PASSE
-from redaction import STYLE, AUDIT, VERIF, ABREV
-from style import GUIDES, consigne, REVISION, REFORMULATION
+from classement import REFLEXES, SUIVI_COURANT, SUIVI_MESSAGE, CONSIGNES, DIRECTIVES, TRI, TRI_SEANCES, MOTIFS, LANGUE, PRIORITES, RISK, PROTEGE, PREFERENCE, NON_PASSE
+from redaction import STYLE, MARQUEURS, ABREV
+from style import EXEMPLES_STYLE, RETOUCHE, PERSONNALISE, GUIDES, consigne, REVISION, REFORMULATION
 from word import docx, CABINET, patrons
 from vigilance import MOTIFS_SEMANTIQUES
 def js(v):
@@ -25,10 +25,11 @@ def assemble(target,offline=False):
     sect,reste=fin.split('</w:sectPr>',1)
     pieces["word/document.xml"]=avant.split('<w:body>',1)[0]+'<w:body>PLUMEBODY'+reste.split('</w:p>',1)[1]
     section='<w:sectPr>'+sect+'</w:sectPr>'
-    plan=dict(plan=PLAN,sources=SOURCES,web=True,offline=offline,ready=False,models=dict(sort="gpt-6.3-astra",write="gpt-6.2-sol",audit="gpt-6.2-sol",analyse="gpt-6.3-astra",synthese="gpt-6.3-astra",projet="gpt-6.3-astra"))
+    plan=dict(plan=PLAN,sources=SOURCES,web=True,offline=offline,ready=False,models=dict(sort="gpt-6.3-astra",write="gpt-6.2-sol",style="gpt-6.2-sol",analyse="gpt-6.3-astra",synthese="gpt-6.3-astra",projet="gpt-6.3-astra"))
+    plan["personnalise"]=PERSONNALISE and CONTRAT["personnalise"]
     if offline: plan["cabinet"]=CABINET
-    plan["fiche"]=dict(themes=CONTRAT["themes"],natures=CONTRAT["natures"])
-    rules=dict(patrons=patrons(),vigilance=MOTIFS_SEMANTIQUES,indices={k:v.pattern for k,v in INDICES.items()},priorites=PRIORITES,
+    plan["fiche"]=contrat_public()
+    rules=dict(marqueurs=MARQUEURS,reflexes=REFLEXES.pattern,patrons=patrons(),vigilance=MOTIFS_SEMANTIQUES,indices={k:v.pattern for k,v in INDICES.items()},priorites=PRIORITES,
                motifs=MOTIFS,langue=LANGUE.pattern,suivi=SUIVI_COURANT.pattern,avisSuivi=SUIVI_MESSAGE,abrev=ABREV,risk=RISK.pattern,protege=PROTEGE.pattern,
                pref=PREFERENCE.pattern,absent=NON_PASSE.pattern,word=pieces,finDocument=section)
     ui=read('static/plume.js')
@@ -50,7 +51,7 @@ def assemble(target,offline=False):
         (target/'Essayer-Plume.html').write_text(html,encoding="utf-8")
         return
     ia=dict(fin=CONTRAT,cabinet=CABINET,sort=[CONSIGNES+DIRECTIVES[False],CONSIGNES+DIRECTIVES[True]],schemas=[TRI_SEANCES,TRI],
-            revision=REVISION,reformulation=REFORMULATION,write={k:STYLE+consigne(k) for k in GUIDES},audit=AUDIT,verif=VERIF,plan=plan)
+            revision=REVISION,reformulation=REFORMULATION,write={k:STYLE+consigne(k) for k in GUIDES},styles=EXEMPLES_STYLE,retouche={k:RETOUCHE+consigne(k) for k in GUIDES},plan=plan)
     worker='const HTML='+js(html)+', SCRIPT='+js(script)+', IA='+js(ia)+'\n'+read('static/final.js').replace('export ', '')+'\n'+read('web/serveur.js')
     (target/'index.js').write_text(worker,encoding="utf-8")
 if __name__=="__main__":

@@ -1,4 +1,4 @@
-PLUME 8  •  Bilans psychomoteurs
+PLUME 9  •  Bilans psychomoteurs
 
 UTILISATION SUR LE SITE PRIVÉ
 
@@ -9,7 +9,7 @@ se vérifie à part. L’exemple et les fichiers .plume rouverts démarrent en m
 
 Renseignez le prénom avant de classer. Si vous le souhaitez, indiquez
 « Elle » ou « Il » dans Pronom et accord. Après confirmation, OpenAI reçoit
-le prénom dès le classement et lors de la rédaction, de la seconde lecture
+le prénom dès le classement et lors de la rédaction, de l’harmonisation
 et du bilan final. Le masquage du nom et des autres informations reste
 partiel. Vérifiez le texte de chaque aperçu avant de confirmer.
 
@@ -29,13 +29,15 @@ Dans Classement, cliquez sur « Ajouter une observation » et choisissez un
 paragraphe dans Anamnèse. Tapez directement dans une fiche pour la corriger.
 Les ajouts et corrections d’anamnèse se retrouvent aussi dans Notes.
 Les suggestions indiquent la partie et le paragraphe. Vous retrouverez
-Organisation posturale dans Motricité globale.
+Organisation posturale dans Motricité globale. On y retrouve aussi les
+observations des réflexes archaïques. Les anciennes conclusions intermédiaires
+restent consultables dans Notes, hors du bilan.
 
 Après avoir collé un texte avec titres, cliquez sur Classer mes notes
 et cochez « Reprendre les titres du document ». Vérifiez le classement.
 « Conserver le texte » garde les formulations et ne coûte rien.
 « Réviser avec l’IA » demande une révision légère sur le site configuré.
-Les paragraphes déjà créés restent disponibles. Utilisez Reformuler pour
+Les onglets donnent accès aux étapes disponibles. Utilisez Reformuler pour
 en reprendre un seul. Exporter en PDF donne un brouillon non signé tant
 que toutes les rubriques ne sont pas marquées relues. La page des principes
 est automatiquement ajoutée à la fin. Vérifiez que ses treize épreuves
@@ -68,11 +70,24 @@ RELECTURE ET HISTORIQUE
 
 Dans Bilan, pincez le document à deux doigts ou utilisez − et +.
 Cliquez sur le pourcentage pour revenir à 100 %. Reformuler utilise le
-texte affiché et les observations validées de toute la rubrique, y compris pour « Ce que l’on retient ».
+texte affiché et les observations validées de toute la rubrique.
 Vous pouvez annuler l’attente ou conserver votre texte après comparaison.
 Si les deux propositions reprennent le même texte, Plume vous avertit.
 Ajoutez les faits nouveaux dans Classement pour que le modèle puisse les
 reprendre. Le bouton Restaurer permet de revenir à la version précédente.
+
+Dans Réglages, « Harmoniser le style après rédaction » ajoute un appel
+par rubrique. Il sert à rapprocher la formulation de deux exemples de la
+même rubrique. Vous pouvez comparer avec la première rédaction dans
+« Avant harmonisation ». Vérifiez toujours les faits et les nuances.
+
+Après une reprise, utilisez les onglets pour consulter les étapes sans
+frais. Les boutons de génération relancent le calcul. Depuis Classement,
+« Valider et rédiger à nouveau » remplace aussi les paragraphes corrigés
+à la main qui disposent d’observations. « Restaurer » récupère le texte
+précédent de la rubrique. Vérifiez le mode OpenAI avant de poursuivre.
+Le bouton de génération de la synthèse relit le bilan courant. Si une
+synthèse existe, vous pourrez comparer les deux avant de choisir.
 
 Historique, en haut de la page, donne accès aux dix dernières versions.
 Choisissez le prénom, l’étape et l’heure. Les textes sont actualisés

@@ -177,3 +177,63 @@ export function migrerLangage(s){
   if(anciens.some(x=>x.prev))d.prev=fusionner(anciens.map(x=>x.prev||x))
   s.draft.developpement=d
 }
+
+// Les anciens textes de synthèse par domaine restent consultables hors du rapport.
+export function migrerPlan9(s){
+  if(!s?.draft||!Array.isArray(s.rows))return
+  const retire=k=>/^retenir_(tonus|corps|global|fin|espace|temps)$/.test(k)
+  const archives=new Set([s.archivesPlan].filter(Boolean))
+  const conserver=t=>{if(typeof t==='string'&&t.trim())archives.add(t)}
+  for(const stockage of [s.draft,s.archives]){
+    if(!stockage)continue
+    for(const k of Object.keys(stockage))if(retire(k)){
+      const d=stockage[k]
+      conserver(typeof d==='string'?d:d?.text);conserver(d?.prev?.text)
+      delete stockage[k]
+    }
+  }
+  const anciens=['posture','reflexes'].map(k=>({d:s.draft[k],fs:s.rows.filter(r=>r?.section===k)}))
+  s.rows=s.rows.filter(r=>{
+    if(!r)return true
+    if(retire(r.section)||(r.section==='revoir'&&retire(r.suggested))){conserver(r.text);return false}
+    for(const k of ['section','suggested','originalSection']){
+      if(r[k]==='reflexes')r[k]='posture'
+      if(retire(r[k]))r[k]='revoir'
+    }
+    return true
+  })
+  if(s.archives?.reflexes){conserver(s.archives.reflexes);delete s.archives.reflexes}
+  if(anciens[1].fs.length||anciens[1].d){
+    const actuels=anciens.filter(({d})=>d)
+    delete s.draft.reflexes
+    const texte=actuels.map(({d})=>d.text).filter(Boolean).join('\n\n')
+    const fs=s.rows.filter(r=>r.section==='posture')
+    if(actuels.length&&anciens.every(({d,fs})=>d?!d.error&&d.fingerprint===empreinte(fs):!fs.length)){
+      const fusionner=versions=>({text:versions.map(d=>d.text).filter(Boolean).join('\n\n'),checked:false,
+        edited:true,mode:'manuel',phrases:[],fingerprint:empreinte(fs),warnings:['Les observations de posture et les réflexes ont été réunis. Relisez le texte.']})
+      s.draft.posture=fusionner(actuels.map(({d})=>d))
+      if(actuels.some(({d})=>d.prev))s.draft.posture.prev=fusionner(actuels.map(({d})=>d.prev||d))
+    }else if(actuels.length){
+      conserver(texte)
+      delete s.draft.posture
+    }
+  }
+  if(archives.size)s.archivesPlan=[...archives].join('\n\n')
+  // Les fiches de l’ancienne génération ne doivent pas être réutilisées comme analyse intégrative.
+  if(s.fin?.analyse&&s.fin.analyse.version!==2)delete s.fin.analyse
+}
+
+export function rubriquesARediger(s,items,recalcul){
+  return Object.keys(items).filter(id=>s.rows.some(r=>r.section===id)&&(!s.draft[id]||recalcul&&!items[id].manual))
+}
+export function remplacerBrouillon(s,k,suite){
+  const precedent=s.draft[k]
+  if(precedent){
+    if(suite.error){
+      s.draft[k]={...precedent,checked:false,error:suite.error}
+      return
+    }
+    suite.prev={...precedent,prev:null}
+  }
+  s.draft[k]=suite
+}

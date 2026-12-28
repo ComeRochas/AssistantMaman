@@ -10,7 +10,11 @@ Application de préparation et de relecture de bilans psychomoteurs. Le dépôt 
 | Ordinateur avec API | Lanceur Mac ou Windows | Même interface, rédaction par modèle et vérifications complémentaires en Python, clé de session facultative. |
 | Site privé | URL délivrée au propriétaire | Traitement dans l’onglet en mode local. Relais API activable avec un secret serveur et authentification. |
 
-## Version 8
+## Version 9
+
+Après avoir ouvert une version de l’**Historique**, utilisez les onglets pour consulter les étapes disponibles sans appel au modèle. Pour produire une nouvelle version, passez par le bouton de l’étape. Depuis **Classement**, **Valider et rédiger à nouveau** reprend les observations validées, y compris pour les rubriques corrigées à la main. Le bouton **Restaurer** récupère le paragraphe précédent. Les textes libres sans observations restent disponibles. La réouverture d’un fichier chiffré démarre en mode local. Vérifiez le mode avant toute nouvelle rédaction.
+
+L’option **Harmoniser le style après rédaction**, dans **Réglages**, autorise une deuxième passe par rubrique. Elle propose une retouche légère en s’appuyant sur les deux mêmes exemples que la première passe. Désactivez-la pour économiser un appel par rubrique. Les deux exemples restent disponibles dès la première rédaction.
 
 Après relecture de toutes les rubriques, **Bilan** propose deux consignes facultatives et une indication de suivi. Choisir **Générer la synthèse** pour ouvrir **4 · Bilan final**. Consulter l’analyse dépliable, corriger la synthèse et la valider avant de générer le projet. Si le suivi est **Non indiqué**, le projet est omis. Les deux textes restent modifiables. L’analyse et les consignes restent hors du compte rendu.
 
@@ -18,16 +22,16 @@ Consulter [le guide du bilan final](docs/Bilan-final.md) pour les appels, les mo
 
 **Classement → Toutes** suit l’ordre des extraits de l’entretien, puis celui des observations de séance. Chaque fiche porte sa destination ou son statut. **Classées** suit le plan du bilan. Les acquisitions langagières rapportées rejoignent **Anamnèse → Développement psychomoteur**.
 
-Dans **Notes**, renseignez **Pronom et accord** si vous souhaitez préciser « elle » ou « il ». Après confirmation de l’aperçu, le prénom est transmis dès le classement ainsi que pendant la rédaction, la seconde lecture et le bilan final.
+Dans **Notes**, renseignez **Pronom et accord** si vous souhaitez préciser « elle » ou « il ». Après confirmation de l’aperçu, le prénom est transmis dès le classement ainsi que pendant la rédaction, l’harmonisation et le bilan final.
 
 Consultez [les appels et consignes de rédaction](docs/Redaction.md) pour le détail des entrées, des exemples, des réponses et de la reformulation.
 
 
-Renseignez le prénom dans **Notes** pour pouvoir classer. Le cabinet et la signature sont intégrés dans la version personnalisée. La branche publique fonctionne sans coordonnées. Les fichiers `cabinet.json`, `exemples_prives.json`, `Essayer-Plume.html` reconstruit avec les coordonnées et le paquet serveur personnalisé sont à conserver dans un espace privé.
+Renseignez le prénom dans **Notes** pour pouvoir classer. Le cabinet et la signature sont intégrés dans la version personnalisée. La branche publique fonctionne sans coordonnées. Les fichiers `cabinet.json`, `exemples_prives.json`, `styles_prives.json`, `Essayer-Plume.html` reconstruit avec les coordonnées et le paquet serveur personnalisé sont à conserver dans un espace privé.
 
 Dans **Bilan**, pincez le document ou utilisez **−** et **+** pour changer l’échelle de 45 à 150 %. Un clic sur le pourcentage rétablit 100 %. Le zoom n’affecte pas le fichier exporté. **Reformuler** utilise le texte affiché et toutes les observations validées de la rubrique. La première proposition qui recopie le texte ou n’en change que la ponctuation est écartée. Si les deux propositions sont des copies, Plume prévient la praticienne et conserve sa version. Comparez les deux versions avant de confirmer. L’annulation, une erreur réseau ou un délai dépassant deux minutes laissent la version actuelle en place. L’annulation de l’attente ne garantit pas l’arrêt de la facturation d’une requête déjà transmise.
 
-Les six rubriques **Ce que l’on retient** peuvent être reformulées à partir de conclusions déjà indiquées. Pour en ajouter une, cliquez sur **Ajouter une rubrique**, choisissez la partie puis **Ce que l’on retient** et entrez le constat. La consigne privilégie le prénom et les formulations directes.
+Le plan compte 51 rubriques. Les observations des réflexes archaïques sont réunies avec **Motricité globale → Organisation posturale**. Les anciennes conclusions intermédiaires sont retirées du document. Leur texte est consultable dans **Notes → Textes des anciennes rubriques** après migration.
 
 ### Reprendre un bilan
 
@@ -79,8 +83,8 @@ Aucune installation pip ou npm pour l’application. Le bouton **Dicter** utilis
 
 - **Notes.** Cliquer sur « Essayer un exemple ». Le mode local est activé pour ce dossier. La zone Anamnèse est indépendante des notes libres, de Séance 1 et de Séance 2. L’onglet Trame impose une validation de chaque extrait. Les zones d’identité sont séparées des observations. Le prénom est obligatoire. Compléter le nom si nécessaire pour faciliter le masquage dans les extraits.
 - **Classement.** Examiner les lignes à vérifier. La mention interrogative de l’exemple peut être écartée. Utiliser le menu pour déplacer une observation et le bouton en forme d’œil pour retrouver l’original. Pour une note composite, placer le curseur à la séparation dans la fenêtre « Scinder », puis attribuer les deux extraits. Les données écartées restent consultables et récupérables.
-- **Bilan.** « Valider et rédiger » remplit les nouvelles rubriques. La version locale développe quelques abréviations et conserve l’essentiel du texte brut. L’option OpenAI produit une proposition rédigée. Utiliser les réglages pour l’activer si une clé est présente. Pour un dossier commencé hors ligne, l’étape Classement permet de relancer le tri avec OpenAI. Pour un paragraphe déjà créé, « Reformuler » compare les deux versions avant remplacement.
-- **Compléter.** « Ajouter une rubrique » permet d’insérer du texte libre dans l’ordre prévu. Pour une nouvelle rédaction avec le modèle, ajouter les observations dans le classement. Les réflexes et orientations restent rédigés par la praticienne. Vérifiez que la liste fixe des épreuves convient au dossier avant transmission.
+- **Bilan.** « Valider et rédiger » remplit les nouvelles rubriques ou relance la rédaction après une reprise. La version locale développe quelques abréviations et conserve l’essentiel du texte brut. L’option OpenAI produit une proposition rédigée. Utiliser les réglages pour l’activer si une clé est présente. Pour un dossier commencé hors ligne, l’étape Classement permet de relancer le tri avec OpenAI. Pour un paragraphe déjà créé, « Reformuler » compare les deux versions avant remplacement.
+- **Compléter.** « Ajouter une rubrique » permet d’insérer du texte libre dans l’ordre prévu. Pour une nouvelle rédaction avec le modèle, ajouter les observations dans le classement. Les orientations restent rédigées par la praticienne. Les réflexes rejoignent les observations posturales. Vérifiez que la liste fixe des épreuves convient au dossier avant transmission.
 - **Relire.** Déplier les sources de chaque paragraphe. Après modification manuelle, la liste des observations du paragraphe remplace les anciennes correspondances phrase par phrase. Revenir au classement est possible. Si les faits changent, l’ancienne rédaction reste à comparer. Si la dernière observation est retirée, vider le paragraphe restant ou décider explicitement de le conserver. Un texte vide relu est omis à l’export.
 - **Bilan final.** Une fois le bilan relu, préciser l’indication de suivi. Vérifier et valider la synthèse puis, si nécessaire, le projet de soin. La version hors ligne permet de les rédiger à la main.
 - **Exporter.** Chaque rubrique doit être marquée relue pour la version finale. Les alertes sont des points de vigilance. Une intervention manuelle reste nécessaire. Le fichier Word est modifiable et l’impression permet de créer un PDF via le navigateur. Vérifier les en-têtes ajoutés par le navigateur lors de l’impression. Vérifier l’identité, la liste des tests, les bilans antérieurs, le motif, la cohérence de la synthèse, le projet de soin éventuel et la signature avant transmission.
@@ -92,7 +96,7 @@ Le service Python écoute uniquement sur 127.0.0.1. Il ne dispose ni d’un syst
 
 Pour essayer l’IA, utiliser des informations fictives. Avant tout dossier réel, examiner les obligations du cabinet, le traitement des données de santé de mineurs, les destinataires, les contrats, les transferts, l’hébergement et la conservation. Le caractère local de l’interface et le masquage ne suffisent pas à établir la conformité. Plume ne pose pas de diagnostic, n’étalonne pas d’épreuve et ne décide pas d’un soin.
 
-En mode OpenAI, le classement envoie les extraits de toutes les zones de notes, même les passages de trame et les textes destinés à être écartés. La rédaction transmet les observations validées de la sous-partie, leurs origines et leurs identifiants. La reformulation ajoute le paragraphe affiché. La seconde lecture, activée par défaut, reçoit les sources et la proposition retenue. L’analyse et les rédactions finales utilisent le texte relu du bilan. Le prénom est inclus à toutes ces étapes. Le champ du nom de famille est exclu. Le filtre vise les termes à masquer, le nom de famille, les courriels, les numéros français et les dates numériques complètes. Ce filtre ne détecte pas toutes les variantes, les noms de tiers, les lieux, les adresses ou les indices indirects. Vérifier le texte prévisualisé et retirer les identifiants avant de confirmer. Le paramètre store est désactivé. Les journaux du fournisseur peuvent néanmoins contenir des données. Aucune certification de conformité n’est revendiquée.
+En mode OpenAI, le classement envoie les extraits de toutes les zones de notes, même les passages de trame et les textes destinés à être écartés. La rédaction transmet les observations validées de la sous-partie, leurs origines et leurs identifiants. La reformulation ajoute le paragraphe affiché. L’harmonisation, activée par défaut, reçoit les sources et la proposition retenue. L’analyse et les rédactions finales utilisent le texte relu du bilan. Le prénom est inclus à toutes ces étapes. Le champ du nom de famille est exclu. Le filtre vise les termes à masquer, le nom de famille, les courriels, les numéros français et les dates numériques complètes. Ce filtre ne détecte pas toutes les variantes, les noms de tiers, les lieux, les adresses ou les indices indirects. Vérifier le texte prévisualisé et retirer les identifiants avant de confirmer. Le paramètre store est désactivé. Les journaux du fournisseur peuvent néanmoins contenir des données. Aucune certification de conformité n’est revendiquée.
 
 ## Configuration et appels
 
@@ -102,10 +106,10 @@ Les modèles par défaut sont modifiables dans les variables d’environnement o
 | --- | --- | --- |
 | Classement | gpt-6.3-astra | Délimiter et classer dans le même appel, effort moyen. Un appel pour le bloc parental et un pour les autres sources. Seuls les lots renseignés sont envoyés. |
 | Rédaction | gpt-6.2-sol | Un appel par sous-partie renseignée et non réservée, effort faible. Deux sous-parties au plus en parallèle. |
-| Seconde lecture | gpt-6.2-sol | Appel distinct et facultatif sur les phrases et leurs sources. Les deux appels peuvent commettre la même erreur. |
+| Harmonisation | gpt-6.2-sol | Retouche légère de la proposition, avec les observations validées et deux passages propres à la rubrique. Effort faible. |
 | Bilan final | gpt-6.3-astra | Analyse puis synthèse. Après validation, appel distinct pour le projet éventuel. Effort moyen. |
 
-Le nombre d’appels est indiqué avant confirmation. Réessai unique sur certaines indisponibilités temporaires. Aucun remplacement silencieux d’un modèle indisponible. Pour réduire le coût, il est possible de sélectionner Sol pour le tri via PLUME_TRI et de comparer les scores. La seconde lecture peut également être désactivée. Les mesures des appels réalisés sur données fictives sont détaillées dans [le relevé](tests/mesures-api/RESULTATS.md).
+Le nombre d’appels est indiqué avant confirmation. Réessai unique sur certaines indisponibilités temporaires. Aucun remplacement silencieux d’un modèle indisponible. Pour réduire le coût, il est possible de sélectionner Sol pour le tri via PLUME_TRI et de comparer les scores. L’harmonisation peut également être désactivée. Les mesures des appels réalisés sur données fictives sont détaillées dans [le relevé](tests/mesures-api/RESULTATS.md).
 
 ### Pourquoi une étape de classement séparée
 
@@ -124,7 +128,7 @@ Le Worker est prévu pour un site privé avec authentification ChatGPT. Le relai
 
 ## Tests et sources
 
-Consulter **tests/README.md** pour les commandes, les mesures et leurs dénominateurs. **docs/Plan.md** décrit le périmètre des rubriques. Les 54 profils de style et leurs exemples fictifs sont dans **style.py**.
+Consulter **tests/README.md** pour les commandes, les mesures et leurs dénominateurs. **docs/Plan.md** décrit le périmètre des rubriques. Les 48 profils de style et leurs exemples génériques sont dans **style.py** et **styles_fictifs.json**.
 
 - [Catalogue des modèles OpenAI](https://developers.openai.com/api/docs/models) et [guide de sélection](https://developers.openai.com/api/docs/guides/model-selection)
 - [Sorties structurées](https://developers.openai.com/api/docs/guides/structured-outputs) et [traitement des données par l’API](https://developers.openai.com/api/docs/guides/your-data)

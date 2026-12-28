@@ -12,7 +12,7 @@ Les premiers mots, les premières phrases et l’évolution du langage rapporté
 
 Chaque suggestion mentionne la partie et le paragraphe. **Organisation posturale** figure dans **Motricité globale**. Pour compléter l’anamnèse, choisissez un paragraphe de ce groupe dans **Ajouter une observation**. La saisie est inscrite dans le bloc Anamnèse. Une correction de la fiche y remplace la citation correspondante. Les observations des séances restent exclues des rubriques de l’anamnèse.
 
-La praticienne confirme les conclusions intermédiaires « Ce que l’on retient » avant la reformulation. Chaque conclusion se limite aux extraits validés de son propre groupe.
+Les observations des réflexes archaïques rejoignent **Motricité globale → Organisation posturale**. Une formulation incertaine reste à vérifier. Les anciennes conclusions intermédiaires sont conservées hors document dans Notes. Les onglets permettent une consultation gratuite après reprise. Une nouvelle rédaction reprend chaque rubrique assistée pourvue de sources, même corrigée à la main. Après génération, **Restaurer** redonne accès au paragraphe précédent.
 
 La page fixe de fin est extérieure au plan et aux schémas de sortie. Si un texte collé se termine par une copie complète de l’une des trois versions connues de cette annexe, Plume écarte cette copie du classement. Si le texte diffère, vérifiez les passages conservés afin d’éviter un doublon.
 

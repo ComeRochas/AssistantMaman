@@ -42,7 +42,7 @@ test('Toutes conserve les notes dans chaque source y compris les refus et les do
   assert.equal(parSource(rows)[0].rows[2],rows[3])
 })
 test('Langage rejoint le développement, y compris les anciens titres. Les séances restent distinctes',async()=>{
-  assert.equal(Object.keys(items).length,58)
+  assert.equal(Object.keys(items).length,51)
   assert.equal(items.langage,undefined)
   init([])
   const blocks=['Langage expressif observé en séance.','Premiers mots à 1 an. Premières phrases à 2 ans. Langage tardif.','','','']
@@ -82,12 +82,13 @@ const integrer=(t,reponses)=>{
     assert.equal(url,'/api/ia')
     const p=worker.preparerRequete(JSON.parse(opt.body))
     appels.push({...p,input:JSON.parse(p.input)})
-    return Response.json(reponses.shift())
+    const reponse=reponses.shift()
+    return Response.json(reponse?.ecarts?{phrases:JSON.parse(p.input).phrases}:reponse)
   }
   return appels
 }
 const scolarite=()=>[ligne(1,'apprentissages très satisfaisants','ecole'),ligne(2,'très bonne mémoire','ecole')]
-test('Une seule rédaction avec toutes les notes, un prénom, un pronom, puis un audit séparé',async t=>{
+test('Une seule rédaction avec toutes les notes, un prénom, un pronom, puis une retouche de style',async t=>{
   const rows=scolarite(),s=init([...rows,ligne(3,'Autre donnée.','sommeil')])
   const appels=integrer(t,[{phrases:[{texte:'Les apprentissages de Élodie se déroulent très bien et sa mémoire est très bonne.',ids:['r1','r2']}]},{ecarts:[]}])
   const resultat=await ui.write('ecole',rows)
@@ -96,7 +97,7 @@ test('Une seule rédaction avec toutes les notes, un prénom, un pronom, puis un
   assert.equal(appels[0].input.notes.length,2)
   assert.doesNotMatch(JSON.stringify(appels),/Dumont|Autre donnée/)
   assert.equal(appels[0].text.format.name,'plume_write')
-  assert.equal(appels[1].text.format.name,'plume_audit')
+  assert.equal(appels[1].text.format.name,'plume_style')
   assert.match(appels[0].instructions,/UN paragraphe cohérent/)
   assert.ok(!appels[0].input.texte_actuel)
   assert.match(resultat.text,/d’Élodie/)

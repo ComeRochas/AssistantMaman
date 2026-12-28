@@ -38,10 +38,10 @@ test('Relecture et intégrité des sauvegardes chiffrées, clé locale non expor
   new Uint8Array(cache.contenu)[0]^=1
   await assert.rejects(lireVersion(key,cache))
 })
-test('Les six conclusions intermédiaires sont reformulables. Prénom inséré après la relecture',async t=>{
+test('Les anciens résumés sont retirés. Les rubriques ordinaires sont harmonisables',async t=>{
   const rubriques=ui.config.plan.flatMap(g=>g.items)
   const resumes=rubriques.filter(x=>x.id.startsWith('retenir_'))
-  assert.equal(resumes.length,6)
+  assert.equal(resumes.length,0)
   assert.ok(rubriques.find(r=>r.id==='synthese').manual)
   const original=globalThis.fetch
   t.after(()=>{globalThis.fetch=original})
@@ -51,13 +51,13 @@ test('Les six conclusions intermédiaires sont reformulables. Prénom inséré a
     const p=JSON.parse(opt.body);appels.push(p.task)
     assert.doesNotMatch(opt.body,/Camille|Dubois/)
     assert.equal(p.notes[0].texte,'[SUJET] [PERSONNE] réussit.')
-    if(p.task==='audit'){
+    if(p.task==='style'){
       assert.equal(p.phrases[0].texte,'[SUJET] réussit.')
-      return Response.json({ecarts:[]})
+      return Response.json({phrases:p.phrases})
     }
     return Response.json({phrases:[{texte:'D’après les éléments recueillis, [SUJET] réussit.',ids:['r1']}]})
   }
-  for(const {id:section,manual} of resumes){
+  for(const {id:section,manual} of rubriques.filter(r=>['fond','corps','dynamique','dexterite','espace','temps'].includes(r.id))){
     assert.ok(!manual)
     const p={section,confirmed:true,ai:true,audit:true,private:{name:'Camille',surname:'Dubois'},facts:[{source:5,section,text:'Camille Dubois réussit.',id:'r1'}]}
     const out=await ui.post('write',p)
@@ -65,7 +65,7 @@ test('Les six conclusions intermédiaires sont reformulables. Prénom inséré a
     assert.ok(!out.warnings.some(w=>w.includes('indisponible')))
     assert.equal(out.phrases[0].texte,out.text)
   }
-  assert.deepEqual(appels,Array(6).fill(['write','audit']).flat())
+  assert.deepEqual(appels,Array(6).fill(['write','style']).flat())
 })
 test('Deux reprises dans la même minute restent identifiables',()=>{
   const v={date:Date.now(),page:2,dossier:{identity:{name:'Camille'}}}
@@ -77,7 +77,7 @@ test('Deux reprises dans la même minute restent identifiables',()=>{
 test('Une annulation coupe la requête active et la tentative suivante peut aboutir',async t=>{
   const original=globalThis.fetch, interruption=new AbortController()
   t.after(()=>{globalThis.fetch=original})
-  const params={section:'retenir_espace',confirmed:true,ai:true,private:{name:'Camille'},facts:[{source:5,section:'retenir_espace',text:'Repères acquis.',id:'r1'}]}
+  const params={section:'espace',confirmed:true,ai:true,private:{name:'Camille'},facts:[{source:5,section:'espace',text:'Repères acquis.',id:'r1'}]}
   const recus=[]
   globalThis.fetch=async (url,{signal,body})=>{
     recus.push(JSON.parse(body).task)

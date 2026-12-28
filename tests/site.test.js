@@ -30,7 +30,7 @@ test('aucune clé servie et accès payant conditionné à la connexion et à la 
   assert.equal((await app.fetch(req({...initial,confirmed:false}),fake)).status,422)
 })
 test('le serveur refuse les mélanges, y compris si le navigateur est modifié',async()=>{
-  for(const task of ['sort','write','audit']){
+  for(const task of ['sort','write','style']){
     const p={...initial,task,section:'sommeil'}
     if(task!=='sort')p.notes=[{...initial.notes[0],id:'r9'}]
     assert.equal((await app.fetch(req(p),fake)).status,422)
@@ -75,7 +75,7 @@ test('Le cabinet et le périmètre des versions locales dépendent de la session
     }
   }
 })
-test('La reformulation web emploie la consigne de la conclusion choisie et ne rédige pas la synthèse',async t=>{
+test('La reformulation web emploie la consigne de la rubrique choisie et ne rédige pas la synthèse',async t=>{
   const original=globalThis.fetch
   t.after(()=>{globalThis.fetch=original})
   const appels=[]
@@ -84,12 +84,13 @@ test('La reformulation web emploie la consigne de la conclusion choisie et ne r�
     appels.push(payload)
     return Response.json({status:'completed',output:[{type:'message',content:[{type:'output_text',text:'{"phrases":[{"texte":"[SUJET] réussit.","ids":["r1"]}]}'}]}]})
   }
-  const demande={task:'write',section:'retenir_temps',confirmed:true,notes:[{id:'r1',texte:'[SUJET] réussit.',origine:'Ajout de la praticienne'}]}
+  const demande={task:'write',section:'temps',confirmed:true,notes:[{id:'r1',texte:'[SUJET] réussit.',origine:'Ajout de la praticienne'}]}
   const res=await app.fetch(req(demande),fake)
   assert.equal(res.status,200)
   assert.equal((await res.json()).phrases[0].texte,'[SUJET] réussit.')
-  assert.match(appels[0].instructions,/repères temporels et le rythme/)
-  assert.match(appels[0].instructions,/aucune nouvelle conclusion/)
+  assert.match(appels[0].instructions,/repères effectivement explorés/)
+  assert.equal(JSON.parse(appels[0].input).exemples_de_style.length,2)
+  assert.equal((await app.fetch(req({...demande,section:'retenir_temps'}),fake)).status,422)
   assert.match(appels[0].instructions,/\[SUJET\]/)
   assert.equal(appels[0].store,false)
   assert.equal((await app.fetch(req({...demande,section:'synthese'}),fake)).status,422)

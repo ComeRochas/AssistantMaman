@@ -25,7 +25,7 @@ export const groupesCabinet={
 }
 export function planCabinet(plan){
   const copie=plan.map(g=>({...g,items:g.items.map(r=>({...r}))}))
-  for(const g of copie)g.items=g.items.filter(r=>r.id!=='langage')
+  for(const g of copie)g.items=g.items.filter(r=>r.id!=='langage'&&r.id!=='reflexes'&&!r.id.startsWith('retenir_'))
   const pour=id=>copie.find(g=>g.items.some(r=>r.id===id))
   const mot=pour('dynamique'),pose=pour('posture'),ana=pour('famille')
   // Les anciens plans plaçaient parfois la posture avant le tonus.
@@ -62,11 +62,12 @@ export function analyserBilan(blocks,rubriques){
   const rows=[],meta={defs:{},intro:'',nombre:0}
   const index=new Map()
   const cle=s=>formeCabinet(s).replaceAll(' ','')
-  for(const r of Object.values(rubriques))if(!r.id.startsWith('retenir_'))index.set(cle(r.label),r.id)
+  for(const r of Object.values(rubriques))index.set(cle(r.label),r.id)
   for(const [k,s] of [...Object.entries(groupesCabinet),...Object.entries(nomsCabinet)])index.set(cle(s),k)
   for(const [k,t] of [...Object.entries(modeleWord.groupes),...Object.entries(modeleWord.titres)])index.set(cle(t),k)
   for(const [s,k] of Object.entries(communes))index.set(s,k)
   // Un intertitre de groupe seul ne doit pas créer de contenu ni doubler son sous-titre.
+  for(const titre of ['reflexesarchaiques','reflexesprimitifs','reflexes'])index.set(titre,'posture')
   index.set('langage','developpement')
   index.set('developpementdulangage','developpement')
   index.set('principesdubilanpsychomoteur','noticeImportee')
@@ -79,7 +80,7 @@ export function analyserBilan(blocks,rubriques){
     if(source===4)issue='Trame à confirmer'
     if(/[?]|_{2,}|\.{3}|\b(?:à vérifier|à confirmer|ou non|à compléter|prénom)\b/i.test(brut))issue='Extrait à vérifier'
     if(id==='revoir'&&!issue)issue='Classement à préciser'
-    if(rubriques[id]?.manual||id.startsWith('retenir_'))issue='Texte de la praticienne à confirmer'
+    if(rubriques[id]?.manual)issue='Texte de la praticienne à confirmer'
     const unit=rows.length+1
     rows.push({id:'n'+unit,unit,text:brut,quote:brut,source,issue,role,section:issue?'revoir':id,suggested:id,originalSection:id})
   }
@@ -88,24 +89,13 @@ export function analyserBilan(blocks,rubriques){
     if(!b.trim())return
     const lignes=b.split(/\r?\n/),segs=[]
     let segment={k:null,lines:[]}
-    let recap='revoir'
-    const resumes={fond:'tonus',corps:'corps',posture:'global',dexterite:'fin',espace:'espace',temps:'temps'}
     const fin=()=>{if(segment.lines.length||segment.titre)segs.push(segment)}
     for(const ligne of lignes){
       const t=ligne.trim(),pos=t.indexOf(':'),debut=pos>=0?t.slice(0,pos):t
       const retient=cle(debut)==='cequelonretient'
-      const rubrique=retient?recap:cle(debut)==='anamnese'?'intro':index.get(cle(debut))
-      if(!retient&&rubrique){
-        const g=Object.keys(modeleWord.groupes).find(k=>cle(modeleWord.groupes[k])===cle(debut))
-        if(g)recap=resumes[g]?'retenir_'+resumes[g]:'revoir'
-        else if(rubrique!=='orientation'&&rubrique!=='rythme'){
-          const blocs={tonus:'fond soutien action',corps:'corps dessin puzzle imitation postures gnosies',global:'posture dynamique statique ballon dissociation reflexes',fin:'dexterite oculo graphisme habillage bucco',espace:'espace',temps:'temps'}
-          const d=Object.keys(blocs).find(o=>blocs[o].split(' ').includes(rubrique))
-          recap=d?'retenir_'+d:'revoir'
-        }
-      }
+      const rubrique=retient?'revoir':cle(debut)==='anamnese'?'intro':index.get(cle(debut))
       const majuscules=/^[\p{Lu}]{3}/u.test(t)
-      if(rubrique&&(retient||pos>=0||majuscules||rubrique==='intro'||rubriques[rubrique]?.anamnese)){
+      if(rubrique&&(retient||cle(debut).startsWith('reflexes')||pos>=0||majuscules||rubrique==='intro'||rubriques[rubrique]?.anamnese)){
         fin();segment={k:rubrique,titre:debut.trim(),lines:[],colon:pos>=0}
         if(pos>=0&&t.slice(pos+1).trim())segment.lines.push(ligne.slice(ligne.indexOf(':')+1))
         meta.nombre++

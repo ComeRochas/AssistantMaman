@@ -26,7 +26,7 @@ def options():
     return dict(key=valeur("OPENAI_API_KEY"),
                 sort=valeur("PLUME_TRI", "gpt-6.3-astra"),
                 write=valeur("PLUME_REDACTION", "gpt-6.2-sol"),
-                audit=valeur("PLUME_CONTROLE", "gpt-6.2-sol"),
+                style=valeur("PLUME_STYLE", "gpt-6.2-sol"),
                 **{k:valeur("PLUME_FINAL", "gpt-6.3-astra") for k in ("analyse","synthese","projet")})
 
 

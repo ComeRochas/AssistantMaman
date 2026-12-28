@@ -48,7 +48,7 @@ export function verifierFin(s,items,contrat){
   if(f.analyse){
     try{
       requis(f.analyse.cle===f.cle)
-      f.analyse={cle:f.cle,...validerFiche(f.analyse,new Set(idsCorps(s,items).filter(k=>s.draft[k]?.text.trim())),contrat)}
+      f.analyse={cle:f.cle,...validerFiche(f.analyse,new Set(idsCorps(s,items).filter(k=>s.draft[k]?.text.trim())),contrat,items)}
     }catch{delete f.analyse}
   }
 }
@@ -80,7 +80,7 @@ export function donneesFin(s,items,task,contrat){
     Object.assign(p,{suivi:f.suivi,synthese:filtre(s.draft.synthese.text),validee:true})
   }
   p.consigne=filtre(f[task])
-  if(f.analyse)p.analyse=validerFiche(f.analyse,new Set(bilan.map(r=>r.id)),contrat)
+  if(f.analyse)p.analyse=validerFiche(f.analyse,new Set(bilan.map(r=>r.id)),contrat,items)
   return p
 }
 export function construireTexteFin(p,reponse){

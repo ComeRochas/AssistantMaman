@@ -180,7 +180,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--api",action="store_true",help="Envoie uniquement les cas fictifs à OpenAI. Payant.")
     parser.add_argument("--confirmer",action="store_true",help="Autorise les appels payants.")
-    parser.add_argument("--audit",action="store_true",help="Ajoute une seconde lecture par rubrique.")
+    parser.add_argument("--audit",action="store_true",help="Ajoute une harmonisation du style par rubrique.")
     parser.add_argument("--etape",choices=["tri","redaction","tout"],default="tout")
     parser.add_argument("--cas",choices=[f"{n:02}" for n in range(1,9)],default=None)
     args=parser.parse_args()

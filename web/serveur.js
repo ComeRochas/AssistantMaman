@@ -26,20 +26,20 @@ function preparerRequete(p){
     }
     instructions=IA.sort[+parents];schema=IA.schemas[+parents];input=donnees.map(n=>({...n,
       texte:n.texte.trim().split(/\s+/u).map((w,i)=>(i+1)+':'+w).join(' ')}))
-  }else if(task==='write'||task==='audit'){
+  }else if(task==='write'||task==='style'){
     if(!Object.hasOwn(items,section)||items[section].manual||notes.some(n=>typeof n.id!=='string'||!/^[a-z0-9-]{1,60}$/.test(n.id)||
        (items[section].anamnese&&n.origine!==IA.plan.sources[1])))throw Error()
     const ids=notes.map(n=>n.id)
     if(new Set(ids).size!==ids.length)throw Error()
-    input={rubrique:items[section].label,notes:donnees}
+    input={rubrique:items[section].label,notes:donnees,exemples_de_style:IA.styles[section]}
     if(p.sujet){
       const {prenom,pronom}=p.sujet
       if(prenom!==undefined&&(typeof prenom!=='string'||prenom.length>64||!/^[\p{L}\p{M}]+(?:[- ’'‐‑][\p{L}\p{M}]+)*$/u.test(prenom)))throw Error()
       if(pronom!==undefined&&!['il','elle'].includes(pronom))throw Error()
       if(prenom||pronom)input.sujet={prenom,pronom}
     }
+    const variante=list(obj({texte:{type:'string'},ids:list({type:'string',enum:ids})}))
     if(task==='write'){
-      const variante=list(obj({texte:{type:'string'},ids:list({type:'string',enum:ids})}))
       const reformuler=p.texte_actuel!==undefined
       if(reformuler){
         if(typeof p.texte_actuel!=='string'||!p.texte_actuel.trim()||p.texte_actuel.length>95000)throw Error()
@@ -50,13 +50,13 @@ function preparerRequete(p){
     }else{
       if(!Array.isArray(phrases)||!phrases.length||phrases.some(y=>typeof y.texte!=='string'||!y.ids?.length||!y.ids.every(id=>ids.includes(id))))throw Error()
       input.phrases=phrases.map(({texte,ids})=>({texte,ids}))
-      schema=IA.verif;instructions=IA.audit
+      schema=obj({phrases:variante});instructions=IA.retouche[section]
     }
   }else throw Error()
   return requeteIA(task,instructions,input,schema)
 }
 function requeteIA(task,instructions,input,schema){
-  return {model:IA.plan.models[task],store:false,reasoning:{effort:['write','audit'].includes(task)?'low':'medium'},
+  return {model:IA.plan.models[task],store:false,reasoning:{effort:['write','style'].includes(task)?'low':'medium'},
     instructions,input:JSON.stringify(input),text:{format:{type:'json_schema',name:'plume_'+task,strict:true,schema}}}
 }
 export default {async fetch(req,env){

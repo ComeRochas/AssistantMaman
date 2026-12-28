@@ -150,11 +150,7 @@ export function produirePDF(info,textes,plan,cadre={},brouillon=false){
     chapitre(orientationSeule?'ORIENTATIONS':g.title,definition,avecSousTitre(actifs[0]))
     for(const r of actifs){
       const k=r.id
-      const recap=k.startsWith('retenir_')
-      if(recap){
-        place(44)
-        para('Ce que l’on retient :',{f:1,mini:32,gap:4,juste:false})
-      }else if(avecSousTitre(r)){
+      if(avecSousTitre(r)){
         if(k==='graphisme')place(120)
         if(page&&r!==actifs[0]&&['fond','statique','ballon','oculo'].includes(k))y+=13
         const gras=1
@@ -163,7 +159,7 @@ export function produirePDF(info,textes,plan,cadre={},brouillon=false){
       const pp=morceaux(chaine(k))
       pp.forEach((s,i)=>{
         const balle=/^•\s*/.test(s)
-        para(s.replace(/^•\s*/,''),{x:balle?gauche+36:gauche,balle,f:recap?1:0,gap:/^•/.test(pp[i+1]||'')?4:13.85,mini:s.endsWith(':')||k==='projet'&&i===0&&pp.length>1?46:0})
+        para(s.replace(/^•\s*/,''),{x:balle?gauche+36:gauche,balle,f:0,gap:/^•/.test(pp[i+1]||'')?4:13.85,mini:s.endsWith(':')||k==='projet'&&i===0&&pp.length>1?46:0})
       })
     }
   }

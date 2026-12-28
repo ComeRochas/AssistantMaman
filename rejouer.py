@@ -44,7 +44,14 @@ def main():
         name="ecrit-01-"+k
         serie=LECTURE["v3"] if name in LECTURE["v3"] else LECTURE["v2"]
         client,reste=client_rejeu(serie[name])
-        out=rediger(k,facts,ia=True,client=client)
+        # Les captures historiques n’ont ni exemples par rubrique ni passe de style.
+        # Comparer la requête historique et contrôler à part l’entrée du second appel.
+        def premiere(task,prompt,inputs,schema):
+            assert task=="write" and len(inputs["exemples_de_style"])==2
+            origine={j:v for j,v in inputs.items() if j!="exemples_de_style"}
+            return client(task,prompt,origine,schema)
+        out=rediger(k,facts,ia=True,audit=False,client=premiere)
+        client("audit","",dict(**serie[name][0]["inputs"],phrases=out["phrases"]),{})
         assert not reste
         ref=" ".join(x["text"] for x in facts)
         assert {x["id"] for x in facts}=={i for ph in out["phrases"] for i in ph["ids"]}

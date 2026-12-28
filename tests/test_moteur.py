@@ -33,8 +33,8 @@ def obs(txt,section="ballon",id="r1"):
 
 def auteur(txt,ids=("r1",),issues=()):
     def proposer(t,inst,p,s):
-        if t=="audit":
-            return {"ecarts":[{"phrase":1,"motif":issue} for issue in issues]}
+        if t=="style":
+            return {"phrases":[] if issues else p["phrases"]}
         return {"phrases":[dict(texte=txt,ids=list(ids))]}
     return proposer
 
@@ -44,7 +44,7 @@ class Tri(unittest.TestCase):
         return [r["section"] for r in classer(blocs(s))]
 
     def test_ordre(self):
-        self.assertEqual(len(RUBRIQUES),58)
+        self.assertEqual(len(RUBRIQUES),51)
         self.assertTrue({"projet","synthese","orientations"}.issubset(MANUEL))
         self.assertFalse({"principes","epreuves"}.intersection(RUBRIQUES))
         self.assertEqual(list(RUBRIQUES),[r["id"] for g in PLAN for r in g["items"]])
@@ -170,7 +170,8 @@ class Redaction(unittest.TestCase):
         d=rediger("ballon",[obs("lancer"),obs("réception",id="r2")],ia=True,
                   client=auteur("Le lancer est précis.",issues=["Précision non étayée"]))
         self.assertIn("r2",str(d["warnings"]))
-        self.assertIn("Précision",str(d["warnings"]))
+        self.assertEqual(d["retouche"],"conserve")
+        self.assertNotIn("Précision non étayée",str(d["warnings"]))
 
     def test_masque(self):
         text="Nora, 01/01/2020, Orme, 06 00 00 00 00, nom@exemple.invalid. 4/10"

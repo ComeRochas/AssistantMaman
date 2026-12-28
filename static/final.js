@@ -4,15 +4,23 @@ export const indications={discuter:'À discuter',envisage:'Suivi envisagé',non:
 export const inexact=()=>{throw Error('Données de fin de bilan incomplètes ou périmées. Vérifiez la relecture.')}
 export const requis=x=>{if(!x)inexact()}
 export const rempli=(s,max=95000)=>typeof s==='string'&&s.trim().length>0&&s.length<=max
-export function validerFiche(a,ids,contrat){
+export function validerFiche(a,ids,contrat,items){
   requis(a&&typeof a==='object')
-  const fiche={}
-  for(const k of ['reperes','besoins']){
+  const fiche={version:2}
+  for(const k of Object.keys(contrat.champs)){
     requis(Array.isArray(a[k])&&a[k].length<=60)
     fiche[k]=a[k].map(x=>{
       requis(rempli(x?.texte,5000)&&Array.isArray(x.sources)&&x.sources.length&&x.sources.every(id=>ids.has(id)))
       const r={texte:x.texte,sources:x.sources}
-      if(k==='reperes'){requis(contrat.natures.includes(x.nature));r.nature=x.nature}
+      if(k==='reperes'){
+        requis(contrat.natures.includes(x.nature)&&contrat.categories.includes(x.categorie))
+        r.nature=x.nature;r.categorie=x.categorie
+      }
+      if(contrat.arguments.includes(k)){
+        requis(rempli(x.appuis,3000)&&typeof x.limites==='string'&&x.limites.length<=3000)
+        r.appuis=x.appuis;r.limites=x.limites
+      }
+      if(k==='echos')requis(r.sources.some(id=>items[id].anamnese)&&r.sources.some(id=>!items[id].anamnese&&!['motif','soins','orientations'].includes(id)))
       return r
     })
   }
@@ -39,10 +47,11 @@ export function construireFin(p,items,contrat){
   requis(bilan.reduce((n,r)=>n+r.texte.length,0)<=180000)
   const input={sujet,bilan}
   if(t!=='analyse'){
-    const analyse=validerFiche(p.analyse,ids,contrat)
+    const analyse=validerFiche(p.analyse,ids,contrat,items)
     requis(analyse.reperes.length&&typeof p.consigne==='string'&&p.consigne.length<=8000)
-    const poids=ex=>analyse.themes.slice(0,4).reduce((n,m,i)=>n+(ex.themes.includes(m)?5-i:0),0)
-    const exemples_de_style=[...contrat.exemples].sort((a,b)=>poids(b)-poids(a)).slice(0,2).map(ex=>ex[t])
+    const poids=ex=>2*analyse.themes.slice(0,4).reduce((n,m,i)=>n+(ex.themes.includes(m)?5-i:0),0)+
+      (ex.regards||[]).filter(k=>analyse[k]?.length).length
+    const exemples_de_style=[...contrat.exemples].sort((a,b)=>poids(b)-poids(a)).slice(0,t==='synthese'?3:2).map(ex=>ex[t])
     Object.assign(input,{analyse,consigne:p.consigne,exemples_de_style})
     if(t==='projet'){
       requis(p.validee===true&&rempli(p.synthese)&&['discuter','envisage'].includes(p.suivi)&&analyse.besoins.length)

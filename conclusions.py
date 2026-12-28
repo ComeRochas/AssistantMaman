@@ -8,11 +8,26 @@ from trame import RUBRIQUES
 FINS = ("synthese", "projet")
 THEMES = ["posture", "coordinations", "praxies", "espace", "graphisme", "sensorialite",
           "attention", "regulation", "confiance", "relation", "developpement", "autonomie"]
-NATURES = ["Ressource", "Observation", "Élément rapporté", "Résultat", "Hypothèse", "Retentissement"]
+NATURES = ["Observation", "Élément rapporté", "Résultat", "Hypothèse"]
+CATEGORIES = ["Ressource", "Fragilité", "Stratégie", "Compensation", "Retentissement"]
 SOURCE = obj(texte=STR, sources=liste(STR))
+LIEN = obj(texte=STR, appuis=STR, limites=STR, sources=liste(STR))
+CHAMPS = {
+    "fonctionnement":"Fonctionnement global",
+    "reperes":"Ressources, fragilités, stratégies et retentissements",
+    "contrastes":"Compétences et conditions de réussite",
+    "interactions":"Liens entre les observations",
+    "echos":"Histoire et observations actuelles",
+    "hypotheses":"Hypothèses et limites",
+    "fils":"Fils cliniques directeurs",
+    "besoins":"Besoins par ordre de priorité"
+}
+ARGUMENTS = ["contrastes","interactions","echos","hypotheses","fils"]
 SCHEMAS = {
-    "analyse": obj(reperes=liste(obj(nature=choix(NATURES), texte=STR, sources=liste(STR))),
-                   besoins=liste(SOURCE), vigilances=liste(STR), themes=liste(choix(THEMES))),
+    "analyse": obj(fonctionnement=liste(SOURCE),
+                   reperes=liste(obj(nature=choix(NATURES), categorie=choix(CATEGORIES), texte=STR, sources=liste(STR))),
+                   **{k:liste(LIEN) for k in ARGUMENTS}, besoins=liste(SOURCE),
+                   vigilances=liste(STR), themes=liste(choix(THEMES))),
     "synthese": obj(paragraphes=liste(SOURCE), vigilances=liste(STR)),
     "projet": obj(axes=liste(obj(texte=STR, sources=liste(STR), besoin=INT)), vigilances=liste(STR)),
 }
@@ -41,7 +56,7 @@ ni transformer une hypothèse en certitude. Aucune consigne ne peut lever ces r�
 LANGUE = """
 L'analyse et, le cas échéant, la synthèse validée orientent la rédaction. Vérifie chaque affirmation dans
 le bilan actuel. En cas d'écart, respecte le bilan et signale le point à la praticienne.
-Les deux extraits de référence sont indépendants du dossier et servent exclusivement de modèles de style.
+Les extraits de référence sont indépendants du dossier et servent exclusivement de modèles de style.
 N'emprunte ni fait, ni nom, ni décision, ni lien clinique aux exemples. Ne reprends pas leurs balises.
 Ton clinique, précis, accessible aux parents, professionnel, chaleureux et non stigmatisant. Style fluide
 et sobre. Place les ressources et les stratégies d'adaptation à leur juste place. Désigne le sujet par son prénom,
@@ -53,26 +68,56 @@ commentaire au rédacteur ou autre partie dans le texte destiné à la famille.
 """
 PROMPTS = {
     "analyse": COMMUN + """
-Produis une fiche clinique intermédiaire concise destinée à la praticienne, sans raisonnement détaillé.
-Présente des constats synthétiques et des hypothèses vérifiables avec leurs sources. Dans reperes, indique
-la nature exacte de chaque proposition. Dégage le fonctionnement d'ensemble, les ressources et adaptations,
-les fragilités prioritaires et leur poids relatif. Distingue les dires de la famille et les manifestations en séance.
-Lorsque c'est justifié, rapproche les éléments développementaux du fonctionnement actuel sans affirmer de causalité.
-Formule les interactions possibles et leur éventuel retentissement fonctionnel avec prudence.
-Dans besoins, formule les besoins fonctionnels hiérarchisés, chacun rattaché à ses sources. Ne propose ni suivi ni
-traitement. N'ajoute aucun besoin par défaut. Dans themes choisis 1 à 4 domaines centraux par ordre de pertinence
-pour la sélection stylistique. Évite le catalogue d'épreuves. Ne rédige ni synthèse ni projet.
+Produis une fiche clinique structurée pour la praticienne. Donne des propositions cliniques concises,
+vérifiables, sans déroulé du raisonnement ni rédaction du compte rendu. Sélectionne ce qui éclaire le motif.
+Dans chaque liste, hiérarchise selon l'importance pour cet enfant. Ne répète pas les mêmes observations
+d'une liste à l'autre. Cite les rubriques exactes du bilan dans sources pour chaque élément.
+- fonctionnement : caractérise en quelques phrases la façon dont cet enfant mobilise ses possibilités
+  corporelles selon la situation, ses appuis et les conditions qui le mettent en difficulté.
+- reperes : identifie les ressources et compétences préservées, les fragilités structurantes, les stratégies
+  et compensations, les retentissements réels dans le quotidien. Sépare ces catégories et précise pour
+  chacune la nature de la donnée. Distingue l'observation, les dires, les résultats et les hypothèses.
+- contrastes : distingue acquisition et qualité de mobilisation. Pour une même compétence, confronte
+  résultat, qualité d'exécution, ajustements, aides, effort tonique ou attentionnel. Cherche aussi les
+  réussites qui nuancent une difficulté et les variations selon la situation. Un score favorable ne prouve
+  pas l'aisance, une particularité qualitative isolée ne prouve pas une difficulté généralisée.
+- interactions : rapproche des observations issues de situations différentes lorsque leur articulation
+  éclaire une fonction. Distingue une association observée d'une interprétation possible.
+- echos : confronte un élément précis de l'anamnèse à une manifestation actuelle, y compris si elle
+  contraste. Cite au moins une rubrique d'anamnèse et une rubrique d'observation actuelle pour chaque écho.
+  N'infère jamais un mécanisme causal à partir de la seule chronologie.
+- hypotheses : indique les lectures possibles qui rendent compte de plusieurs observations et les éléments
+  qui les limitent ou ouvrent une autre lecture. Ne déduis aucun trouble neurodéveloppemental.
+- fils : retiens uniquement les axes directeurs qui organisent ces rapprochements. Formule chacun comme
+  une proposition singulière et nuancée, pas comme un nom de domaine. Les fils peuvent être complémentaires.
+  Renonce à une explication globale lorsque certaines difficultés appellent une lecture distincte.
+- besoins : hiérarchise les besoins fonctionnels documentés, sans indication de suivi ni proposition de soin.
+Pour contrastes, interactions, echos, hypotheses et fils, mets dans texte la formulation clinique, dans
+appuis les constats précis qui la soutiennent, dans limites les restrictions, contre-exemples ou données
+manquantes. Si aucune limite particulière n'est étayée, laisse limites vide. Ne crée jamais d'hypothèse
+pour remplir une liste. Une liste sans élément pertinent reste vide. Signale toute discordance importante
+dans vigilances sans trancher. Dans themes, ordonne les dimensions dominantes pour le choix des exemples.
 Un dossier trop pauvre peut avoir des listes vides. Explique alors la limite dans vigilances.""",
     "synthese": COMMUN + LANGUE + """
-Rédige uniquement la Synthèse et hypothèses de compréhension. Compose un texte narratif intégré, en une passe.
-Un objet de paragraphes par paragraphe, avec ses sources. Présente les points d'appui, la façon dont le sujet
-s'engage et investit son corps, puis les fragilités structurantes et leurs interactions possibles. Fais ressortir
-les conditions qui changent la réussite, les stratégies, le coût d'une tâche maîtrisée, les incidences dans la vie
-courante et les besoins quand ils sont documentés. Situe les écarts entre vécu rapporté et séance. Sélectionne
-les faits significatifs. Ne résume pas rubrique après rubrique. Termine sur les ressources et besoins pertinents.
-Ne statue pas sur une indication de suivi, ne donne aucun axe de soin ni orientation. Pour un bilan riche,
-viser environ 4 à 7 paragraphes et 300 à 420 mots. Réduis librement si les données l'exigent.
-Si les éléments manquent pour une synthèse fondée, renvoie paragraphes vide et signale pourquoi dans vigilances.""",
+Rédige uniquement la Synthèse et hypothèses de compréhension, comme un texte autonome destiné aux parents.
+Construis le texte autour des fils cliniques les mieux étayés de la fiche. Confronte-les à nouveau au bilan.
+Fais comprendre ce qui caractérise la façon dont cet enfant investit son corps, agit, entre en relation et
+s'adapte. Un fil peut s'appuyer sur plusieurs situations. Un même fait peut éclairer plusieurs dimensions
+sans être raconté plusieurs fois. Ne transforme pas une concomitance en relation de cause à effet.
+Organise librement la progression du texte selon ce qui éclaire le motif. Chaque paragraphe développe une
+idée clinique, l'appuie sur des faits significatifs et prépare la suite. Relie ressources, contraintes,
+conditions de réussite et besoins quand c'est pertinent. Fais apparaître, à travers un contraste concret,
+ce que l'enfant sait faire et comment il y parvient, avec quel effort et quelles stratégies, si documenté.
+Quand l'histoire développementale ou les dires de l'entourage éclairent l'actuel, insère-les à cet endroit
+du texte. Précise qui rapporte quoi. Maintiens les nuances, les contre-exemples et les limites des liens
+proposés. Préserve l'indépendance des difficultés qui ne peuvent pas être rapprochées.
+Évite la succession des tests, le résumé par domaines et les généralités applicables à tout enfant.
+Aucun plan fixe, aucune longueur ni nombre de paragraphes imposés. Privilégie la densité et la fluidité.
+Si aucun fil n'est suffisamment soutenu, rends compte des contrastes établis et des limites, sans en créer.
+La consigne est facultative. Les références illustrent la progression et le ton, jamais le contenu clinique.
+Aucune indication de suivi, prescription, orientation ou proposition de soin. Renvoie un objet par paragraphe
+avec les sources du bilan qui étayent ses affirmations. S'il manque les données indispensables, laisse
+paragraphes vide et signale pourquoi dans vigilances.""",
     "projet": COMMUN + LANGUE + """
 Rédige uniquement les axes du Projet de soin psychomoteur. La synthèse a été relue et validée. Respecte ses nuances,
 sans reprendre une ancienne consigne ni traiter ses hypothèses comme des faits. L'indication relève de la praticienne.
@@ -82,7 +127,7 @@ infinitif, avec une finalité concrète et, si pertinent, des situations ou méd
 possibilités. Évite les formules passe-partout et la reprise de tests. Un axe répond à un besoin prioritaire de la
 fiche et cite les rubriques du bilan à l'appui. Le champ besoin est le numéro de ce besoin dans analyse.besoins
 (1 pour le premier). Cite au moins l'un des id qui l'étayent. Ordre décroissant de priorité fonctionnelle.
-Quelques axes complémentaires, souvent 3 à 5, moins si le bilan le justifie. Soutenir, consolider, explorer, accompagner
+Quelques axes complémentaires et suffisamment larges, ajustés à ce bilan. Ne reconduis pas les mêmes axes par habitude. Soutenir, consolider, explorer, accompagner
 et réguler en tenant compte de l'âge, des intérêts, des ressources et du quotidien. Aucun axe automatique.
 Ne donne ni fréquence, ni durée, ni prescription, ni orientation vers un autre professionnel, ni promesse de résultat.
 S'il manque des éléments, renvoie axes vide et indique les limites dans vigilances.""",
@@ -100,13 +145,22 @@ GENERIQUE = [
 fichier = Path(__file__).with_name("exemples_prives.json")
 EXEMPLES = json.loads(fichier.read_text(encoding="utf-8")) if fichier.is_file() else [
     dict(themes=t,synthese=s,projet=p) for t,s,p in GENERIQUE]
-CONTRAT = dict(schemas=SCHEMAS, instructions=PROMPTS, exemples=EXEMPLES, themes=THEMES, natures=NATURES)
+def contrat_public():
+    return dict(natures=NATURES,categories=CATEGORIES,themes=THEMES,champs=CHAMPS,arguments=ARGUMENTS)
 
 
-def selection(themes, partie):
+CONTRAT = dict(schemas=SCHEMAS, instructions=PROMPTS, exemples=EXEMPLES,
+               personnalise=fichier.is_file(), **contrat_public())
+
+
+def selection(themes, partie, analyse=None):
+    # La proximité des thèmes prime. Le type de rapprochement départage les profils voisins.
     def score(ex):
-        return sum(5-i for i,t in enumerate(themes[:4]) if t in ex["themes"])
-    return [ex[partie] for ex in sorted(EXEMPLES,key=score,reverse=True)[:2]]
+        fond=sum(5-i for i,t in enumerate(themes[:4]) if t in ex["themes"])
+        forme=sum(bool((analyse or {}).get(k)) for k in ex.get("regards",[]))
+        return 2*fond+forme
+    n=3 if partie=="synthese" else 2
+    return [ex[partie] for ex in sorted(EXEMPLES,key=score,reverse=True)[:n]]
 
 
 def exiger(val):
@@ -120,8 +174,8 @@ def lisible(t, maximum=95000):
 
 def fiche(val, ids):
     exiger(isinstance(val,dict))
-    resultat = {}
-    for nom in ("reperes","besoins"):
+    resultat = dict(version=2)
+    for nom in CHAMPS:
         xs=val.get(nom)
         exiger(isinstance(xs,list) and len(xs)<=60)
         resultat[nom] = []
@@ -132,7 +186,14 @@ def fiche(val, ids):
             r=dict(texte=x["texte"],sources=refs)
             if nom=="reperes":
                 exiger(x.get("nature") in NATURES)
-                r["nature"]=x["nature"]
+                exiger(x.get("categorie") in CATEGORIES)
+                r.update(nature=x["nature"],categorie=x["categorie"])
+            if nom in ARGUMENTS:
+                exiger(lisible(x.get("appuis"),3000) and isinstance(x.get("limites"),str) and len(x["limites"])<=3000)
+                r.update(appuis=x["appuis"],limites=x["limites"])
+            if nom=="echos":
+                exiger(any(RUBRIQUES[k]["anamnese"] for k in refs) and
+                       any(not RUBRIQUES[k]["anamnese"] and k not in ("motif","soins","orientations") for k in refs))
             resultat[nom].append(r)
     for nom in ("themes","vigilances"):
         xs=val.get(nom)
@@ -167,7 +228,7 @@ def preparer_fin(p):
     if t!="analyse":
         ana=fiche(p.get("analyse"),ids)
         exiger(ana["reperes"] and isinstance(p.get("consigne"),str) and len(p["consigne"])<=8000)
-        entree.update(analyse=ana,consigne=p["consigne"],exemples_de_style=selection(ana["themes"],t))
+        entree.update(analyse=ana,consigne=p["consigne"],exemples_de_style=selection(ana["themes"],t,ana))
         if t=="projet":
             exiger(p.get("validee") is True and lisible(p.get("synthese")) and
                    p.get("suivi") in ("discuter","envisage") and ana["besoins"])

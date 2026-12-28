@@ -40,12 +40,12 @@ CLASSEMENT
 Utilise la tâche, la personne qui rapporte et le moment, puis le contexte des deux côtés. L'ordre habituel du bilan est un indice faible, les notes peuvent être mélangées. Évite le classement sur un mot isolé. Ne transforme pas une hypothèse en fait. Ne crée ni diagnostic, ni score, ni conclusion.
 Donne la rubrique la plus probable même si validation nécessaire. 'revoir' uniquement sans destination plausible.
 Statuts : fait si consigné et attribuable, y compris une épreuve explicitement non passée (pas un échec) ou un fait négatif. ambigu si incertitude, trame si choix préimprimé, consigne si action à faire, conflit pour les deux versions contradictoires, dossier si origine douteuse, doublon pour répétition, clinique pour interprétation, conclusion ou décision de la praticienne, sans si inclassable. Ne choisis jamais entre deux options.
-Une interprétation qui précise un geste reste avec l'épreuve, en statut clinique si besoin. Un récapitulatif explicite portant sur PLUSIEURS épreuves d'un domaine relève de retenir_* s'il existe. Ne fabrique aucune synthèse. La notice standard et le catalogue des épreuves sont ajoutés hors rédaction. Si une liste seule demeure sans observation, renvoie 'revoir', statut trame. Classe chaque résultat concret sous sa tâche. Les objectifs thérapeutiques, même sur plusieurs phrases et domaines, restent dans projet. Orientations = adressage à un autre professionnel.
+Une interprétation qui précise un geste reste avec l'épreuve, en statut clinique si besoin. Répartis les constats distincts selon les épreuves concernées. Laisse une conclusion transversale sans destination précise à revoir. Ne fabrique aucune synthèse. La notice standard et le catalogue des épreuves sont ajoutés hors rédaction. Si une liste seule demeure sans observation, renvoie 'revoir', statut trame. Classe chaque résultat concret sous sa tâche. Les objectifs thérapeutiques, même sur plusieurs phrases et domaines, restent dans projet. Orientations = adressage à un autre professionnel.
 
 DISTINCTIONS
 - Contexte âge / classe et signalement à l'origine de la demande → motif. Examens antérieurs, avis, bilans et contrôles spécialisés → soins, y compris les éléments motivant le contrôle.
 - Interaction observée pendant la rencontre familiale et jeu simultané → entretien. Engagement, tension, inquiétude ou attention transversale au cours des épreuves → passation. Utilise regulation ou attention pour une observation spécifiquement dédiée à ce domaine.
-- Posture spontanée et stratégies de maintien → posture. Mobilisations passives → fond. Réponse aux poussées → soutien. Mouvements associés involontaires et épreuve des marionnettes → action, même si la bouche est impliquée. Gestes de langue sur consigne → bucco. Réflexes archaïques explicitement discutés → reflexes.
+- Posture spontanée et stratégies de maintien → posture. Mobilisations passives → fond. Réponse aux poussées → soutien. Mouvements associés involontaires et épreuve des marionnettes → action, même si la bouche est impliquée. Gestes de langue sur consigne → bucco. Les réflexes archaïques (Moro, RTAC, RTSC, Galant, Babinski, etc.) appartiennent à posture, même si d’autres dimensions sont évoquées. Préserve les nuances et l’attribution des propos.
 - Distingue maintien immobile (statique), marche, ramper, course et sauts (dynamique), y compris le rôle des bras. Distingue marche sur pointes et tenue sur pointes par les essais voisins. Ballon, rebond, lancer ou réception → ballon. Alternances segmentaires → dissociation. Métronome ou synchronisation sonore → rythme.
 - Nommer une zone du corps → corps. Imitation de configurations digitales → imitation. Doigt touché → gnosies. Pince, opposition des doigts, prono-supination et qualité des gestes mimés → dexterite. Manipulations visuellement guidées, emboîtement, vissage → oculo. Puzzle humain → puzzle. Crayon, gestes au bureau, copie et découpage sur tracé → graphisme.
 - Préférences fonctionnelles explicites → lateralite. Côté utilisé lors d'une seule tâche → rubrique de la tâche. Repérage droite/gauche ou franchissement de l'axe → orientation. Repères et ajustement des distances → espace.
@@ -67,10 +67,16 @@ NON_PASSE = re.compile(r"\b(?:non|pas) (?:ete )?(?:teste|evalue|passe|realise|pr
 PREFERENCE = re.compile(r"\b(?:prefer\w*|souhait\w*|veut) (?:rester |etre |se mettre )?(?:debout|assis|assise)\b")
 
 
+# Le même repère est transmis au moteur local du site.
+REFLEXES = re.compile(r"\b(?:reflexes? (?:archaiques?|primitifs?|toniques? (?:asymetriques?|symetriques?) (?:du |de )?cou)|moro|r[. -]?t[. -]?[as][. -]?c|babinski|gall?ant|reflexe (?:d[.'’ ]agrippement|de (?:grasping|fouissement|succion|landau|grasp)))\b")
+
+
 def decision(ident, statut, texte, source):
     texte = " ".join(MOT.findall(texte))
     t = simple(texte)
     local = choix_local(texte, source)
+    if ident=="reflexes" or REFLEXES.search(t) and ident not in MANUEL:
+        ident="posture"
     if source == SOURCE_ANAMNESE and (ident == 'langage' or (ident in {'communication',REVUE,None} and local == 'developpement' and LANGUE.search(t))):
         ident = 'developpement'
     if source != SOURCE_ANAMNESE and (ident in ANAMNESE or
@@ -78,7 +84,7 @@ def decision(ident, statut, texte, source):
         return REVUE, MOTIFS["sans"]
     if statut == "limites":
         return ident if ident in RUBRIQUES else REVUE, "Découpage incertain · vérifier le passage complet"
-    if ident == "posture" and PREFERENCE.search(t) and not re.search(r"appui|axial|axe|stabil|voute|pieds|genoux|tronc", t):
+    if ident == "posture" and not REFLEXES.search(t) and PREFERENCE.search(t) and not re.search(r"appui|axial|axe|stabil|voute|pieds|genoux|tronc", t):
         ident = "passation"
     # Une non-passation explicite peut être conservée telle quelle. Aucune
     # ambiguïté, hésitation, consigne ou mention de trame ne doit être levée ici.
@@ -108,7 +114,7 @@ SUIVI_MESSAGE = "Suivi de routine · vérifier Santé ou Autres bilans et soins"
 PRIORITES = [
     ("motif", "soins", "synthese", "orientations", "projet"),
     ("entretien", "regulation", "modulation", "rythme", "puzzle", "postures", "gnosies", "dessin"),
-    ("soutien", "action", "fond", "reflexes", "attention", "imitation", "dissociation"),
+    ("soutien", "action", "fond", "attention", "imitation", "dissociation"),
     ("developpement", "habillage", "jeu", "ballon", "graphisme", "orientation"),
     ("dynamique", "statique", "bucco", "dexterite", "oculo", "lateralite", "espace", "temps"),
 ]
@@ -133,6 +139,8 @@ def decouper(blocks, documents=False):
 
 def choix_local(texte, origine):
     t = simple(texte)
+    if REFLEXES.search(t):
+        return "posture"
     hits = {k for k, r in INDICES.items() if r.search(t)}
     if LANGUE.search(t) and (origine == SOURCE_ANAMNESE or re.search(r'premiers? mots?|premieres? phrases?|a parle (?:a|vers) \d',t)) and not (hits & {'motif','soins','entretien'}):
         hits.discard('communication')
@@ -254,7 +262,7 @@ def raison(ident, statut, texte, source):
         return "Trame mixte · confirmer que ce passage concerne l’enfant"
     if RISK.search(t) or re.search(r"\b(?:ou bien|a choisir|reussi ou|echoue ou|a trancher|a choisir|(?:im)?mature ou|(?:non )?acquis ou|present ou|bon ou|stable ou|droite ou gauche)\b", t):
         return "Question, option ou texte à vérifier"
-    if ident in MANUEL or (ident or "").startswith("retenir_") or PROTEGE.search(t):
+    if ident in MANUEL or PROTEGE.search(t):
         return MOTIFS["clinique"]
     if statut != "fait" or ident not in RUBRIQUES:
         return MOTIFS.get(statut, MOTIFS["sans"])
@@ -264,7 +272,7 @@ def raison(ident, statut, texte, source):
         return "Passage long à scinder"
     if re.search(r"\b(ecg|courrier au medecin)\b", t) and source == 0:
         return MOTIFS["dossier"]
-    if source == 1 and ident in {"dynamique", "statique", "habillage", "jeu", "modulation", "ballon", "oculo", "lateralite", "graphisme", "fond", "action", "soutien", "gnosies", "imitation", "dexterite", "regulation"}:
+    if source == 1 and ident in {"posture", "dynamique", "statique", "habillage", "jeu", "modulation", "ballon", "oculo", "lateralite", "graphisme", "fond", "action", "soutien", "gnosies", "imitation", "dexterite", "regulation"}:
         return "Distinguer ce qui est rapporté de ce qui est observé"
     if ident == "lateralite" and re.search(r"crayon|sur soi|autrui|ligne mediane", t):
         return "Vérifier la distinction entre main utilisée, orientation et préférence"

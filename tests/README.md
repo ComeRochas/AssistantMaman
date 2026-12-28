@@ -1,3 +1,11 @@
+## Version 9
+
+Les suites Python et JavaScript vérifient la reprise de l’historique, les retouches manuelles, la restauration, le reclassement des réflexes, la migration des anciens textes et l’absence des rubriques supprimées dans les exports. Les tests de rédaction vérifient les deux exemples de chaque rubrique, le maintien des sources et le repli en cas de réponse incohérente. L’option historique `--audit` active désormais l’harmonisation stylistique.
+
+Pour tester une reprise, modifier à la main une phrase, rouvrir le classement enregistré, changer une observation et choisir **Valider et rédiger à nouveau**. Vérifier la nouvelle source, puis **Comparer avec la version précédente** et **Restaurer**. Répéter en ouvrant simplement l’onglet Bilan. Dans ce dernier cas, aucune requête ne doit partir.
+
+Pour le bilan final, essayer d’abord sans consigne. Comparer les liens proposés aux passages cités et vérifier les limites et les contre-exemples. Une coïncidence temporelle ne doit pas devenir une causalité. Faire un second essai avec des consignes différentes pour chaque texte. Seule la consigne de la partie concernée doit être transmise. Les réponses simulées vérifient le parcours. La qualité clinique exige une appréciation humaine sur les sorties du modèle.
+
 ## Version 8
 
 Les tests de `version8.test.js` et `test_version8.py` vérifient les trois demandes de l’étape finale sur données fictives, les deux consignes remplies ou vides, les références aux rubriques, l’absence des notes brutes, le prénom dès le classement, les validations successives et le changement d’indication. Les tests de reprise et d’export couvrent les documents et la conservation de la fiche en dehors du compte rendu. Les réponses aux appels sont simulées. La fidélité de la rédaction et la justesse des hypothèses nécessitent une évaluation humaine du modèle en ligne.
@@ -12,7 +20,7 @@ Pour un essai manuel, alterner deux notes scolaires avec une note sur les premie
 
 ## Version 6
 
-Les tests de `version6.test.js`, `site.test.js` et `test_version6.py` couvrent les gestes de zoom simulés, les priorités de l’historique, le chiffrement, la séparation entre sessions, le prénom et les six conclusions intermédiaires. Les appels au modèle sont simulés. Pour un essai d’interface, créer un dossier fictif, le classer puis le rédiger. Accepter une proposition, modifier le texte, refuser une nouvelle proposition, attendre la fin de l’enregistrement et actualiser la page. Dans Historique, rouvrir le bilan et vérifier la correction. Les résultats d’API historiques ne mesurent pas la version 6.
+Les tests de `version6.test.js`, `site.test.js` et `test_version6.py` couvrent les gestes de zoom simulés, les priorités de l’historique, le chiffrement, la séparation entre sessions, le prénom et la reprise des anciens dossiers. Les appels au modèle sont simulés. Pour un essai d’interface, créer un dossier fictif, le classer puis le rédiger. Accepter une proposition, modifier le texte, refuser une nouvelle proposition, attendre la fin de l’enregistrement et actualiser la page. Dans Historique, rouvrir le bilan et vérifier la correction. Les résultats d’API historiques ne mesurent pas la version 6.
 
 Les tests de `edition.test.js` et de `test_annexe.py` vérifient les corrections d’anamnèse, les citations répétées, l’annulation, les propositions, le plan et l’annexe fixe. La suite couvre aussi la réouverture des dossiers de la version précédente et les exports.
 
@@ -55,7 +63,7 @@ Le script lit la même configuration que l’application. Une clé peut aussi ê
     python3 evaluer.py --api --etape tri --confirmer
     python3 evaluer.py --api --etape redaction --audit --confirmer
 
-Le tri du cas 05 utilise deux appels. Sa rédaction isolée sans seconde lecture en demande 11. La suite intégrale avec seconde lecture représente 279 appels prévus, hors éventuelles reprises. Les appels sont facturés par OpenAI. Il est possible de commencer par le classement seul, puis de choisir un seul dossier pour la rédaction. En cas d’échec API bloquant, l’exécution s’arrête au lieu d’attribuer un score aux réponses manquantes.
+Le tri du cas 05 utilise deux appels. Sa rédaction isolée sans harmonisation en demande 11. La suite intégrale avec harmonisation représente 277 appels prévus, hors éventuelles reprises. Les appels sont facturés par OpenAI. Il est possible de commencer par le classement seul, puis de choisir un seul dossier pour la rédaction. En cas d’échec API bloquant, l’exécution s’arrête au lieu d’attribuer un score aux réponses manquantes.
 
 Chaque exécution terminée produit un dossier horodaté sous resultats avec scores.txt, detail.json et relecture.csv. Le classeur de relecture peut être ouvert dans Excel ou LibreOffice. Les références et les critères de mesure ne sont jamais communiqués au modèle. Pour comparer des modèles, changer une seule variable dans .env, conserver les mêmes cas et répéter les mesures. Les exécutions ne sont pas forcément identiques.
 
@@ -63,7 +71,7 @@ Chaque exécution terminée produit un dossier horodaté sous resultats avec sco
 
 1. **Classement.** Une bonne réponse donne exactement la rubrique attendue, y compris le renvoi volontaire en vérification. La précision compte les bons classements parmi les propositions effectives. Le rappel compte les bons classements parmi les observations réellement classables. Les refus excessifs baissent le rappel. Une fragmentation inattendue est comptée comme une erreur dans les cas atomiques. Pour la dictée liée, les deux mentions doivent être séparées et correctement affectées. Une reformulation qui remplace la citation originale n’est pas acceptée.
 2. **Rédaction indépendante.** On donne au rédacteur le regroupement de référence, y compris les éléments que le classement automatique a ratés. Les passages censés rester en attente ne sont jamais transmis. On compte les sources citées, certains indices lexicaux, les nombres, les côtés, les abréviations et les alertes. Le contrôle par ensembles de nombres et de côtés peut manquer une inversion. Un même fragment de mot peut être présent dans deux expressions de sens opposé. En mode local le texte reste très proche de l’entrée. Un score lexical élevé est donc attendu et ne mesure pas la qualité du français.
-3. **Contrôles de la rédaction.** tester_controles.py injecte des réponses simulées à la place du modèle et désactive la seconde lecture. Il mesure la détection d’écarts connus et les fausses alertes. Il ne donne pas une fréquence d’hallucination des modèles.
+3. **Contrôles de la rédaction.** tester_controles.py injecte des réponses simulées à la place du modèle et désactive la harmonisation. Il mesure la détection d’écarts connus et les fausses alertes. Il ne donne pas une fréquence d’hallucination des modèles.
 4. **Relecture humaine.** Pour chaque rubrique dans relecture.csv, compter les informations sans source, omissions et contresens. Puis noter le style de 1 à 5. Une note de 1 exige une réécriture, 3 des corrections locales et 5 une reprise directe avec la voix de la praticienne. Examiner la neutralité, la clarté pour les parents, le respect des propos rapportés et les nuances d’aide ou de difficulté. Un contresens impose une correction même si le style a obtenu 5. Relever aussi le temps de correction par bilan.
 
 ## Mesures de la deuxième version

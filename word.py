@@ -118,11 +118,9 @@ def lignes_bilan(i, textes, intro):
         if pre in ("modulation","lateralite","espace","temps","regulation","jeu"):yield "italique",m["defs"][pre],""
         for r in items:
             k=r["id"]
-            recap=k.startswith("retenir_")
-            if recap:yield "retenir","Ce que l’on retient :",""
-            elif not seule and len(g["items"])>1 and k not in ("entretien","passation","temps","rythme","espace","projet"):
+            if not seule and len(g["items"])>1 and k not in ("entretien","passation","temps","rythme","espace","projet"):
                 yield "definition",m["titres"].get(k,r["label"].upper())," : "+m["defs"][k] if k in m["defs"] else ""
-            for t in lignes(k):yield "fort" if recap else "tiret" if k=="projet" and t.startswith(("• ","- ")) else "texte",t,""
+            for t in lignes(k):yield "tiret" if k=="projet" and t.startswith(("• ","- ")) else "texte",t,""
     yield "merci",m["fin"],""
     for t in CABINET.get("signature",i.get("signature","")).splitlines():yield "signature",t,""
 

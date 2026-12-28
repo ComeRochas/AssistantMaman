@@ -1,6 +1,6 @@
-# Les 58 rubriques du bilan
+# Les 51 rubriques du bilan
 
-Les six paragraphes « Ce que l’on retient » peuvent être reformulés après validation de leur contenu. Les mentions « Praticienne » signalent les textes repris directement, sans reformulation automatique. La page « Principes du bilan psychomoteur » est ajoutée automatiquement après la signature. Elle ne figure pas parmi les rubriques à classer ou à rédiger.
+Les mentions « Praticienne » signalent les textes repris directement, sans reformulation automatique. La page « Principes du bilan psychomoteur » est ajoutée automatiquement après la signature. Elle ne figure pas parmi les rubriques à classer ou à rédiger.
 
 ## Demande et contexte
 
@@ -43,7 +43,6 @@ Les six paragraphes « Ce que l’on retient » peuvent être reformulés après
 | Tonus de fond | Ballant, extensibilité, détente passive et latéralité tonique à l’examen. | Assistée |
 | Tonus de soutien | Résistance aux poussées, maintien axial lors du déséquilibre provoqué. | Assistée |
 | Tonus d’action | Syncinésies en mouvement, marionnettes et diadococinésies. | Assistée |
-| Ce que l’on retient | Conclusion tonique formulée par la praticienne. | Assistée |
 
 ## Intégration du schéma corporel
 
@@ -55,7 +54,6 @@ Les six paragraphes « Ce que l’on retient » peuvent être reformulés après
 | Imitation de gestes | Imitation des bras, mains et doigts, en miroir ou en direct. | Assistée |
 | Imitation de postures | Postures du corps entier en miroir ou en vérité. | Assistée |
 | Gnosies tactiles digitales | Discrimination du doigt stimulé. | Assistée |
-| Ce que l’on retient | Conclusion de la praticienne sur le schéma corporel. | Assistée |
 
 ## Modulation sensorielle
 
@@ -67,13 +65,11 @@ Les six paragraphes « Ce que l’on retient » peuvent être reformulés après
 
 | Rubrique | Périmètre | Rédaction |
 | --- | --- | --- |
-| Organisation posturale | Posture habituelle observée, appuis au sol, axe, pieds, genoux. | Assistée |
+| Organisation posturale | Appuis, axe, pieds, genoux et observations des réflexes archaïques. Préserver les conditions d’examen et les incertitudes. | Assistée |
 | Coordinations motrices globales dynamiques | Ramper, quatre pattes, marche y compris sur ligne ou sur pointes, course et sauts observés. | Assistée |
 | Équilibre statique | Maintien immobile, appui unipodal, équilibre sur pointes à l’arrêt. | Assistée |
 | Coordinations visuo-motrices | Lancer, réception, visée, rebond, balle, ballon ou sac lesté. | Assistée |
 | Dissociations motrices | Séquences segmentaires coordonnées et automatisation hors rythme imposé. | Assistée |
-| Réflexes archaïques | Ne conserver que les constats explicitement choisis par la praticienne. | Praticienne |
-| Ce que l’on retient | Conclusion motrice explicite de la praticienne. | Assistée |
 
 ## Habiletés oculo-manuelles et motricité fine
 
@@ -84,7 +80,6 @@ Les six paragraphes « Ce que l’on retient » peuvent être reformulés après
 | Graphisme et écriture | Posture au bureau pendant la trace, crayon, feuille, trajet, formes et écriture. | Assistée |
 | Praxies de l’habillage | Habillage réellement observé en séance, boutons et fermetures. | Assistée |
 | Praxies bucco-linguo-faciales | Mouvements volontaires des lèvres, des joues et de la langue. | Assistée |
-| Ce que l’on retient | Conclusion explicite sur la motricité fine. | Assistée |
 
 ## Latéralité
 
@@ -98,7 +93,6 @@ Les six paragraphes « Ce que l’on retient » peuvent être reformulés après
 | --- | --- | --- |
 | Repères et ajustement à l’espace | Vocabulaire spatial, se placer, adapter ses pas ou reproduire un parcours. | Assistée |
 | Orientation spatiale | Droite et gauche sur soi, autrui ou objets, croisement, orientation sur plan. | Assistée |
-| Ce que l’on retient | Conclusion explicite de la praticienne sur l’organisation spatiale. | Assistée |
 
 ## Organisation temporelle
 
@@ -106,7 +100,6 @@ Les six paragraphes « Ce que l’on retient » peuvent être reformulés après
 | --- | --- | --- |
 | Repères temporels | Temps social, jours, mois, chronologie et routines comme repères. | Assistée |
 | Organisation rythmique | Tempo, frappes, synchronisation sur métronome et rythmes reproduits. | Assistée |
-| Ce que l’on retient | Conclusion explicite de la praticienne sur l’organisation temporelle. | Assistée |
 
 ## Régulation tonico-émotionnelle
 
