@@ -6,9 +6,15 @@ from trame import RUBRIQUES,MANUEL,ANAMNESE
 from redaction import rediger,retouche_sure
 from style import EXEMPLES_STYLE,GUIDES
 from openai_api import Erreur
-from conclusions import preparer_fin,ARGUMENTS,CHAMPS
+from conclusions import preparer_fin,ARGUMENTS,CHAMPS,PROMPTS
 
 class Passage(unittest.TestCase):
+    def test_situations_et_limites(self):
+        for k in ("analyse","synthese","projet"):
+            self.assertIn("épreuve dirigée aux gestes spontanés",PROMPTS[k])
+        for passage in ("dans une même situation","Retire les redites","N'impose jamais ce rapprochement"):
+            self.assertIn(passage,PROMPTS["synthese"])
+
     def test_reflexes_et_doute(self):
         for note in ("Moro présent","RTAC encore présent","RTSC intégré","Réflexe d’agrippement peu réactif",
                      "Réflexes archaïques explorés","Réflexe de Gallant réactif","Réflexe de Galant réactif"):

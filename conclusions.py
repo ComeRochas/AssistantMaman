@@ -39,6 +39,10 @@ un âge, un genre, un résultat ou une norme. Ne déduis aucun fait des titres o
 Distingue les faits observés, le vécu rapporté, les résultats des tests et les hypothèses. Préserve
 le contexte, les limitations, l'intensité, la temporalité, les conditions, les aides et les négations.
 N'invente aucun fait, antécédent, score, norme, diagnostic, causalité, pronostic ou besoin.
+Conserve la situation exacte qui donne sa portée à chaque observation. Ne transpose pas un constat fait
+dans une épreuve dirigée aux gestes spontanés, à la maison ou à l'école, même en ajoutant « semble ».
+Distingue un mouvement sur consigne d'une habitude, un contexte d'une fréquence et le motif d'un constat.
+Ne prête à personne une intention, un choix ou une parole que le texte ne lui attribue pas.
 Ne pose aucun diagnostic. Ne mentionne que ceux explicitement établis, en respectant leur provenance.
 Ne conclus pas sur un score isolé. Confronte résultats, observations qualitatives et conditions de passation.
 Un contraste entre les contextes mérite d'être décrit, sans décider arbitrairement lequel est vrai.
@@ -112,6 +116,19 @@ Quand l'histoire développementale ou les dires de l'entourage éclairent l'actu
 du texte. Précise qui rapporte quoi. Maintiens les nuances, les contre-exemples et les limites des liens
 proposés. Préserve l'indépendance des difficultés qui ne peuvent pas être rapprochées.
 Évite la succession des tests, le résumé par domaines et les généralités applicables à tout enfant.
+Entre rapidement dans ce qui éclaire la demande, à travers un point d'appui propre à cet enfant.
+Si le fil tient à un écart entre résultat et qualité du geste, montre cet écart dans une même situation.
+Privilégie la comparaison la plus parlante, notamment si un même geste, support ou contexte permet de
+la préciser. Un simple « cela varie selon la situation » n'apporte rien. Dis quelle condition change,
+ce qui reste acquis et ce que cette différence permet de comprendre, dans les limites du bilan.
+Lorsqu'un écho étayé entre les premières expériences corporelles et une observation actuelle éclaire
+ce fil, rapproche-les dans la rédaction avec la prudence nécessaire. N'impose jamais ce rapprochement.
+Écris de façon resserrée. Évite les introductions générales sur le déroulement du bilan, les annonces
+du type « il est intéressant de regarder », les transitions scolaires et les phrases qui résument à
+nouveau l'exemple précédent. Une ressource déjà illustrée n'a pas besoin d'être énumérée ailleurs.
+Avant de répondre, relis tes paragraphes à la lumière du corps du bilan. Retire les redites, les
+qualificatifs sans source et toute extension à des circonstances non observées. Garde dans le texte
+les limites utiles à la compréhension de la famille et réserve les vérifications techniques à vigilances.
 Aucun plan fixe, aucune longueur ni nombre de paragraphes imposés. Privilégie la densité et la fluidité.
 Si aucun fil n'est suffisamment soutenu, rends compte des contrastes établis et des limites, sans en créer.
 La consigne est facultative. Les références illustrent la progression et le ton, jamais le contenu clinique.
